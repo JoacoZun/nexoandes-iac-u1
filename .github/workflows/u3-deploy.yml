@@ -1,0 +1,144 @@
+name: U3 authorized staged deployment
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'dependencies first; portal only after private operator object exists'
+        required: true
+        type: choice
+        options: [dependencies, portal]
+      teacher_reference:
+        description: 'Reference of prior teacher authorization and experiment plan'
+        required: true
+        type: string
+      permissions_confirmed:
+        description: 'Existing profile, PassRole and allowed services verified; no SCP workaround'
+        required: true
+        type: boolean
+        default: false
+      budget_session_confirmed:
+        description: 'AMI, vCPU quota, maximum six with reserve, budget and session verified'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: nexoandes-u3-c50-a008-state
+  cancel-in-progress: false
+jobs:
+  controls:
+    uses: ./.github/workflows/u3-ci.yml
+  protection:
+    needs: controls
+    if: (github.ref == 'refs/heads/feat/nexoandes-u3' || github.ref == 'refs/heads/main') && github.run_attempt == 1 && inputs.permissions_confirmed && inputs.budget_session_confirmed
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fail closed unless existing approval environment has required reviewers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B u3/scripts/check_environment.py
+  plan:
+    needs: protection
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: nexoandes-u3-planning
+    outputs:
+      manifest_sha: ${{ steps.plan.outputs.manifest_sha }}
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.U3_AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.U3_AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.U3_AWS_SESSION_TOKEN }}
+      AWS_EC2_METADATA_DISABLED: 'true'
+      AWS_PAGER: ''
+      CHECKPOINT_DISABLE: '1'
+      TF_INPUT: 'false'
+      TF_IN_AUTOMATION: 'true'
+      U3_DEPLOYMENT_JSON: ${{ secrets.U3_DEPLOYMENT_JSON }}
+      U3_STAGE: ${{ inputs.stage }}
+      U3_TEACHER_REFERENCE: ${{ inputs.teacher_reference }}
+      U3_PERMISSIONS_CONFIRMED: ${{ inputs.permissions_confirmed }}
+      U3_BUDGET_SESSION_CONFIRMED: ${{ inputs.budget_session_confirmed }}
+      U3_ENABLE_AUTHORIZED_DEPLOYMENT: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.16.6
+          terraform_wrapper: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Inventory preflight and exact private saved plan
+        id: plan
+        run: python -B u3/scripts/deployment.py plan
+      - name: Archive private diagnostics where permissions remain available
+        if: always()
+        continue-on-error: true
+        run: python -B u3/scripts/deployment.py archive
+      - name: Remove runner private files
+        if: always()
+        run: rm -rf -- u3/local/pipeline
+  apply:
+    needs: plan
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment: nexoandes-u3-approved
+    permissions:
+      contents: read
+      actions: read
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.U3_AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.U3_AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.U3_AWS_SESSION_TOKEN }}
+      AWS_EC2_METADATA_DISABLED: 'true'
+      AWS_PAGER: ''
+      CHECKPOINT_DISABLE: '1'
+      TF_INPUT: 'false'
+      TF_IN_AUTOMATION: 'true'
+      U3_DEPLOYMENT_JSON: ${{ secrets.U3_DEPLOYMENT_JSON }}
+      U3_STAGE: ${{ inputs.stage }}
+      U3_TEACHER_REFERENCE: ${{ inputs.teacher_reference }}
+      U3_PERMISSIONS_CONFIRMED: ${{ inputs.permissions_confirmed }}
+      U3_BUDGET_SESSION_CONFIRMED: ${{ inputs.budget_session_confirmed }}
+      U3_ENABLE_AUTHORIZED_DEPLOYMENT: 'true'
+      U3_EXPECTED_MANIFEST_SHA: ${{ needs.plan.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.16.6
+          terraform_wrapper: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Recheck approval rules after gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B u3/scripts/check_environment.py
+      - name: Revalidate account inventory token metadata and exact approved plan then apply
+        run: python -B u3/scripts/deployment.py apply
+      - name: Archive private diagnostics where permissions remain available
+        if: always()
+        continue-on-error: true
+        run: python -B u3/scripts/deployment.py archive
+      - name: Remove runner private files
+        if: always()
+        run: rm -rf -- u3/local/pipeline

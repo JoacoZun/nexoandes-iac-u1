@@ -1,0 +1,39 @@
+{
+  "x": 8,
+  "course": "c50",
+  "app_version": "v1",
+  "deployment": {
+    "account_id": "REEMPLAZAR_12_DIGITOS",
+    "region": "us-east-1",
+    "availability_zones": ["us-east-1a", "us-east-1b"],
+    "ami_id": "REEMPLAZAR_AMI_UBUNTU_2404_DEL_PREFLIGHT",
+    "instance_type": "t3.micro",
+    "root_device_name": "/dev/sda1",
+    "root_volume_gib": 8,
+    "allowed_http_cidrs": ["REEMPLAZAR_IP_OPERADOR/32"]
+  },
+  "capacity": {
+    "minimum": 2,
+    "initial": 2,
+    "maximum": 3,
+    "replacement_reserve": 2,
+    "warmup_seconds": 300
+  },
+  "health": {
+    "grace_seconds": 420,
+    "deregistration_seconds": 30
+  },
+  "cpu_policy": {
+    "target_percent": 25,
+    "detailed_monitoring": true
+  },
+  "portal_limits": {
+    "max_load_seconds": 300,
+    "max_cpu_percent": 70,
+    "max_workers": 2
+  },
+  "coordination_bucket": "na-u3-c50-a008-control-REEMPLAZAR_SUFIJO",
+  "state_bucket_name": "REEMPLAZAR_BUCKET_BACKEND_EXISTENTE",
+  "instance_profile_name": "LabInstanceProfile",
+  "asg_service_linked_role_arn": "arn:aws:iam::REEMPLAZAR_12_DIGITOS:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+}

@@ -1,0 +1,178 @@
+"""Solo funciones puras y clientes falsos; nunca live ni AWS reales."""
+import copy
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import deployment
+from check_environment import verify
+
+
+def fixture():
+    return json.loads((ROOT / "examples/aws.synthetic.json").read_text(encoding="utf-8"))
+
+
+class FakeAWS:
+    def __init__(self):
+        self.calls = []
+        self.other = 0
+        self.other_asg = False
+        self.token_present = True
+        self.healthy = True
+        self.group_instances = []
+
+    def __call__(self, service, operation, args=(), region=None):
+        self.calls.append((service, operation))
+        if service == "sts":
+            return {"Account": "000000000000"}
+        if operation == "describe-availability-zones":
+            return {"AvailabilityZones": [{"ZoneName": zone, "State": "available", "RegionName": region, "ZoneType": "availability-zone"} for zone in ["us-east-1a", "us-east-1b"]]}
+        if operation == "describe-images":
+            return {"Images": [{"State": "available", "Architecture": "x86_64", "RootDeviceType": "ebs", "Name": "ubuntu-noble-24.04-amd64-synthetic", "RootDeviceName": "/dev/sda1", "BlockDeviceMappings": [{"DeviceName": "/dev/sda1", "Ebs": {"VolumeSize": 8}}]}]}
+        if operation == "get-instance-profile":
+            return {"InstanceProfile": {"Arn": "arn:aws:iam::000000000000:instance-profile/synthetic", "Roles": [{"RoleName": "synthetic"}]}}
+        if operation == "get-role":
+            if "AWSServiceRoleForElasticLoadBalancing" in args:
+                return {"Role": {"Arn": "arn:aws:iam::000000000000:role/aws-service-role/elasticloadbalancing.amazonaws.com/AWSServiceRoleForElasticLoadBalancing"}}
+            return {"Role": {"Arn": "arn:aws:iam::000000000000:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"}}
+        if operation == "describe-instance-types":
+            return {"InstanceTypes": [{"ProcessorInfo": {"SupportedArchitectures": ["x86_64"]}}]}
+        if operation == "describe-auto-scaling-groups":
+            groups = []
+            if self.group_instances and region == "us-east-1":
+                groups.append({"AutoScalingGroupName": "na-u3-c50-a008-aws-asg", "DesiredCapacity": len(self.group_instances), "Instances": [{"InstanceId": i, "LifecycleState": "InService", "HealthStatus": "Healthy"} for i in self.group_instances]})
+            if self.other_asg:
+                groups.append({"AutoScalingGroupName": "synthetic-other", "DesiredCapacity": 1})
+            return {"AutoScalingGroups": groups}
+        if operation == "describe-instances":
+            others = [{"InstanceId": f"i-{i:017d}", "State": {"Name": "stopped"}} for i in range(self.other)] if region == "us-east-1" else []
+            own = [{"InstanceId": i, "State": {"Name": "running"}} for i in self.group_instances] if region == "us-east-1" else []
+            return {"Reservations": [{"Instances": others + own}]}
+        if operation == "get-bucket-location":
+            return {"LocationConstraint": None}
+        if operation == "get-public-access-block":
+            return {"PublicAccessBlockConfiguration": dict.fromkeys(["BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets"], True)}
+        if operation == "get-bucket-encryption":
+            return {"ServerSideEncryptionConfiguration": {"Rules": [{"ApplyServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}]}}
+        if operation == "head-object":
+            if not self.token_present:
+                raise deployment.GateError("Synthetic missing operator object")
+            return {"ContentLength": 80, "ServerSideEncryption": "AES256"}
+        if operation == "head-bucket":
+            return {}
+        if operation == "describe-target-health":
+            return {"TargetHealthDescriptions": [{"Target": {"Id": i}, "TargetHealth": {"State": "healthy" if self.healthy else "unhealthy"}} for i in self.group_instances]}
+        raise AssertionError("Unexpected fake call: " + service + ":" + operation)
+
+
+class DeploymentTests(unittest.TestCase):
+    def test_config_closed_no_secret_fields(self):
+        config = fixture()
+        deployment.read_config(json.dumps(config))
+        for secret in ("token", "aws_secret_access_key"):
+            bad = copy.deepcopy(config)
+            bad["deployment"][secret] = "synthetic-not-real"
+            with self.assertRaises(ValueError):
+                deployment.read_config(json.dumps(bad))
+
+    def test_no_live_invocation_outside_manual_job(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(deployment, "aws_json") as aws:
+            with self.assertRaises(deployment.GateError):
+                deployment.live("apply")
+            aws.assert_not_called()
+
+    def test_dependencies_do_not_read_operator_object(self):
+        aws = FakeAWS()
+        inventory = deployment.preflight(fixture(), "dependencies", aws)
+        self.assertEqual(inventory["other_ec2_count"], 0)
+        self.assertNotIn(("s3api", "head-object"), aws.calls)
+
+    def test_portal_requires_encrypted_operator_metadata_without_getting_token(self):
+        aws = FakeAWS()
+        deployment.preflight(fixture(), "portal", aws)
+        self.assertIn(("s3api", "head-object"), aws.calls)
+        self.assertNotIn(("s3api", "get-object"), aws.calls)
+        aws.token_present = False
+        with self.assertRaises(deployment.GateError):
+            deployment.preflight(fixture(), "portal", aws)
+
+    def test_stopped_ec2_and_other_asg_block_capacity(self):
+        for other, other_asg in ((2, False), (0, True)):
+            aws = FakeAWS()
+            aws.other, aws.other_asg = other, other_asg
+            with self.subTest(other=other, asg=other_asg), self.assertRaises(deployment.GateError):
+                deployment.preflight(fixture(), "portal", aws)
+
+    def test_permitted_single_other_ec2_is_counted(self):
+        aws = FakeAWS()
+        aws.other = 1
+        self.assertEqual(deployment.preflight(fixture(), "portal", aws)["other_ec2_count"], 1)
+
+    def test_no_destructive_or_iam_plan(self):
+        for kind, actions in (("aws_autoscaling_group", ["delete", "create"]), ("aws_iam_role", ["create"]), ("aws_s3_object", ["create"])):
+            with self.subTest(kind=kind), self.assertRaises(deployment.GateError):
+                deployment.inspect_plan({"resource_changes": [{"type": kind, "change": {"actions": actions}}]}, "portal")
+        with self.assertRaises(deployment.GateError):
+            deployment.inspect_plan({"resource_changes": [{"type": "aws_autoscaling_group", "change": {"actions": ["create"]}}]}, "dependencies")
+
+    def test_reviewer_gate_requires_reviewers_and_allows_individual_self_review(self):
+        for environment in ({}, {"protection_rules": [{"type": "required_reviewers", "reviewers": [], "prevent_self_review": False}]}, {"protection_rules": [{"type": "branch_policy"}]}):
+            with self.assertRaises(ValueError):
+                verify(environment)
+        individual = verify({"protection_rules": [{"type": "required_reviewers", "reviewers": [1], "prevent_self_review": False}]})
+        self.assertTrue(individual["required_reviewers"] and individual["self_review_allowed"])
+        self.assertFalse(verify({"protection_rules": [{"type": "required_reviewers", "reviewers": [1], "prevent_self_review": True}]})["self_review_allowed"])
+
+    def test_pipeline_baseline_is_api_only_and_never_fetches_http(self):
+        aws = FakeAWS()
+        aws.group_instances = ["i-00000000000000011", "i-00000000000000012"]
+        outputs = {"ids": {"value": {"asg_name": "na-u3-c50-a008-aws-asg", "target_group_arn": "synthetic-tg"}}, "endpoint": {"value": {"url": "http://synthetic.us-east-1.elb.amazonaws.com"}}}
+        def forbidden(_):
+            raise AssertionError("runner must not call the restricted ALB")
+        report = deployment.verify_service({**fixture(), "build_ref": "synthetic-build"}, outputs, aws, forbidden, http=False)
+        self.assertFalse(report["http_checked"])
+        self.assertEqual(report["healthy_members"], sorted(aws.group_instances))
+        aws.healthy = False
+        with self.assertRaises(deployment.GateError):
+            deployment.verify_service(fixture(), outputs, aws, forbidden, http=False)
+        self.assertIs(deployment.wait_for_service.__defaults__[0], deployment.verify_service_api)
+
+    def test_post_plan_differences_are_recorded_not_hidden(self):
+        self.assertEqual(deployment.post_plan_summary(0, "a" * 40, "1")["interpretation"], "no differences")
+        self.assertIn("review", deployment.post_plan_summary(2, "a" * 40, "1")["interpretation"])
+        with self.assertRaises(deployment.GateError):
+            deployment.post_plan_summary(1, "a" * 40, "1")
+
+    def test_startup_retry_preserves_failures(self):
+        attempts = []
+        def check(config, outputs):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise deployment.GateError("Synthetic startup pending")
+            return {"baseline": "synthetic"}
+        with tempfile.TemporaryDirectory() as temp, patch.object(deployment, "WORK", Path(temp)):
+            report = deployment.wait_for_service({}, {}, check=check, sleep=lambda _: None, clock=lambda: 0)
+            self.assertEqual(len(report["startup_attempts"]), 1)
+            self.assertTrue((Path(temp) / "startup-attempts.json").exists())
+
+    def test_independent_baseline_rejects_bad_build_and_unhealthy(self):
+        aws = FakeAWS()
+        aws.group_instances = ["i-00000000000000011", "i-00000000000000012"]
+        config = {**fixture(), "build_ref": "synthetic-build"}
+        outputs = {"ids": {"value": {"asg_name": "na-u3-c50-a008-aws-asg", "target_group_arn": "synthetic-tg"}}, "endpoint": {"value": {"url": "http://synthetic.us-east-1.elb.amazonaws.com"}}}
+        body = {"functional": True, "phase": "U3", "provider": "AWS", "package_version": "0.1.1", "student": "a008", "course": "c50", "x": 8, "build": "synthetic-build", "app_version": "v1", "identity": {"instanceId": aws.group_instances[0], "accountId": "000000000000", "region": "us-east-1"}}
+        self.assertIn("baseline", deployment.verify_service(config, outputs, aws, lambda _: body))
+        for good_health, good_build in ((False, True), (True, False)):
+            aws.healthy = good_health
+            with self.assertRaises(deployment.GateError):
+                deployment.verify_service(config, outputs, aws, lambda _: {**body, "build": "synthetic-build" if good_build else "wrong"})
+
+
+if __name__ == "__main__":
+    unittest.main()

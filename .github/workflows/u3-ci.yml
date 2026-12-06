@@ -1,0 +1,78 @@
+name: U3 offline controls
+on:
+  workflow_call:
+  push:
+    paths: ['u3/**', '.github/workflows/u3-ci.yml', '.github/workflows/u3-deploy.yml']
+  pull_request:
+    paths: ['u3/**', '.github/workflows/u3-ci.yml', '.github/workflows/u3-deploy.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TF_IN_AUTOMATION: 'true'
+      TF_INPUT: 'false'
+      CHECKPOINT_DISABLE: '1'
+      AWS_EC2_METADATA_DISABLED: 'true'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.16.6
+          terraform_wrapper: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: terraform-linters/setup-tflint@90f302c255ef959cbfb4bd10581afecdb7ece3e6
+        with:
+          tflint_version: v0.61.0
+      - name: Dependencies and guards before provider distribution
+        run: |
+          python -m pip install -r u3/requirements-ci.txt
+          python -B u3/scripts/check_local_safety.py
+          python -B u3/scripts/check_aws_safety.py u3/aws
+          python -B u3/scripts/check_workflows.py
+          bash -n u3/templates/user_data_u3.sh.tpl
+          terraform -chdir=u3 fmt -check -diff -recursive
+      - name: Local initialization only and pinned lock
+        run: |
+          terraform -chdir=u3 init -backend=false -input=false -lockfile=readonly
+          terraform -chdir=u3/aws init -backend=false -input=false -lockfile=readonly
+          git diff --exit-code -- u3/aws/.terraform.lock.hcl
+      - name: Validate mocks guards and regression in isolated Linux network
+        run: |
+          set -euo pipefail
+          py_bin="$(command -v python)"
+          tf_bin="$(command -v terraform)"
+          offline() { bash u3/scripts/run_offline_linux.sh "$py_bin" "$@"; }
+          offline "$py_bin" -B u3/scripts/check_local_safety.py
+          offline "$py_bin" -B u3/scripts/check_aws_safety.py u3/aws
+          offline "$tf_bin" -chdir=u3 validate -no-color
+          offline "$tf_bin" -chdir=u3/aws validate -no-color
+          offline "$tf_bin" -chdir=u3 test -no-color
+          offline "$tf_bin" -chdir=u3/aws test -no-color
+          offline "$py_bin" -B -m unittest discover -s u3/tests -p 'test_*.py' -v
+          offline "$py_bin" -B u3/scripts/verify_terraform_render.py --terraform "$tf_bin"
+          offline tflint --chdir=u3/aws --recursive --config="$GITHUB_WORKSPACE/u3/.tflint.hcl"
+      - name: Workflow lint with official checksum
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSLO https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_checksums.txt
+          grep ' actionlint_1.7.7_linux_amd64.tar.gz$' actionlint_1.7.7_checksums.txt | sha256sum --check --strict
+          tar -xzf actionlint_1.7.7_linux_amd64.tar.gz actionlint
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/actionlint" -shellcheck= .github/workflows/u3-ci.yml .github/workflows/u3-deploy.yml
+      - name: Static security scanner in separate dependency environment
+        env:
+          BC_SKIP_MAPPING: 'true'
+        run: |
+          python -m venv "$RUNNER_TEMP/u3-checkov"
+          "$RUNNER_TEMP/u3-checkov/bin/python" -m pip install checkov==3.2.495
+          "$RUNNER_TEMP/u3-checkov/bin/checkov" --config-file u3/.checkov.yml

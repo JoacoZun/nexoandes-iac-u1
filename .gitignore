@@ -37,3 +37,10 @@ credentials
 *.p12
 .aws/
 *.log
+
+# U3: archivos locales del operador y herramientas
+.claude/settings.local.json
+CLAUDE.local.md
+*.stackdump
+.pipeline/
+tmp/
