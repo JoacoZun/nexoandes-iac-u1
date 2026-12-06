@@ -56,10 +56,6 @@ def region_inventory(aws, region):
     r["ec2_nonterminated"] = [{"id": i["InstanceId"], "state": i["State"]["Name"],
                                "name": next((t["Value"] for t in i.get("Tags", []) if t["Key"] == "Name"), None)} for i in inst]
     r["ebs_volumes"] = [{"id": v["VolumeId"], "state": v["State"]} for v in aws("ec2", "describe-volumes", region=region).get("Volumes", [])]
-    r["elastic_ips"] = [{"allocation": a.get("AllocationId"), "associated": bool(a.get("AssociationId")),
-                         "name": next((t["Value"] for t in a.get("Tags", []) if t["Key"] == "Name"), None),
-                         "fase": next((t["Value"] for t in a.get("Tags", []) if t["Key"] == "fase"), None)}
-                        for a in aws("ec2", "describe-addresses", region=region).get("Addresses", [])]
     r["asg"] = [{"name": g["AutoScalingGroupName"], "desired": g["DesiredCapacity"]}
                 for g in aws("autoscaling", "describe-auto-scaling-groups", region=region).get("AutoScalingGroups", [])]
     r["launch_templates_u3"] = [n for n in names(aws("ec2", "describe-launch-templates", region=region).get("LaunchTemplates", []), "LaunchTemplateName") if ours(n)]
@@ -77,6 +73,13 @@ def region_inventory(aws, region):
         r["internet_gateways_u3"] = names(aws("ec2", "describe-internet-gateways", "--filters", "Name=attachment.vpc-id,Values=" + ",".join(vpc_ids), region=region).get("InternetGateways", []), "InternetGatewayId")
     else:
         r.update(subnets_u3=[], route_tables_u3=[], security_groups_u3=[], network_interfaces_u3=[], internet_gateways_u3=[])
+    # IP públicas: las de nodos del ALB U3 las administra AWS (solicitante amazon-elb) y se liberan con el ALB.
+    u3_enis = set(r["network_interfaces_u3"])
+    r["elastic_ips"] = [{"allocation": a.get("AllocationId"), "associated": bool(a.get("AssociationId")),
+                         "eni": a.get("NetworkInterfaceId"), "service_managed": a.get("ServiceManaged"),
+                         "owner": "U3 (ALB, administrada por AWS)" if a.get("NetworkInterfaceId") in u3_enis else "ajena a U3",
+                         "name": next((t["Value"] for t in a.get("Tags", []) if t["Key"] == "Name"), None)}
+                        for a in aws("ec2", "describe-addresses", region=region).get("Addresses", [])]
     alarms = aws("cloudwatch", "describe-alarms", "--alarm-name-prefix", PREFIX, region=region).get("MetricAlarms", [])
     alarms += aws("cloudwatch", "describe-alarms", "--alarm-name-prefix", "TargetTracking-" + PREFIX, region=region).get("MetricAlarms", [])
     r["alarms_u3"] = names(alarms, "AlarmName")
@@ -138,7 +141,7 @@ def main():
     print(f"{'global':<10} {'dashboards_u3':<24} {len(dashboards)}")
     for region, data in report["regions"].items():
         for eip in data["elastic_ips"]:
-            print(f"IP elástica {region}: {eip['allocation']} asociada={eip['associated']} Name={eip['name']} fase={eip['fase']}")
+            print(f"IP elástica {region}: {eip['allocation']} asociada={eip['associated']} propietario={eip['owner']}")
     b = report["backend"]
     print("\nBackend:", json.dumps({k: v for k, v in b.items() if k not in ("backend_bucket",)}, ensure_ascii=False))
     print("Errores de consulta:", len(aws.errors), "(ver inventory.json)" if aws.errors else "")
