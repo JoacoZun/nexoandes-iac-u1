@@ -181,7 +181,15 @@ python -c "import json;print(json.load(open('$HOME/.nexoandes-u3/operator.json')
 
 1. Ejecutar `observer.py snapshot --label final` y lanzar el pipeline `stage = portal`. El job
    `plan` muestra las diferencias (se esperan cero). **Rechazar** el apply y registrar la decisión (E07).
-2. Limpieza: procedimiento en preparación (A2). Antes, descargar los eventos S3:
+2. Limpieza con el mismo pipeline: **Run workflow** con `stage = cleanup`.
+   - El plan es un `plan -destroy` revisado: solo eliminaciones de recursos `module.infrastructure.*`. El pipeline rechaza cualquier otra acción.
+   - Tras aprobarlo:
+     1. destruye la infraestructura U3 (el ASG se reduce a 0 y espera);
+     2. verifica que el state U3 quede vacío;
+     3. archiva los registros del Portal **sin** `operator.json` en el backend privado (`.../coordination-archive/`);
+     4. elimina el bucket de coordinación solo si tiene la etiqueta de propósito.
+   - Nunca toca el backend ni recursos de U1/U2.
+   - Antes, descargar los eventos a tu equipo:
    ```bash
    aws s3 sync "s3://$COORD/na-u3-c50-a008/control/events" u3/local/evidence/events --profile nexoandes-u2
    ```

@@ -6,7 +6,7 @@ on:
         description: 'dependencies first; portal only after private operator object exists'
         required: true
         type: choice
-        options: [dependencies, portal]
+        options: [dependencies, portal, cleanup]
       teacher_reference:
         description: 'Reference of prior teacher authorization and experiment plan'
         required: true

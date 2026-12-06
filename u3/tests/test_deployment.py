@@ -164,6 +164,35 @@ class DeploymentTests(unittest.TestCase):
         with self.assertRaises(deployment.GateError):
             deployment.inspect_plan(plan, "dependencies")
 
+    def test_cleanup_plan_only_retires_u3_module(self):
+        ok = {"resource_changes": [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["delete"]}}]}
+        self.assertEqual(deployment.inspect_cleanup_plan(ok), 1)
+        for bad in ({"resource_changes": [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["create"]}}]},
+                    {"resource_changes": [{"type": "aws_lb", "address": "aws_lb.other", "change": {"actions": ["delete"]}}]},
+                    {"resource_changes": []}):
+            with self.assertRaises(deployment.GateError):
+                deployment.inspect_cleanup_plan(bad)
+
+    def test_retire_coordination_bucket_archives_without_token_and_never_touches_backend(self):
+        class R:
+            def __init__(self, code=0, out="", err=""):
+                self.returncode, self.stdout, self.stderr = code, out, err
+        calls = []
+        def runner(command, **kwargs):
+            calls.append(command[1:3])
+            if command[2] == "get-bucket-tagging":
+                return R(out='{"TagSet":[{"Key":"purpose","Value":"trial-control-not-tfstate"}]}')
+            return R()
+        config = fixture()
+        result = deployment.retire_coordination_bucket(config, config["state_bucket_name"], "u3/c50/a008/plans/1/x", runner)
+        self.assertEqual(result["action"], "archived_without_token_and_deleted")
+        self.assertEqual([c[1] for c in calls], ["head-bucket", "get-bucket-tagging", "sync", "rm", "delete-bucket"])
+        with self.assertRaises(deployment.GateError):
+            deployment.retire_coordination_bucket(config, config["coordination_bucket"], "p", runner)
+        untagged = lambda c, **k: R(out='{"TagSet":[]}') if c[2] == "get-bucket-tagging" else R()
+        with self.assertRaises(deployment.GateError):
+            deployment.retire_coordination_bucket(config, config["state_bucket_name"], "p", untagged)
+
     def test_post_plan_differences_are_recorded_not_hidden(self):
         self.assertEqual(deployment.post_plan_summary(0, "a" * 40, "1")["interpretation"], "no differences")
         self.assertIn("review", deployment.post_plan_summary(2, "a" * 40, "1")["interpretation"])
