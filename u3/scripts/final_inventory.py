@@ -56,7 +56,10 @@ def region_inventory(aws, region):
     r["ec2_nonterminated"] = [{"id": i["InstanceId"], "state": i["State"]["Name"],
                                "name": next((t["Value"] for t in i.get("Tags", []) if t["Key"] == "Name"), None)} for i in inst]
     r["ebs_volumes"] = [{"id": v["VolumeId"], "state": v["State"]} for v in aws("ec2", "describe-volumes", region=region).get("Volumes", [])]
-    r["elastic_ips"] = [a.get("PublicIp") and "present" for a in aws("ec2", "describe-addresses", region=region).get("Addresses", [])]
+    r["elastic_ips"] = [{"allocation": a.get("AllocationId"), "associated": bool(a.get("AssociationId")),
+                         "name": next((t["Value"] for t in a.get("Tags", []) if t["Key"] == "Name"), None),
+                         "fase": next((t["Value"] for t in a.get("Tags", []) if t["Key"] == "fase"), None)}
+                        for a in aws("ec2", "describe-addresses", region=region).get("Addresses", [])]
     r["asg"] = [{"name": g["AutoScalingGroupName"], "desired": g["DesiredCapacity"]}
                 for g in aws("autoscaling", "describe-auto-scaling-groups", region=region).get("AutoScalingGroups", [])]
     r["launch_templates_u3"] = [n for n in names(aws("ec2", "describe-launch-templates", region=region).get("LaunchTemplates", []), "LaunchTemplateName") if ours(n)]
@@ -77,7 +80,6 @@ def region_inventory(aws, region):
     alarms = aws("cloudwatch", "describe-alarms", "--alarm-name-prefix", PREFIX, region=region).get("MetricAlarms", [])
     alarms += aws("cloudwatch", "describe-alarms", "--alarm-name-prefix", "TargetTracking-" + PREFIX, region=region).get("MetricAlarms", [])
     r["alarms_u3"] = names(alarms, "AlarmName")
-    r["dashboards_u3"] = names(aws("cloudwatch", "list-dashboards", "--dashboard-name-prefix", PREFIX, region=region).get("DashboardEntries", []), "DashboardName")
     return r
 
 
@@ -94,7 +96,8 @@ def backend_evidence(aws, deployment):
         result = subprocess.run([aws.binary, "s3", "cp", f"s3://{bucket}/{STATE_KEY}", str(tmp), "--profile", aws.profile, "--no-cli-pager"], capture_output=True, text=True, timeout=90)
         if result.returncode == 0:
             # Solo se cuentan recursos; el contenido del state no se guarda ni se muestra.
-            resources = len(json.loads(tmp.read_text(encoding="utf-8")).get("resources", []))
+            blocks = json.loads(tmp.read_text(encoding="utf-8")).get("resources", [])
+            resources = {"resource_blocks": len(blocks), "resource_instances": sum(len(b.get("instances", [])) for b in blocks)}
         tmp.unlink(missing_ok=True)
     coord_head = aws("s3api", "head-bucket", "--bucket", coord, allow_missing=True)
     return {"backend_bucket": bucket, "state_key": STATE_KEY,
@@ -119,7 +122,9 @@ def main():
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = ROOT / "u3/local/final-inventory" / f"{args.label}-{stamp}"
     out.mkdir(parents=True, exist_ok=False)
-    report = {"label": args.label, "queried_utc": stamp, "regions": {r: region_inventory(aws, r) for r in REGIONS},
+    # Los paneles CloudWatch son globales: una sola consulta, no por región.
+    dashboards = names(aws("cloudwatch", "list-dashboards", "--dashboard-name-prefix", PREFIX).get("DashboardEntries", []), "DashboardName")
+    report = {"label": args.label, "queried_utc": stamp, "regions": {r: region_inventory(aws, r) for r in REGIONS}, "global": {"dashboards_u3": dashboards},
               "backend": backend_evidence(aws, deployment), "query_errors": aws.errors}
     (out / "inventory.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     rows = []
@@ -130,6 +135,10 @@ def main():
     print(f"{'región':<10} {'categoría':<24} cantidad")
     for region, key, count in rows:
         print(f"{region:<10} {key:<24} {count}")
+    print(f"{'global':<10} {'dashboards_u3':<24} {len(dashboards)}")
+    for region, data in report["regions"].items():
+        for eip in data["elastic_ips"]:
+            print(f"IP elástica {region}: {eip['allocation']} asociada={eip['associated']} Name={eip['name']} fase={eip['fase']}")
     b = report["backend"]
     print("\nBackend:", json.dumps({k: v for k, v in b.items() if k not in ("backend_bucket",)}, ensure_ascii=False))
     print("Errores de consulta:", len(aws.errors), "(ver inventory.json)" if aws.errors else "")
