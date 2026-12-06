@@ -143,6 +143,27 @@ class DeploymentTests(unittest.TestCase):
             deployment.verify_service(fixture(), outputs, aws, forbidden, http=False)
         self.assertIs(deployment.wait_for_service.__defaults__[0], deployment.verify_service_api)
 
+    def test_coordination_bucket_created_only_when_missing_and_never_reads_object_lock(self):
+        class R:
+            def __init__(self, code, err=""):
+                self.returncode, self.stderr, self.stdout = code, err, "{}"
+        for head, expected_calls, action in ((R(0), ["head-bucket"], "existing"),
+                                             (R(254, "An error occurred (404) when calling the HeadBucket operation: Not Found"), ["head-bucket", "create-bucket", "put-bucket-tagging"], "created")):
+            calls = []
+            def runner(command, **kwargs):
+                calls.append(command[2])
+                return head if command[2] == "head-bucket" else R(0)
+            result = deployment.ensure_coordination_bucket(fixture(), runner)
+            self.assertEqual((calls, result["action"]), (expected_calls, action))
+            self.assertNotIn("get-object-lock-configuration", calls)
+        with self.assertRaises(deployment.GateError):
+            deployment.ensure_coordination_bucket(fixture(), lambda c, **k: R(254, "An error occurred (403) Forbidden"))
+
+    def test_plan_rejects_s3_bucket_resource(self):
+        plan = {"resource_changes": [{"type": "aws_s3_bucket", "change": {"actions": ["create"]}}]}
+        with self.assertRaises(deployment.GateError):
+            deployment.inspect_plan(plan, "dependencies")
+
     def test_post_plan_differences_are_recorded_not_hidden(self):
         self.assertEqual(deployment.post_plan_summary(0, "a" * 40, "1")["interpretation"], "no differences")
         self.assertIn("review", deployment.post_plan_summary(2, "a" * 40, "1")["interpretation"])

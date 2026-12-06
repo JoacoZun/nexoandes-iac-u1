@@ -49,7 +49,7 @@ run "dependencies_do_not_launch_instances" {
     error_message = "Dependencias no deben iniciar ASG ni una policy."
   }
   assert {
-    condition     = aws_s3_bucket.coordination.bucket != var.state_bucket_name && !aws_s3_bucket.coordination.force_destroy && aws_s3_bucket_public_access_block.coordination.block_public_acls && aws_s3_bucket_public_access_block.coordination.block_public_policy && aws_s3_bucket_public_access_block.coordination.ignore_public_acls && aws_s3_bucket_public_access_block.coordination.restrict_public_buckets && one(one(aws_s3_bucket_server_side_encryption_configuration.coordination.rule).apply_server_side_encryption_by_default).sse_algorithm == "AES256"
+    condition     = aws_s3_bucket_public_access_block.coordination.bucket != var.state_bucket_name && aws_s3_bucket_public_access_block.coordination.block_public_acls && aws_s3_bucket_public_access_block.coordination.block_public_policy && aws_s3_bucket_public_access_block.coordination.ignore_public_acls && aws_s3_bucket_public_access_block.coordination.restrict_public_buckets && one(one(aws_s3_bucket_server_side_encryption_configuration.coordination.rule).apply_server_side_encryption_by_default).sse_algorithm == "AES256"
     error_message = "Bucket privado cifrado separado de state, sin eliminación forzada."
   }
   assert {

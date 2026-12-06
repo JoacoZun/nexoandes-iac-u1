@@ -17,7 +17,7 @@ ALLOWED_RESOURCES = {
     "aws_vpc", "aws_subnet", "aws_internet_gateway", "aws_route_table", "aws_route", "aws_route_table_association",
     "aws_security_group", "aws_vpc_security_group_ingress_rule", "aws_vpc_security_group_egress_rule",
     "aws_lb", "aws_lb_target_group", "aws_lb_listener", "aws_launch_template", "aws_autoscaling_group", "aws_autoscaling_policy",
-    "aws_s3_bucket", "aws_s3_bucket_public_access_block", "aws_s3_bucket_ownership_controls", "aws_s3_bucket_server_side_encryption_configuration", "aws_s3_bucket_policy",
+    "aws_s3_bucket_public_access_block", "aws_s3_bucket_ownership_controls", "aws_s3_bucket_server_side_encryption_configuration", "aws_s3_bucket_policy",
     "aws_cloudwatch_metric_alarm", "aws_cloudwatch_dashboard",
 }
 

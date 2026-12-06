@@ -24,7 +24,7 @@ module "portal" {
     aws_region          = var.deployment.region
     asg_name            = local.asg_name
     target_group_arn    = aws_lb_target_group.portal.arn
-    coord_bucket        = aws_s3_bucket.coordination.bucket
+    coord_bucket        = var.coordination_bucket
     coord_prefix        = "${local.name}/control"
     instance_limit      = 6
     replacement_reserve = var.capacity.replacement_reserve

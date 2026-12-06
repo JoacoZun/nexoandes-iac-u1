@@ -139,9 +139,43 @@ def inspect_plan(plan, stage):
     for change in plan.get("resource_changes", []):
         kind, actions = change["type"], change["change"]["actions"]
         require(kind.startswith("aws_") and not kind.startswith("aws_iam_") and kind not in ("aws_s3_object", "aws_s3_bucket_object", "aws_instance"), "Disallowed resource")
+        require(kind != "aws_s3_bucket", "aws_s3_bucket is not manageable in Learner Lab (SCP denies GetBucketObjectLockConfiguration); bucket is created by the approved apply")
         require("delete" not in actions, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
         if stage == "dependencies":
             require(kind not in ("aws_autoscaling_group", "aws_autoscaling_policy"), "Dependencies cannot create or retire an ASG")
+
+
+def ensure_coordination_bucket(config, runner=subprocess.run):
+    """Crea el bucket de coordinación tras la aprobación, si no existe.
+
+    El SCP de Learner Lab deniega s3:GetBucketObjectLockConfiguration, que el recurso Terraform
+    aws_s3_bucket lee siempre. Esta función solo usa HeadBucket/CreateBucket/PutBucketTagging;
+    no elude la denegación ni lee Object Lock. Terraform aplica después bloqueo público,
+    propiedad, cifrado y política. Un bucket existente ajeno o ilegible detiene el despliegue.
+    """
+    dep = config["deployment"]
+    bucket, region = config["coordination_bucket"], dep["region"]
+    tail = ["--region", region, "--output", "json", "--no-cli-pager"]
+
+    def call(*args):
+        result = runner(["aws", "s3api", *args, *tail], capture_output=True, text=True, timeout=60)
+        if result.returncode and WORK.is_dir():
+            with (WORK / "aws-errors.log").open("a", encoding="utf-8") as stream:
+                stream.write(f"s3api:{args[0]}\n{result.stderr}\n")
+        return result
+
+    head = call("head-bucket", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"])
+    if head.returncode == 0:
+        return {"bucket": bucket, "action": "existing", "utc_epoch": int(time.time())}
+    require("404" in (head.stderr or "") or "Not Found" in (head.stderr or ""), "Coordination bucket exists but is not owned or readable; stop")
+    create = ["create-bucket", "--bucket", bucket, "--object-ownership", "BucketOwnerEnforced"]
+    if region != "us-east-1":
+        create += ["--create-bucket-configuration", f"LocationConstraint={region}"]
+    require(call(*create).returncode == 0, "Coordination bucket creation denied/failed; no fallback")
+    tags = {"TagSet": [{"Key": "Name", "Value": "na-u3-c50-a008-coordination"}, {"Key": "purpose", "Value": "trial-control-not-tfstate"},
+                       {"Key": "fase", "Value": "U3"}, {"Key": "managed_by", "Value": "u3-deploy pipeline (CLI) + Terraform controls"}]}
+    require(call("put-bucket-tagging", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"], "--tagging", json.dumps(tags)).returncode == 0, "Coordination bucket tagging failed")
+    return {"bucket": bucket, "action": "created", "utc_epoch": int(time.time())}
 
 
 def verify_service(config, outputs, aws=aws_json, fetch=None, http=True):
@@ -283,6 +317,7 @@ def live(phase):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
                 stream.write(f"### U3 {stage} awaiting required reviewer\n- Commit: `{commit}`\n- Private review: `s3://{bucket}/{prefix}/review.txt`\n- Plan SHA-256: `{manifest['plan_sha256']}`\n- Counts: {counts}\n- Review this exact object before approval. Plan expires 45 minutes after creation.\n")
     else:
+        (WORK / "coordination-bucket.json").write_bytes(canonical(ensure_coordination_bucket(config)))
         tf(["apply", "-input=false", "-lock-timeout=120s", "-no-color", str(plan_path)], "apply.log")
         outputs = json.loads(tf(["output", "-json"], "outputs.json").stdout)
         if stage == "portal":
