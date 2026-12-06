@@ -1,0 +1,35 @@
+{
+  "received_local_date": "2026-11-30",
+  "package_version": "0.1.1",
+  "artifacts": [
+    {
+      "file": "README_U3.md",
+      "source": "material docente en Descargas; ruta personal no publicada",
+      "bytes": 27882,
+      "sha256": "c04252449e0186d6ad971be2d1128c2bf555954dd01c2cb6b51f90d0d5c9bc33",
+      "copied_verbatim": true
+    },
+    {
+      "file": "user_data_u3.sh.tpl",
+      "source": "material docente en Descargas; ruta personal no publicada",
+      "bytes": 35383,
+      "sha256": "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf",
+      "copied_verbatim": true
+    }
+  ],
+  "academic_references": [
+    {
+      "file": "Evaluacion Sumativa U3.docx",
+      "sha256": "135bc9353878f2684e843367a8dec26e2e5a9bbc1b8d2fcfc9b831e1da7d7e21",
+      "copied": false,
+      "use": "referencia local del plan CE1–CE8"
+    },
+    {
+      "file": "Rubrica Evaluacion U3.docx",
+      "sha256": "c2e3b5fdbce1eff1b583efb78afe992eebae086fcb75b19f445bee19e35515d0",
+      "copied": false,
+      "use": "referencia local del plan CE1–CE8"
+    }
+  ],
+  "discrepancy": "README describe S3 en /api/check; plantilla 0.1.1 y enunciado describen comprobación local. No modificar plantilla; confirmar antes de ensayos."
+}

@@ -1,0 +1,16 @@
+# No incorporar preparación privada ni resultados locales como evidencia real.
+backend.hcl
+*.tfvars
+*.tfvars.json
+.terraform/
+*.tfstate*
+*.tfplan*
+*.plan
+*.log
+__pycache__/
+*.pyc
+operator.json
+active.json
+local/
+results/
+!examples/*.example

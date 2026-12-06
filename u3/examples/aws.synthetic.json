@@ -1,0 +1,44 @@
+{
+  "x": 8,
+  "course": "c50",
+  "app_version": "v1",
+  "deployment": {
+    "account_id": "000000000000",
+    "region": "us-east-1",
+    "availability_zones": [
+      "us-east-1a",
+      "us-east-1b"
+    ],
+    "ami_id": "ami-00000000000000000",
+    "instance_type": "t3.micro",
+    "root_device_name": "/dev/sda1",
+    "root_volume_gib": 8,
+    "allowed_http_cidrs": [
+      "192.0.2.0/24"
+    ]
+  },
+  "capacity": {
+    "minimum": 2,
+    "initial": 2,
+    "maximum": 3,
+    "replacement_reserve": 2,
+    "warmup_seconds": 120
+  },
+  "health": {
+    "grace_seconds": 300,
+    "deregistration_seconds": 30
+  },
+  "cpu_policy": {
+    "target_percent": 25,
+    "detailed_monitoring": true
+  },
+  "portal_limits": {
+    "max_load_seconds": 60,
+    "max_cpu_percent": 30,
+    "max_workers": 1
+  },
+  "coordination_bucket": "synthetic-na-u3-c50-a008-control",
+  "state_bucket_name": "synthetic-u3-state",
+  "instance_profile_name": "LabInstanceProfile",
+  "asg_service_linked_role_arn": "arn:aws:iam::000000000000:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+}

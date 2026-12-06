@@ -1,0 +1,18 @@
+output "bootstrap" {
+  value = {
+    user_data_base64gzip = local.encoded_gzip
+    compressed_bytes     = local.gzip_bytes
+    rendered_sha256      = sha256(local.rendered)
+    template_sha256      = filesha256(local.template_path)
+    encoding             = "base64gzip_once"
+    execution            = "not_executed"
+  }
+  precondition {
+    condition     = filesha256(local.template_path) == "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf"
+    error_message = "La plantilla docente cambió: no continuar sin revisar procedencia y contrato."
+  }
+  precondition {
+    condition     = local.gzip_bytes > 0 && local.gzip_bytes < 16384
+    error_message = "El user data gzip completo debe ocupar menos de 16384 bytes antes de base64."
+  }
+}

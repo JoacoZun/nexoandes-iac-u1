@@ -1,0 +1,6 @@
+# Documentación, NO backend real ni configuración lista para init remoto.
+# El workflow genera bucket y region desde U3_DEPLOYMENT_JSON verificado.
+# La key se fija para este proyecto, nunca fase1/ ni u2/.
+key          = "u3/c50/a008/aws/terraform.tfstate"
+encrypt      = true
+use_lockfile = true

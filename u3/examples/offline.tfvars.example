@@ -1,0 +1,16 @@
+# SOLO SINTETICO. No identifica cuenta, TG, bucket, ASG o build reales.
+# Fixture para console y tests de contratos puros; NO utilizar para despliegue.
+build_ref   = "synthetic-offline"
+app_version = "v1"
+portal_settings = {
+  account_id          = "000000000000"
+  aws_region          = "us-east-1"
+  asg_name            = "synthetic-na-u3-c50-a008-asg"
+  target_group_arn    = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/synthetic/0000000000000000"
+  coord_bucket        = "synthetic-na-u3-c50-a008-control"
+  coord_prefix        = "na-u3-c50-a008/control"
+  replacement_reserve = 2
+  max_load_seconds    = 60
+  max_cpu_percent     = 30
+  max_workers         = 1
+}

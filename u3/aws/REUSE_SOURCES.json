@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-01",
+  "u1_u2_modified": false,
+  "state_reused": false,
+  "files": [
+    {
+      "source": "u2/aws/modules/infrastructure/network.tf",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "2e04dc8be0d4d86e3f4598982630cf8970ee068b979165a9bac7303738d2d87f",
+      "destination": "u3/aws/modules/infrastructure/network.tf",
+      "destination_sha256": "559e858c24078fc296544708672b1664ca8dadbc3f4466c8cfe51cd47782e68c",
+      "reuse": "adapted_copy: local U3 contract and authorization precondition"
+    },
+    {
+      "source": "u2/aws/modules/infrastructure/security.tf",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "e900ed433cf92fccff1c0a27a67b9b1c1bdabeabb88a92ed623c6266af40358a",
+      "destination": "u3/aws/modules/infrastructure/security.tf",
+      "destination_sha256": "b1029f557dc08030dc3f4bd5b0374f8e19ab40b145be0aa351ff5b44f036a853",
+      "reuse": "adapted_copy: local contract; same SG model"
+    },
+    {
+      "source": "u2/aws/modules/infrastructure/service.tf",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "e3aac95130a3d6c8712b749aa14e5799a899a355639c5ef54ffcbc2d38239790",
+      "destination": "u3/aws/modules/infrastructure/service.tf",
+      "destination_sha256": "575f8dad1ccca5b5cdc59934ec9a577947e893542c202bc02b300e47d1ce3821",
+      "reuse": "adapted_copy: local contract and configurable drain"
+    },
+    {
+      "source": "u2/aws/modules/infrastructure/compute.tf",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "0558c13d0d9eb161bd7a664bf01ab65f3c51eb8e3fe0993e0840561d8501129d",
+      "destination": "u3/aws/modules/infrastructure/compute.tf",
+      "destination_sha256": "f6b428ad9ecc8cf8fc12f078494a47b9c11cf3cf7c59297ab63e41174beb51a7",
+      "reuse": "design_reused: gzip/profile, staged creation, policy-owned desired, ELB instead of refresh"
+    },
+    {
+      "source": "u2/aws/.terraform.lock.hcl",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "d1b793c5f5c4062c41a69e9adaad7b5563066c3558c1d76bdfa7549577a124d2",
+      "destination": "u3/aws/.terraform.lock.hcl",
+      "destination_sha256": "d1b793c5f5c4062c41a69e9adaad7b5563066c3558c1d76bdfa7549577a124d2",
+      "reuse": "verbatim_copy"
+    },
+    {
+      "source": "u2/scripts/check_ci_safety.py",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "7a2ca02e3d6e853c07c5b5724de991a631eee8c0d9ecf6413bdf57979587d9ed",
+      "destination": "u3/scripts/check_aws_safety.py",
+      "destination_sha256": "fc32932d98700186af6161f72903878c1b0c9fad5392ccb0926e47e2b968c1d1",
+      "reuse": "adapted_guard: U3 scope, strict resources and mocks"
+    },
+    {
+      "source": "u2/scripts/run_offline_linux.sh",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "9271c807a1b32913e23f019dc663b84c631550d182328868d25edb5fbb3e717d",
+      "destination": "u3/scripts/run_offline_linux.sh",
+      "destination_sha256": "8db6825ad8fed278cea3de5c7dbed25036d34b25425378f9c661f34bcca8abf6",
+      "reuse": "adapted_copy: U3 probe path"
+    },
+    {
+      "source": "u2/scripts/ci_network_probe.py",
+      "source_commit": "fc2672dd43047ce41afd3304d0d11e04ecba6e59",
+      "source_sha256": "38f76411df2756b709fa96778a76201886fa85652412ef5f28dd25ed6d729650",
+      "destination": "u3/scripts/ci_network_probe.py",
+      "destination_sha256": "38f76411df2756b709fa96778a76201886fa85652412ef5f28dd25ed6d729650",
+      "reuse": "verbatim_copy"
+    }
+  ]
+}

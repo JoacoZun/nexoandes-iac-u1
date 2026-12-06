@@ -1,0 +1,18 @@
+{
+  "student": "a008",
+  "course": "c50",
+  "x": 8,
+  "build": "synthetic-offline",
+  "app_version": "v1",
+  "account_id": "000000000000",
+  "aws_region": "us-east-1",
+  "asg_name": "synthetic-na-u3-c50-a008-asg",
+  "target_group_arn": "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/synthetic/0000000000000000",
+  "coord_bucket": "synthetic-na-u3-c50-a008-control",
+  "coord_prefix": "na-u3-c50-a008/control",
+  "instance_limit": 6,
+  "replacement_reserve": 2,
+  "max_load_seconds": 60,
+  "max_cpu_percent": 30,
+  "max_workers": 1
+}
