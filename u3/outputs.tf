@@ -18,6 +18,7 @@ output "contexts" {
       subnet_cidrs     = ["10.${var.x}.10.0/24", "10.${var.x}.20.0/24"]
       future_state_key = "u3/${var.course}/${local.student}/aws/terraform.tfstate"
       backend_ready    = false
+      resource_prefix  = local.name
     }
     azure = {
       inherited_root = "u2/azure"
