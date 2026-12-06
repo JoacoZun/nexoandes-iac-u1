@@ -193,7 +193,13 @@ python -c "import json;print(json.load(open('$HOME/.nexoandes-u3/operator.json')
    ```bash
    aws s3 sync "s3://$COORD/na-u3-c50-a008/control/events" u3/local/evidence/events --profile nexoandes-u2
    ```
-3. Inventario final en ambas regiones con `preflight_readonly.sh` (E08).
+3. Inventario independiente de cierre (E08), antes y después del `cleanup`:
+   ```bash
+   py -3 u3/scripts/final_inventory.py --label antes-cleanup
+   # ... run cleanup aprobado ...
+   py -3 u3/scripts/final_inventory.py --label final
+   ```
+   Cubre EC2, volúmenes, interfaces, IP elásticas, ASG, Launch Templates, ALB, Target Groups, VPC y red, security groups, alarmas (incluidas las de target tracking), paneles, el bucket de coordinación, el state final (conteo de recursos) y el backend con su bloqueo. Lo esperado al final es 0 en todas las categorías U3 y `state_resources_count` igual a 0.
 
 ## Fase 9 — Entregables
 
