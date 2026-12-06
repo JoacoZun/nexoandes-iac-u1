@@ -119,7 +119,7 @@ class AwsCli:
         return json.loads(result.stdout or "{}")
 
 
-def aws_snapshot(aws, asg_name):
+def aws_snapshot(aws, asg_name, include_inventory=True):
     """Una consulta independiente del estado del proveedor. Errores se registran, no se ocultan."""
     snap = {"queried_utc": utc(), "errors": {}}
     try:
@@ -162,6 +162,8 @@ def aws_snapshot(aws, asg_name):
                            "actions": len(a.get("AlarmActions", []))} for a in alarms]
     except Exception as exc:
         snap["errors"]["alarms"] = str(exc)
+    if not include_inventory:
+        return snap
     inventory = []
     for region in REGIONS:
         try:
@@ -410,7 +412,8 @@ def watch(args):
     def aws_loop():
         n, start = 0, time.monotonic()
         while not stop.is_set():
-            snap = aws_snapshot(aws, args.asg)
+            # Inventario de ambas regiones cada 60 s; ASG, destinos, actividades y alarmas en cada ciclo.
+            snap = aws_snapshot(aws, args.asg, include_inventory=(n % max(1, round(60 / args.aws_interval)) == 0))
             asg = snap.get("asg") or {}
             shared["ids"] = [i["id"] for i in asg.get("instances", [])]
             if asg.get("target_group_arns") and not shared["tg"]:
@@ -502,10 +505,11 @@ def main(argv=None):
         p.add_argument("--profile", default=os.environ.get("AWS_PROFILE", "nexoandes-u2"))
         p.add_argument("--timeout", type=float, default=4.0)
         if name == "watch":
-            p.add_argument("--http-interval", type=float, default=5.0)
-            p.add_argument("--aws-interval", type=float, default=20.0)
+            # Cadencia alineada con la referencia docente (watch-portal 2 s, watch-capacity 10 s).
+            p.add_argument("--http-interval", type=float, default=2.0)
+            p.add_argument("--aws-interval", type=float, default=10.0)
             p.add_argument("--metrics-interval", type=float, default=60.0)
-            p.add_argument("--gap-tolerance", type=float, default=15.0)
+            p.add_argument("--gap-tolerance", type=float, default=10.0)
             p.add_argument("--minutes", type=float, default=60.0)
         else:
             p.add_argument("--samples", type=int, default=6)

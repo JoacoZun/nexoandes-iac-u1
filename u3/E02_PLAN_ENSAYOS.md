@@ -134,10 +134,10 @@ Contingencia:
 | Elemento | Valor |
 |---|---|
 | Observador | `u3/scripts/observer.py` en el equipo del operador (independiente de las EC2) |
-| HTTP | `GET /api/check` por el DNS del ALB cada 5 s, timeout 4 s; registra estado, latencia, error, identidad, `functional`, versión y build |
-| Proveedor | ASG, Target Health, actividades, alarmas e inventario en 2 regiones cada 20 s; métricas 60 s (ventana 20 min) |
+| HTTP | `GET /api/check` por el DNS del ALB cada 2 s, timeout 4 s; registra estado, latencia, error, identidad, `functional`, versión y build |
+| Proveedor | ASG, Target Health, actividades, alarmas e inventario en 2 regiones (ASG, destinos, actividades y alarmas cada 10 s; inventario cada 60 s); métricas 60 s (ventana 20 min) |
 | Ventanas | Previa ≥ 5 min; posterior ≥ 5 min tras la estabilidad |
-| Tolerancia de cobertura | Huecos > 15 s se listan; cobertura ≥ 95 % de las muestras esperadas |
+| Tolerancia de cobertura | Huecos > 10 s se listan; cobertura ≥ 95 % de las muestras esperadas |
 | Fuentes del panel | CloudWatch (periodo nativo 60 s); se registra la hora de cada datapoint |
 | Correlación | commit → ejecución de GitHub Actions → recursos → `trial_id` → UTC → actividad ASG → resultado |
 | Archivos | `u3/local/observations/<label>-<UTC>/` (http, aws, metrics, notes JSONL + summary) |

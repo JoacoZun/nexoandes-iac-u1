@@ -8,7 +8,7 @@ los IDs reales se registrarán en E03 tras el despliegue por pipeline. Identidad
 ```mermaid
 flowchart LR
   subgraph Operador["Equipo del operador (origen autorizado /32)"]
-    OBS["Observador independiente<br/>observer.py: HTTP /api/check 5 s<br/>+ AWS CLI solo lectura 20/60 s"]
+    OBS["Observador independiente<br/>observer.py: HTTP /api/check 2 s<br/>+ AWS CLI solo lectura 10/60 s"]
     NAV["Navegador: Portal U3<br/>(token de operador en memoria)"]
   end
   subgraph GH["GitHub"]
@@ -63,9 +63,9 @@ Relaciones clave:
 | S4 | UnHealthyHostCount | Salud | AWS/ApplicationELB | `LoadBalancer`, `TargetGroup` | Count | Maximum | 60 s | ≥ 1 en 2 de 2 periodos; datos ausentes = `missing` | Alta | Hace visible la detección | Alarma sin acciones | **Alerta informativa** |
 | S5 | HealthyHostCount | Salud / disponibilidad | AWS/ApplicationELB | `LoadBalancer`, `TargetGroup` | Count | Maximum | 60 s | < capacidad deseada | Alta | Capacidad útil inferior a la prevista | Panel; criterio de aceptación | Observación |
 | S6 | Group Desired / InService / Pending / Terminating | Capacidad | AWS/AutoScaling | `AutoScalingGroupName` | Count | Average | 60 s | Desired ≠ InService por más que bootstrap + warmup | Media | Capacidad transitoria; verifica acción del controlador | Panel; aceptación | Observación |
-| S7 | `/api/check` vía ALB | **Función** | Observador externo (HTTP) | Endpoint DNS del ALB | Código HTTP, latencia, `functional`, `identity`, `app_version`, `build` | Muestra individual | Cada 5 s, timeout 4 s | Correcto: 200 + `functional: true` + versión/build esperados. Fallo: ≠200, timeout o `functional: false` | **Crítica** | El usuario no recibe servicio aunque el recurso figure sano | Aceptación de ensayos; contingencia humana si se excede el plan | Observación / aceptación |
+| S7 | `/api/check` vía ALB | **Función** | Observador externo (HTTP) | Endpoint DNS del ALB | Código HTTP, latencia, `functional`, `identity`, `app_version`, `build` | Muestra individual | Cada 2 s, timeout 4 s | Correcto: 200 + `functional: true` + versión/build esperados. Fallo: ≠200, timeout o `functional: false` | **Crítica** | El usuario no recibe servicio aunque el recurso figure sano | Aceptación de ensayos; contingencia humana si se excede el plan | Observación / aceptación |
 | S8 | RequestCount y HTTPCode_Target_5XX_Count | Función agregada | AWS/ApplicationELB | `LoadBalancer`, `TargetGroup` | Count | Sum | 60 s | 5XX > 0 durante la falla | Media | Cuantifica la degradación | Panel | Observación |
-| S9 | Actividades ASG y estado de alarmas TT | Eventos del controlador | `describe-scaling-activities`, `describe-alarms` | ASG y alarmas `TargetTracking-…` | Evento con UTC y causa | — | Consulta cada 20 s | Actividad con causa de alarma o de salud | Alta (evidencia) | Prueba quién actuó y cuándo | Evidencia E05/E06 | Observación |
+| S9 | Actividades ASG y estado de alarmas TT | Eventos del controlador | `describe-scaling-activities`, `describe-alarms` | ASG y alarmas `TargetTracking-…` | Evento con UTC y causa | — | Consulta cada 10 s | Actividad con causa de alarma o de salud | Alta (evidencia) | Prueba quién actuó y cuándo | Evidencia E05/E06 | Observación |
 
 Justificación de la criticidad:
 - **Función (S7) es crítica**: es lo que percibe el usuario. Un destino sano no garantiza función.
@@ -80,5 +80,5 @@ Separación entre alerta y acción:
   exige actividad ASG y nueva identidad (E06).
 
 Vigencia de datos: cada muestra conserva su marca CloudWatch o UTC de consulta. La ausencia de
-datos no equivale a cero ni a estado sano. Consultar cada 20 s no genera datapoints nuevos: el
+datos no equivale a cero ni a estado sano. Consultar cada 10 s no genera datapoints nuevos: el
 periodo nativo es 60 s.
