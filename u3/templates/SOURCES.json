@@ -1,28 +1,29 @@
 {
-  "received_local_date": "2026-11-30",
-  "package_version": "0.1.1",
+  "received_local_date": "2026-12-08",
+  "package_version": "0.1.2",
   "artifacts": [
     {
       "file": "README_U3.md",
       "source": "material docente en Descargas; ruta personal no publicada",
-      "bytes": 27882,
-      "sha256": "c04252449e0186d6ad971be2d1128c2bf555954dd01c2cb6b51f90d0d5c9bc33",
+      "bytes": 28417,
+      "sha256": "b4fef50214f218c2c6acd728e1d1bbc2afd2f624ccac23b66ab9074c8404dd6e",
       "copied_verbatim": true
     },
     {
       "file": "user_data_u3.sh.tpl",
       "source": "material docente en Descargas; ruta personal no publicada",
-      "bytes": 35383,
-      "sha256": "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf",
+      "bytes": 36741,
+      "sha256": "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6",
       "copied_verbatim": true
     }
   ],
   "academic_references": [
     {
       "file": "Evaluacion Sumativa U3.docx",
-      "sha256": "135bc9353878f2684e843367a8dec26e2e5a9bbc1b8d2fcfc9b831e1da7d7e21",
+      "sha256": "74fdd9348cd48b240d848ee98cfc90a4156004988142907427e1491cde03894e",
       "copied": false,
-      "use": "referencia local del plan CE1–CE8"
+      "use": "referencia local del plan CE1–CE8",
+      "note": "versión con referencia al paquete 0.1.2"
     },
     {
       "file": "Rubrica Evaluacion U3.docx",
@@ -31,5 +32,12 @@
       "use": "referencia local del plan CE1–CE8"
     }
   ],
-  "discrepancy": "README describe S3 en /api/check; plantilla 0.1.1 y enunciado describen comprobación local. No modificar plantilla; confirmar antes de ensayos."
+  "discrepancy": "Resuelta en 0.1.2: el README docente declara /api/check y /health como comprobaciones locales sin S3, coherente con el código y el enunciado.",
+  "previous_package": {
+    "version": "0.1.1",
+    "received_local_date": "2026-11-30",
+    "user_data_sha256": "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf",
+    "readme_sha256": "c04252449e0186d6ad971be2d1128c2bf555954dd01c2cb6b51f90d0d5c9bc33",
+    "replaced_reason": "Docente publicó 0.1.2 (permisos del venv, error 203/EXEC; comprobación de arranque; controles de ensayo)"
+  }
 }

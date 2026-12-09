@@ -129,6 +129,19 @@ Contingencia:
 - Solo con autorización docente se ejecuta una intervención manual, que se registra como **contingencia** y no como remediación automática.
 - No se borra el marcador de falla.
 
+## 5 bis. Cambios del paquete docente 0.1.2 que afectan a los ensayos
+
+| Cambio 0.1.2 | Efecto en el plan |
+|---|---|
+| Permisos del venv corregidos (`chgrp`/`chmod g+rX`) | Evita `203/EXEC`; el servicio puede arrancar como `nexoandes` |
+| El bootstrap espera `/health` 200 local (30 s) y `systemctl is-active` | Si el Portal no arranca, cloud-init falla: se diagnostica antes de la base |
+| Rechazo si miembros del ASG ≠ capacidad deseada; falla exige ≥ 2 miembros | Con 2/2/3 se cumple en la base; no iniciar durante transiciones |
+| Carga detecta salida prematura de procesos (`worker_exited_early`) | Se registra como causa de fin, no como fin normal |
+| Cierre de falla exige que la instancia afectada ya no figure en el ASG **ni en el Target Group** | Esperar el drenaje (30 s) y la desregistración antes de `CIERRE VERIFICADO` |
+
+Versión efectiva: se comprueba en cada EC2 con `package_version = "0.1.2"` en `/api/check`
+(observador) y la versión del Launch Template en el ASG.
+
 ## 6. Observación y registro
 
 | Elemento | Valor |

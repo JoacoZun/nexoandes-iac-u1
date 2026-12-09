@@ -8,7 +8,7 @@ output "bootstrap" {
     execution            = "not_executed"
   }
   precondition {
-    condition     = filesha256(local.template_path) == "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf"
+    condition     = filesha256(local.template_path) == "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6"
     error_message = "La plantilla docente cambió: no continuar sin revisar procedencia y contrato."
   }
   precondition {

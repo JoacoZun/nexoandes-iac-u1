@@ -216,7 +216,7 @@ class DeploymentTests(unittest.TestCase):
         aws.group_instances = ["i-00000000000000011", "i-00000000000000012"]
         config = {**fixture(), "build_ref": "synthetic-build"}
         outputs = {"ids": {"value": {"asg_name": "na-u3-c50-a008-aws-asg", "target_group_arn": "synthetic-tg"}}, "endpoint": {"value": {"url": "http://synthetic.us-east-1.elb.amazonaws.com"}}}
-        body = {"functional": True, "phase": "U3", "provider": "AWS", "package_version": "0.1.1", "student": "a008", "course": "c50", "x": 8, "build": "synthetic-build", "app_version": "v1", "identity": {"instanceId": aws.group_instances[0], "accountId": "000000000000", "region": "us-east-1"}}
+        body = {"functional": True, "phase": "U3", "provider": "AWS", "package_version": "0.1.2", "student": "a008", "course": "c50", "x": 8, "build": "synthetic-build", "app_version": "v1", "identity": {"instanceId": aws.group_instances[0], "accountId": "000000000000", "region": "us-east-1"}}
         self.assertIn("baseline", deployment.verify_service(config, outputs, aws, lambda _: body))
         for good_health, good_build in ((False, True), (True, False)):
             aws.healthy = good_health

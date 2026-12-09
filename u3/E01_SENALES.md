@@ -20,8 +20,8 @@ flowchart LR
     ALB["ALB na-u3-c50-a008-aws-alb<br/>listener HTTP 80"]
     TG["Target Group …-aws-tg<br/>/health, matcher 200, 15 s × 2"]
     subgraph ASG["ASG na-u3-c50-a008-aws-asg · min 2 · inicial 2 · máx 3<br/>health_check_type ELB · mantenimiento 100–166 %"]
-      EC2A["EC2 Ubuntu 24.04 · Portal U3 0.1.1<br/>subred 10.8.10.0/24 (AZ a)"]
-      EC2B["EC2 Ubuntu 24.04 · Portal U3 0.1.1<br/>subred 10.8.20.0/24 (AZ b)"]
+      EC2A["EC2 Ubuntu 24.04 · Portal U3 0.1.2<br/>subred 10.8.10.0/24 (AZ a)"]
+      EC2B["EC2 Ubuntu 24.04 · Portal U3 0.1.2<br/>subred 10.8.20.0/24 (AZ b)"]
     end
     LT["Launch Template: IMDSv2, EBS cifrado,<br/>monitoreo detallado, user data base64gzip,<br/>LabInstanceProfile"]
     POL["Target tracking<br/>ASGAverageCPUUtilization 25 %"]
@@ -50,8 +50,9 @@ Relaciones clave:
   target tracking (capacidad) y la salud ELB del ASG (reemplazo).
 - El Portal nunca modifica EC2/ASG/ELB/CloudWatch. La falla la inyecta el operador; la corrección
   la ejecuta el ASG.
-- `/api/check` (paquete 0.1.1) es una comprobación funcional local: no consulta S3. `/api/status`
-  sí lee la coordinación S3. Discrepancia con el README docente registrada.
+- `/api/check` (paquete 0.1.2) es una comprobación funcional local: no consulta S3. `/api/status`
+  sí lee la coordinación S3. La discrepancia del README 0.1.1 quedó corregida por el docente en
+  el README 0.1.2 ("`/api/check` y `/health` son comprobaciones locales: no consultan S3").
 
 ## Matriz de señales
 

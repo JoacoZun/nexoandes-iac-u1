@@ -248,7 +248,7 @@ def verify_service(config, outputs, aws=aws_json, fetch=None, http=True):
                 return json.load(response)
     body = fetch(url)
     require(body.get("functional") is True and body.get("phase") == "U3" and body.get("student") == "a008" and body.get("course") == "c50" and body.get("x") == 8, "Portal function/identity mismatch")
-    require(body.get("provider") == "AWS" and body.get("package_version") == "0.1.1", "Wrong provider or teacher package")
+    require(body.get("provider") == "AWS" and body.get("package_version") == "0.1.2", "Wrong provider or teacher package")
     require(body.get("build") == config["build_ref"] and body.get("app_version") == config["app_version"], "Portal build/version mismatch")
     require(body.get("identity", {}).get("instanceId") in members, "Response is not from healthy ASG member")
     require(body["identity"].get("accountId") == dep["account_id"] and body["identity"].get("region") == dep["region"], "Backend account/region mismatch")

@@ -32,7 +32,7 @@ run "identity_and_separate_state" {
 run "render_and_compress" {
   command = plan
   assert {
-    condition     = output.bootstrap.compressed_bytes > 0 && output.bootstrap.compressed_bytes < 16384 && output.bootstrap.encoding == "base64gzip_once" && output.bootstrap.template_sha256 == "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf"
+    condition     = output.bootstrap.compressed_bytes > 0 && output.bootstrap.compressed_bytes < 16384 && output.bootstrap.encoding == "base64gzip_once" && output.bootstrap.template_sha256 == "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6"
     error_message = "Comprobar plantilla intacta y payload gzip completo menor de 16 KiB."
   }
   assert {

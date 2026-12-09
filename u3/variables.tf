@@ -31,7 +31,7 @@ variable "build_ref" {
 }
 
 variable "app_version" {
-  description = "Versión funcional explícita; package_version docente 0.1.1 es otro campo."
+  description = "Versión funcional explícita; package_version docente 0.1.2 es otro campo."
   type        = string
   nullable    = false
   validation {

@@ -10,7 +10,8 @@ Leyenda: ✅ obtenida y archivada · ⏳ pendiente · ⚠️ obtenida con restri
 ## E01 — Arquitectura y señales (CE1)
 - ✅ Diagrama y matriz de señales: `u3/E01_SENALES.md`
 - ⏳ Versión final del diagrama con **diseño vs. operativo** e IDs reales de recursos (petición explícita del docente en U2)
-- ✅ Discrepancia `/api/check` (README docente frente a código 0.1.1) registrada
+- ✅ Discrepancia `/api/check` (README 0.1.1 frente a código) registrada; resuelta por el docente en el paquete 0.1.2
+- ✅ Actualización del material docente 0.1.1 → 0.1.2 (8 dic 2026) registrada; versión efectiva en EC2 a comprobar con `package_version` de `/api/check`
 
 ## E02 — Plan previo y autorización (CE3, CE5)
 - ✅ Plan: `u3/E02_PLAN_ENSAYOS.md` (aceptación, detención, capacidad, recuperación, ventanas)
