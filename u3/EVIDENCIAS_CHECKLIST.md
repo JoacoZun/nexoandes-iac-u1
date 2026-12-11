@@ -9,7 +9,7 @@ Leyenda: ✅ obtenida y archivada · ⏳ pendiente · ⚠️ obtenida con restri
 
 ## E01 — Arquitectura y señales (CE1)
 - ✅ Diagrama y matriz de señales: `u3/E01_SENALES.md`
-- ⏳ Versión final del diagrama con **diseño vs. operativo** e IDs reales de recursos (petición explícita del docente en U2)
+- ✅ Diagrama final con **diseño vs. operativo** e IDs reales, tabla de correspondencia y vínculo condición–acción con horas y causas de AWS → `u3/E01_SENALES.md`, `u3/evidencias/E01_diagrama.png`
 - ✅ Discrepancia `/api/check` (README 0.1.1 frente a código) registrada; resuelta por el docente en el paquete 0.1.2
 - ✅ Actualización del material docente 0.1.1 → 0.1.2 (8 dic 2026) registrada; versión efectiva en EC2 a comprobar con `package_version` de `/api/check`
 
