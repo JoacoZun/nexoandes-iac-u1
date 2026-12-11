@@ -134,13 +134,24 @@ def preflight(config, stage, aws=aws_json):
     return {"other_ec2_count": other, "total_nonterminated": len(instances), "own_asg": own_name}
 
 
+ALB_INGRESS_ADDRESS = "module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["
+
+
 def inspect_plan(plan, stage):
     require(not plan.get("errored", False), "Plan errored")
+    alb_ingress_creates = sum(1 for c in plan.get("resource_changes", [])
+                              if c.get("address", "").startswith(ALB_INGRESS_ADDRESS) and c["change"]["actions"] == ["create"])
     for change in plan.get("resource_changes", []):
         kind, actions = change["type"], change["change"]["actions"]
         require(kind.startswith("aws_") and not kind.startswith("aws_iam_") and kind not in ("aws_s3_object", "aws_s3_bucket_object", "aws_instance"), "Disallowed resource")
         require(kind != "aws_s3_bucket", "aws_s3_bucket is not manageable in Learner Lab (SCP denies GetBucketObjectLockConfiguration); bucket is created by the approved apply")
-        require("delete" not in actions, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
+        if "delete" in actions:
+            # Única excepción: rotación de la IP pública del operador. La regla de entrada HTTP
+            # del ALB se indexa por CIDR; cambiar la IP elimina la regla anterior y crea otra.
+            # Se exige que el mismo plan cree al menos una regla de reemplazo (sin quedar abierto ni sin acceso).
+            rotation = (kind == "aws_vpc_security_group_ingress_rule" and actions == ["delete"]
+                        and change["address"].startswith(ALB_INGRESS_ADDRESS) and alb_ingress_creates > 0)
+            require(rotation, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
         if stage == "dependencies":
             require(kind not in ("aws_autoscaling_group", "aws_autoscaling_policy"), "Dependencies cannot create or retire an ASG")
 

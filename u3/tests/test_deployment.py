@@ -193,6 +193,17 @@ class DeploymentTests(unittest.TestCase):
         with self.assertRaises(deployment.GateError):
             deployment.retire_coordination_bucket(config, config["state_bucket_name"], "p", untagged)
 
+    def test_plan_allows_only_operator_ip_rotation_delete(self):
+        old = {"type": "aws_vpc_security_group_ingress_rule", "address": 'module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["198.51.100.1/32"]', "change": {"actions": ["delete"]}}
+        new = {"type": "aws_vpc_security_group_ingress_rule", "address": 'module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["198.51.100.2/32"]', "change": {"actions": ["create"]}}
+        deployment.inspect_plan({"resource_changes": [old, new]}, "portal")
+        for bad in ([old],
+                    [{**old, "address": "module.infrastructure.aws_vpc_security_group_ingress_rule.portal_http"}, new],
+                    [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["delete"]}}, new],
+                    [{**old, "change": {"actions": ["delete", "create"]}}, new]):
+            with self.assertRaises(deployment.GateError):
+                deployment.inspect_plan({"resource_changes": bad}, "portal")
+
     def test_post_plan_differences_are_recorded_not_hidden(self):
         self.assertEqual(deployment.post_plan_summary(0, "a" * 40, "1")["interpretation"], "no differences")
         self.assertIn("review", deployment.post_plan_summary(2, "a" * 40, "1")["interpretation"])
