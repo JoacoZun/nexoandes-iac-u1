@@ -3,7 +3,7 @@ cc68a98ed617ae39c0d355b2170e770893f83893ded731437f6bcbff1c6a9fe4  ./01-despliegu
 2518c0754f364b6fdaa017ce0a0cdc8ca4d8dc861b17a943ec32832a5471cdee  ./01-despliegue-portal/watch_capacity.csv
 bf7e2cb7170a164789627a21111b456e28956e1a6004a476634160fa97da8692  ./01-despliegue-portal/watch_portal.csv
 0e43bc7c994616c406d35469cad22e4fbc98c0661f965ad29a460945a920a902  ./02-base/snapshot.json
-ecc7e77e50c561ad0909ca3ebe0ac7e733bbcde5325de038828aae7e6687ae0b  ./03-demanda-01/cloudwatch_1min.csv
+da86c1c8ce64c8948ccbd6920bbe402fee8b6ac152445228f468a9568f57e8ae  ./03-demanda-01/cloudwatch_1min.csv
 701a926bb777a647b19e310f6701d3ef25debc8db7c570f13b310cb646ad86ac  ./03-demanda-01/intentos-abortados/demanda-01-20261211T150105Z/notes.jsonl
 19ae95201b811e795a77e1faa4792337d6ed2b83dbcf74793e60307d7c0cabc8  ./03-demanda-01/intentos-abortados/demanda-01-20261211T150105Z/summary.json
 343a39f51cc991b3c5cbae07c5600a20882eb045b9170a2ba76f907ab820a9af  ./03-demanda-01/meta.json
@@ -12,7 +12,7 @@ ecc7e77e50c561ad0909ca3ebe0ac7e733bbcde5325de038828aae7e6687ae0b  ./03-demanda-0
 d3dfb433e66ca7ccece749fc21723d7cede0b77e281582c8db990f5e598e0f7c  ./03-demanda-01/watch_capacity.csv
 64a0b641bc06393683f165f5021784ea0561e85fcb44be46f7825e15af69d71f  ./03-demanda-01/watch_portal.csv
 f759058eb1e35156e173b58b4e38fcc646d8a107e27bac82758bd5d198cd15fa  ./04-falla-01/base-falla/snapshot.json
-07d7be4517560067af5adf75ff03e10f2cf08b5a609c930568da539915c6e459  ./04-falla-01/cloudwatch_1min.csv
+4dd1005b841c8be077f03e623d0c272af5437b781bac254b39816608b333c867  ./04-falla-01/cloudwatch_1min.csv
 d517f385f3bd357b3fd89c258db50dcd52687b09917974cc2adc539a3235c4ff  ./04-falla-01/meta.json
 5c3556859bb1f57ea0ac7598b40f264697d22955258808e44ce84c8616bc00a4  ./04-falla-01/notes.jsonl
 596f653d8efd9cc5e2e2bff5ba97dece2f592d816a31fbeca2dd1d3c75ed36ad  ./04-falla-01/summary.json
