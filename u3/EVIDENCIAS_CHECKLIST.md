@@ -39,7 +39,7 @@ Leyenda: ✅ obtenida y archivada · ⏳ pendiente · ⚠️ obtenida con restri
 - ✅ `1b670ce5-d4ba-429a-a2d9-7442941c2b22`, `i-0960a80f63951f3ec`, 300 s / 70 % / 2 procesos, 15:21:18–15:26:18 UTC
 - ✅ AlarmHigh 15:25:26 → actividad 2→3 (causa: alarma) → `i-0aa2d821cce31db16` healthy → visible en `/api/check` → E04-05, E04-06
 - ✅ Fin de carga 15:26:18 → AlarmLow 15:42:33 → actividad 3→2 (causa: alarma) → 2/2 estable desde 15:43:49 → E04-07, E04-08
-- ✅ Cierre 15:49:27 tras ≥5 min en 2/2; disponibilidad 1227/1227 HTTP 200
+- ✅ Cierre 15:49:27 tras ≥5 min en 2/2; disponibilidad 1373/1373 HTTP 200 en todo el registro (15:04:55–15:50:39)
 
 ## E06 — Ensayo de falla (CE6)
 - ✅ Observador `falla-01-20261211T155129Z` + snapshot `base-falla` → `u3/evidencias/04-falla-01/`. Desviación: solo 16 s de registro previo a la inyección

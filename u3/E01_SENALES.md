@@ -100,7 +100,7 @@ Relaciones clave:
 | S1 < 17,5 % en 15 periodos de 60 s | AlarmLow → misma política | desired 3→2 | 15:42:33 "…AlarmLow… triggered policy … from 3 to 2"; 16 min 15 s después del fin de la carga |
 | S3: 2 chequeos fallidos de `/health` | ASG con `health_check_type = ELB` | reemplazo de la instancia | 15:53:08 "an instance was launched in response to an unhealthy instance needing to be replaced"; 15:58:31 "taken out of service in response to an ELB system health check failure" |
 | S4 ≥ 1 en 2 de 2 periodos | Ninguno (informativa) | solo aviso | Observada en ALARM de 15:56:08 a 16:01:11 (consultas cada 10 s); no produjo ninguna actividad |
-| S7 ≠ 200 | Ninguno (aceptación) | registrar degradación | 6 × 503 entre 15:51:49 y 15:52:07; 1227/1227 × 200 en demanda |
+| S7 ≠ 200 | Ninguno (aceptación) | registrar degradación | 6 × 503 entre 15:51:49 y 15:52:07; 1373/1373 × 200 en todo el registro de demanda |
 
 ## Matriz de señales
 
