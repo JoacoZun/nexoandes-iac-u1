@@ -1,0 +1,56 @@
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+bootstrap = {
+  "app_version" = "v1"
+  "build" = "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce"
+  "compressed_bytes" = 12714
+  "rendered_sha256" = "3cf378b4e83a6a5a9efc3932059a6a8789c3d6d12f48756ffa6fef7d2d9b8d59"
+  "template_sha256" = "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6"
+}
+context = {
+  "course_basis" = "c50 equivalencia asumida"
+  "stage" = "portal"
+  "state_bucket" = "nexoandes-tfstate-est8-1793333880"
+  "state_key" = "u3/c50/a008/aws/terraform.tfstate"
+}
+controller = {
+  "desired_capacity_owner" = "ASG_policy_after_creation"
+  "enabled" = true
+  "initial" = 2
+  "instance_refresh" = false
+  "kind" = "ASG_target_tracking_and_ELB_health"
+  "maximum" = 3
+  "minimum" = 2
+  "observed_state" = null
+  "planned_inventory_upper_bound" = 5
+  "policy_arn" = "arn:aws:autoscaling:us-east-1:<ACCOUNT_ID>:scalingPolicy:59288e33-82c5-4296-b5e5-0f40e4c982c9:autoScalingGroupName/na-u3-c50-a008-aws-asg:policyName/na-u3-c50-a008-cpu-target"
+  "reserve" = 2
+  "service_linked_role_passed_to_api" = false
+  "service_linked_role_verified" = "arn:aws:iam::<ACCOUNT_ID>:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+}
+coordination = {
+  "bucket" = "na-u3-c50-a008-control-ff18f2"
+  "bucket_created_by" = "pipeline CLI after approval (SCP denies GetBucketObjectLockConfiguration)"
+  "operator_key" = "na-u3-c50-a008/control/operator.json"
+  "prefix" = "na-u3-c50-a008/control"
+  "token_managed_by_terraform" = false
+}
+endpoint = {
+  "dns_name" = "na-u3-c50-a008-aws-alb-1924410065.us-east-1.elb.amazonaws.com"
+  "url" = "http://na-u3-c50-a008-aws-alb-1924410065.us-east-1.elb.amazonaws.com"
+}
+ids = {
+  "alb_arn" = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b"
+  "asg_name" = "na-u3-c50-a008-aws-asg"
+  "launch_template_id" = "lt-02504fe180940d307"
+  "subnet_ids" = [
+    "subnet-0c9d4c56c05319231",
+    "subnet-05f0f3f14a0d32df0",
+  ]
+  "target_group_arn" = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+  "vpc_id" = "vpc-057751fa973aadd14"
+}
+

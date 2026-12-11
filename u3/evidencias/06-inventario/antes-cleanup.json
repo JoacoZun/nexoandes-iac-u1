@@ -1,0 +1,133 @@
+{
+  "label": "antes-cleanup",
+  "queried_utc": "20261211T161909Z",
+  "regions": {
+    "us-east-1": {
+      "ec2_nonterminated": [
+        {
+          "id": "i-0cb23273d4c18d5e7",
+          "state": "running",
+          "name": "na-u3-c50-a008-aws-portal"
+        },
+        {
+          "id": "i-0960a80f63951f3ec",
+          "state": "running",
+          "name": "na-u3-c50-a008-aws-portal"
+        }
+      ],
+      "ebs_volumes": [
+        {
+          "id": "vol-0f3e184968fb7b572",
+          "state": "in-use"
+        },
+        {
+          "id": "vol-0ef4e09415e4cc384",
+          "state": "in-use"
+        }
+      ],
+      "asg": [
+        {
+          "name": "na-u3-c50-a008-aws-asg",
+          "desired": 2
+        }
+      ],
+      "launch_templates_u3": [
+        "na-u3-c50-a008-aws-20261206202845857500000001"
+      ],
+      "load_balancers_u3": [
+        "na-u3-c50-a008-aws-alb"
+      ],
+      "target_groups_u3": [
+        "na-u3-c50-a008-aws-tg"
+      ],
+      "vpcs_u3": [
+        "vpc-057751fa973aadd14"
+      ],
+      "subnets_u3": [
+        "subnet-05f0f3f14a0d32df0",
+        "subnet-0c9d4c56c05319231"
+      ],
+      "route_tables_u3": [
+        "rtb-00ce4309d9f8732b0",
+        "rtb-0c14ddaf66c632fc9"
+      ],
+      "security_groups_u3": [
+        "default",
+        "na-u3-c50-a008-aws-alb-20261206192552692800000003",
+        "na-u3-c50-a008-aws-ec2-20261206192552689400000002"
+      ],
+      "network_interfaces_u3": [
+        "eni-07854518c8a988b5f",
+        "eni-09542faa15c8da600",
+        "eni-0c035d7a9cd5754dc",
+        "eni-0fb375b92e0cb4c2c"
+      ],
+      "internet_gateways_u3": [
+        "igw-0a79b587c1a34bc75"
+      ],
+      "elastic_ips": [
+        {
+          "allocation": "eipalloc-0280467ad165ff70f",
+          "associated": true,
+          "eni": "eni-0c035d7a9cd5754dc",
+          "service_managed": "alb",
+          "owner": "U3 (ALB, administrada por AWS)",
+          "name": null
+        },
+        {
+          "allocation": "eipalloc-099e80c55ad8bffd6",
+          "associated": true,
+          "eni": "eni-0fb375b92e0cb4c2c",
+          "service_managed": "alb",
+          "owner": "U3 (ALB, administrada por AWS)",
+          "name": null
+        }
+      ],
+      "alarms_u3": [
+        "TargetTracking-na-u3-c50-a008-aws-asg-AlarmHigh-a7d4f80e-cd63-40f1-b8bf-630b8d1de4a2",
+        "TargetTracking-na-u3-c50-a008-aws-asg-AlarmLow-9381ae56-c07f-45e3-be2c-4440e2b5ed4d",
+        "na-u3-c50-a008-unhealthy-target"
+      ]
+    },
+    "us-west-2": {
+      "ec2_nonterminated": [],
+      "ebs_volumes": [],
+      "asg": [],
+      "launch_templates_u3": [],
+      "load_balancers_u3": [],
+      "target_groups_u3": [],
+      "vpcs_u3": [],
+      "subnets_u3": [],
+      "route_tables_u3": [],
+      "security_groups_u3": [],
+      "network_interfaces_u3": [],
+      "internet_gateways_u3": [],
+      "elastic_ips": [],
+      "alarms_u3": []
+    }
+  },
+  "global": {
+    "dashboards_u3": [
+      "na-u3-c50-a008-operations"
+    ]
+  },
+  "backend": {
+    "backend_bucket": "nexoandes-tfstate-est8-1793333880",
+    "state_key": "u3/c50/a008/aws/terraform.tfstate",
+    "public_access_blocked": true,
+    "encryption": [
+      "AES256"
+    ],
+    "versioning": "Enabled",
+    "locking": "S3 native lockfile (use_lockfile = true)",
+    "state_object_present": true,
+    "state_resources_count": {
+      "resource_blocks": 24,
+      "resource_instances": 27
+    },
+    "lock_object_present": false,
+    "coordination_bucket": "na-u3-c50-a008-control-ff18f2",
+    "coordination_bucket_present": true
+  },
+  "query_errors": []
+}

@@ -1,0 +1,4 @@
+{"utc": "2026-12-11T15:51:29.885Z", "note": "observer_started"}
+{"utc": "2026-12-11T15:52:29.161Z", "note": "fault_injected trial=881f7865 instance=i-0a86782a857b4fce6"}
+{"utc": "2026-12-11T16:15:13.909Z", "note": "FIN"}
+{"utc": "2026-12-11T16:15:14.730Z", "note": "observer_stopping"}

@@ -1,0 +1,4 @@
+{"utc": "2026-12-11T15:04:55.130Z", "note": "observer_started"}
+{"utc": "2026-12-11T15:21:48.843Z", "note": "load_started instance=i-0960a80f63951f3ec"}
+{"utc": "2026-12-11T15:50:40.068Z", "note": "FIN"}
+{"utc": "2026-12-11T15:50:40.909Z", "note": "observer_stopping"}

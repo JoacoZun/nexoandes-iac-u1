@@ -1,0 +1,260 @@
+{
+  "generated_utc": "2026-12-11T15:02:17.051Z",
+  "meta": {
+    "label": "despliegue-portal",
+    "started_utc": "2026-12-11T14:23:42.225Z",
+    "endpoint": "http://na-u3-c50-a008-aws-alb-1924410065.us-east-1.elb.amazonaws.com",
+    "path": "/api/check",
+    "asg": "na-u3-c50-a008-aws-asg",
+    "region": "us-east-1",
+    "http_interval_seconds": 2.0,
+    "http_timeout_seconds": 4.0,
+    "aws_interval_seconds": 10.0,
+    "metrics_interval_seconds": 60.0,
+    "gap_tolerance_seconds": 10.0,
+    "planned_minutes": 45.0,
+    "commit": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+    "observer": "operator workstation, independent from EC2 instances",
+    "python": "3.15.2"
+  },
+  "http": {
+    "samples": 1158,
+    "by_status": {
+      "None": 375,
+      "503": 60,
+      "502": 128,
+      "200": 595
+    },
+    "transport_errors": 375,
+    "backends": {
+      "i-0960a80f63951f3ec": 295,
+      "i-0a86782a857b4fce6": 300
+    },
+    "versions": {
+      "v1": 595
+    },
+    "builds": {
+      "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce": 595
+    },
+    "functional_false": 0,
+    "gaps_over_tolerance": [],
+    "max_gap_seconds": 4.216,
+    "non_200_streaks": [
+      {
+        "first_utc": "2026-12-11T14:23:42.310Z",
+        "last_utc": "2026-12-11T14:49:57.431Z",
+        "count": 555,
+        "statuses": {
+          "None": 375,
+          "503": 60,
+          "502": 120
+        }
+      },
+      {
+        "first_utc": "2026-12-11T14:49:58.048Z",
+        "last_utc": "2026-12-11T14:49:58.048Z",
+        "count": 1,
+        "statuses": {
+          "502": 1
+        }
+      },
+      {
+        "first_utc": "2026-12-11T14:49:58.958Z",
+        "last_utc": "2026-12-11T14:49:59.221Z",
+        "count": 2,
+        "statuses": {
+          "502": 2
+        }
+      },
+      {
+        "first_utc": "2026-12-11T14:50:00.210Z",
+        "last_utc": "2026-12-11T14:50:00.210Z",
+        "count": 1,
+        "statuses": {
+          "502": 1
+        }
+      },
+      {
+        "first_utc": "2026-12-11T14:50:00.891Z",
+        "last_utc": "2026-12-11T14:50:00.891Z",
+        "count": 1,
+        "statuses": {
+          "502": 1
+        }
+      },
+      {
+        "first_utc": "2026-12-11T14:50:01.502Z",
+        "last_utc": "2026-12-11T14:50:01.502Z",
+        "count": 1,
+        "statuses": {
+          "502": 1
+        }
+      },
+      {
+        "first_utc": "2026-12-11T14:50:02.143Z",
+        "last_utc": "2026-12-11T14:50:02.143Z",
+        "count": 1,
+        "statuses": {
+          "502": 1
+        }
+      },
+      {
+        "first_utc": "2026-12-11T14:50:02.744Z",
+        "last_utc": "2026-12-11T14:50:02.744Z",
+        "count": 1,
+        "statuses": {
+          "502": 1
+        }
+      }
+    ],
+    "first_utc": "2026-12-11T14:23:42.310Z",
+    "last_utc": "2026-12-11T15:02:16.312Z",
+    "first_non_200_utc": "2026-12-11T14:23:42.310Z",
+    "last_non_200_utc": "2026-12-11T14:50:02.744Z"
+  },
+  "aws": {
+    "snapshots": 213,
+    "query_errors": 150,
+    "state_changes": [
+      {
+        "utc": "2026-12-11T14:23:42.311Z",
+        "desired": null,
+        "inservice_healthy": [],
+        "members": [],
+        "targets": []
+      },
+      {
+        "utc": "2026-12-11T14:49:04.886Z",
+        "desired": 2,
+        "inservice_healthy": [],
+        "members": [
+          "i-0a86782a857b4fce6:Pending:Healthy"
+        ],
+        "targets": []
+      },
+      {
+        "utc": "2026-12-11T14:49:23.500Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-0960a80f63951f3ec",
+          "i-0a86782a857b4fce6"
+        ],
+        "members": [
+          "i-0960a80f63951f3ec:InService:Healthy",
+          "i-0a86782a857b4fce6:InService:Healthy"
+        ],
+        "targets": [
+          "i-0960a80f63951f3ec:initial",
+          "i-0a86782a857b4fce6:initial"
+        ]
+      },
+      {
+        "utc": "2026-12-11T14:49:34.991Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-0960a80f63951f3ec",
+          "i-0a86782a857b4fce6"
+        ],
+        "members": [
+          "i-0960a80f63951f3ec:InService:Healthy",
+          "i-0a86782a857b4fce6:InService:Healthy"
+        ],
+        "targets": [
+          "i-0960a80f63951f3ec:unhealthy",
+          "i-0a86782a857b4fce6:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-11T14:50:22.923Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-0960a80f63951f3ec",
+          "i-0a86782a857b4fce6"
+        ],
+        "members": [
+          "i-0960a80f63951f3ec:InService:Healthy",
+          "i-0a86782a857b4fce6:InService:Healthy"
+        ],
+        "targets": [
+          "i-0960a80f63951f3ec:unhealthy",
+          "i-0a86782a857b4fce6:healthy"
+        ]
+      },
+      {
+        "utc": "2026-12-11T14:50:41.129Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-0960a80f63951f3ec",
+          "i-0a86782a857b4fce6"
+        ],
+        "members": [
+          "i-0960a80f63951f3ec:InService:Healthy",
+          "i-0a86782a857b4fce6:InService:Healthy"
+        ],
+        "targets": [
+          "i-0960a80f63951f3ec:healthy",
+          "i-0a86782a857b4fce6:healthy"
+        ]
+      }
+    ],
+    "activities": [
+      {
+        "id": "23268996-512d-e96d-a721-8cddf53df8d3",
+        "start": "2026-12-11T14:49:07.194000+00:00",
+        "end": "2026-12-11T14:54:23+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0a86782a857b4fce6",
+        "cause": "At 2026-12-11T14:49:00Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-11T14:49:05Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "a7668996-512e-babd-c2d7-2940ad5e0ae5",
+        "start": "2026-12-11T14:49:07.246000+00:00",
+        "end": "2026-12-11T14:54:12+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0960a80f63951f3ec",
+        "cause": "At 2026-12-11T14:49:00Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-11T14:49:05Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      }
+    ],
+    "alarm_states_seen": [
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "INSUFFICIENT_DATA",
+        "updated": "2026-12-06T16:28:08.610000-03:00"
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmHigh-a7d4f80e-cd63-40f1-b8bf-630b8d1de4a2",
+        "state": "INSUFFICIENT_DATA",
+        "updated": "2026-12-11T11:50:38.565000-03:00"
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmLow-9381ae56-c07f-45e3-be2c-4440e2b5ed4d",
+        "state": "INSUFFICIENT_DATA",
+        "updated": "2026-12-11T11:50:38.621000-03:00"
+      },
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "OK",
+        "updated": "2026-12-11T11:53:19.530000-03:00"
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmHigh-a7d4f80e-cd63-40f1-b8bf-630b8d1de4a2",
+        "state": "OK",
+        "updated": "2026-12-11T11:55:26.052000-03:00"
+      }
+    ],
+    "max_inventory_nonterminated": 2
+  },
+  "notes": [
+    {
+      "utc": "2026-12-11T14:23:42.311Z",
+      "note": "observer_started"
+    },
+    {
+      "utc": "2026-12-11T15:02:16.940Z",
+      "note": "observer_stopping"
+    }
+  ],
+  "interpretation": "Hechos registrados; la aceptación se evalúa contra el plan E02 aprobado, no automáticamente."
+}

@@ -1,0 +1,1159 @@
+sent_utc,received_utc,seq,status,latency_ms,transport_error,instance_id,availability_zone,functional,app_version,build,package_version
+2026-12-11T14:23:42.310Z,2026-12-11T14:23:46.525Z,0,,4215.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:23:46.526Z,2026-12-11T14:23:50.535Z,1,,4009.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:23:50.535Z,2026-12-11T14:23:54.569Z,2,,4033.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:23:54.569Z,2026-12-11T14:23:58.613Z,3,,4043.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:23:58.613Z,2026-12-11T14:24:02.657Z,4,,4044.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:02.660Z,2026-12-11T14:24:06.709Z,5,,4049.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:06.709Z,2026-12-11T14:24:10.742Z,6,,4033.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:10.743Z,2026-12-11T14:24:14.781Z,7,,4038.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:14.781Z,2026-12-11T14:24:18.806Z,8,,4024.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:18.806Z,2026-12-11T14:24:22.837Z,9,,4030.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:22.837Z,2026-12-11T14:24:26.856Z,10,,4018.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:26.856Z,2026-12-11T14:24:30.885Z,11,,4029.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:30.886Z,2026-12-11T14:24:34.927Z,12,,4041.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:34.927Z,2026-12-11T14:24:38.957Z,13,,4030.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:38.957Z,2026-12-11T14:24:42.987Z,14,,4030.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:42.988Z,2026-12-11T14:24:47.086Z,15,,4098.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:47.086Z,2026-12-11T14:24:51.114Z,16,,4028.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:51.115Z,2026-12-11T14:24:55.150Z,17,,4035.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:55.150Z,2026-12-11T14:24:59.181Z,18,,4031.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:24:59.181Z,2026-12-11T14:25:03.214Z,19,,4033.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:03.215Z,2026-12-11T14:25:07.249Z,20,,4034.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:07.249Z,2026-12-11T14:25:11.277Z,21,,4027.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:11.277Z,2026-12-11T14:25:15.310Z,22,,4033.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:15.311Z,2026-12-11T14:25:19.338Z,23,,4027.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:19.338Z,2026-12-11T14:25:23.364Z,24,,4026.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:23.364Z,2026-12-11T14:25:27.398Z,25,,4033.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:27.398Z,2026-12-11T14:25:31.421Z,26,,4023.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:31.421Z,2026-12-11T14:25:35.444Z,27,,4022.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:35.445Z,2026-12-11T14:25:39.454Z,28,,4009.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:39.454Z,2026-12-11T14:25:43.467Z,29,,4013.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:43.468Z,2026-12-11T14:25:47.529Z,30,,4061.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:47.530Z,2026-12-11T14:25:51.553Z,31,,4022.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:51.553Z,2026-12-11T14:25:55.576Z,32,,4022.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:55.576Z,2026-12-11T14:25:59.590Z,33,,4014.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:25:59.590Z,2026-12-11T14:26:03.631Z,34,,4040.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:03.631Z,2026-12-11T14:26:07.666Z,35,,4034.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:07.666Z,2026-12-11T14:26:11.687Z,36,,4020.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:11.687Z,2026-12-11T14:26:15.721Z,37,,4034.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:15.722Z,2026-12-11T14:26:19.752Z,38,,4030.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:19.752Z,2026-12-11T14:26:23.785Z,39,,4032.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:23.785Z,2026-12-11T14:26:27.808Z,40,,4022.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:27.808Z,2026-12-11T14:26:31.837Z,41,,4028.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:31.837Z,2026-12-11T14:26:35.877Z,42,,4040.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:35.877Z,2026-12-11T14:26:39.924Z,43,,4046.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:39.924Z,2026-12-11T14:26:43.963Z,44,,4038.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:43.963Z,2026-12-11T14:26:48.005Z,45,,4042.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:48.005Z,2026-12-11T14:26:52.070Z,46,,4064.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:52.070Z,2026-12-11T14:26:56.089Z,47,,4018.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:26:56.089Z,2026-12-11T14:27:00.122Z,48,,4032.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:00.122Z,2026-12-11T14:27:04.165Z,49,,4042.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:04.165Z,2026-12-11T14:27:08.193Z,50,,4027.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:08.193Z,2026-12-11T14:27:12.214Z,51,,4021.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:12.215Z,2026-12-11T14:27:16.256Z,52,,4041.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:16.256Z,2026-12-11T14:27:20.343Z,53,,4087.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:20.343Z,2026-12-11T14:27:24.382Z,54,,4038.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:24.383Z,2026-12-11T14:27:28.409Z,55,,4026.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:28.409Z,2026-12-11T14:27:32.456Z,56,,4047.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:32.456Z,2026-12-11T14:27:36.492Z,57,,4035.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:36.493Z,2026-12-11T14:27:40.518Z,58,,4025.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:40.518Z,2026-12-11T14:27:44.558Z,59,,4040.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:44.559Z,2026-12-11T14:27:48.632Z,60,,4072.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:48.632Z,2026-12-11T14:27:52.659Z,61,,4026.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:52.659Z,2026-12-11T14:27:56.696Z,62,,4037.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:27:56.696Z,2026-12-11T14:28:00.740Z,63,,4043.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:00.740Z,2026-12-11T14:28:04.772Z,64,,4031.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:04.772Z,2026-12-11T14:28:08.809Z,65,,4036.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:08.809Z,2026-12-11T14:28:12.853Z,66,,4044.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:12.854Z,2026-12-11T14:28:16.905Z,67,,4051.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:16.906Z,2026-12-11T14:28:20.939Z,68,,4033.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:20.939Z,2026-12-11T14:28:24.949Z,69,,4010.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:24.950Z,2026-12-11T14:28:28.977Z,70,,4027.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:28.977Z,2026-12-11T14:28:33.014Z,71,,4037.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:33.014Z,2026-12-11T14:28:37.049Z,72,,4034.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:37.049Z,2026-12-11T14:28:41.084Z,73,,4034.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:41.084Z,2026-12-11T14:28:45.109Z,74,,4025.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:45.110Z,2026-12-11T14:28:49.152Z,75,,4042.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:49.152Z,2026-12-11T14:28:53.180Z,76,,4028.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:53.181Z,2026-12-11T14:28:57.212Z,77,,4030.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:28:57.212Z,2026-12-11T14:29:01.228Z,78,,4015.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:01.228Z,2026-12-11T14:29:05.234Z,79,,4006.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:05.234Z,2026-12-11T14:29:09.264Z,80,,4030.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:09.265Z,2026-12-11T14:29:13.284Z,81,,4019.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:13.285Z,2026-12-11T14:29:17.315Z,82,,4030.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:17.315Z,2026-12-11T14:29:21.346Z,83,,4031.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:21.347Z,2026-12-11T14:29:25.377Z,84,,4030.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:25.378Z,2026-12-11T14:29:29.409Z,85,,4031.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:29.409Z,2026-12-11T14:29:33.442Z,86,,4032.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:33.442Z,2026-12-11T14:29:37.468Z,87,,4026.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:37.468Z,2026-12-11T14:29:41.489Z,88,,4020.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:41.489Z,2026-12-11T14:29:45.527Z,89,,4037.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:45.527Z,2026-12-11T14:29:49.558Z,90,,4030.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:49.558Z,2026-12-11T14:29:53.596Z,91,,4037.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:53.596Z,2026-12-11T14:29:57.628Z,92,,4032.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:29:57.628Z,2026-12-11T14:30:01.659Z,93,,4030.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:01.659Z,2026-12-11T14:30:05.704Z,94,,4045.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:05.704Z,2026-12-11T14:30:09.738Z,95,,4033.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:09.738Z,2026-12-11T14:30:13.785Z,96,,4046.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:13.785Z,2026-12-11T14:30:17.823Z,97,,4037.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:17.823Z,2026-12-11T14:30:21.863Z,98,,4040.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:21.863Z,2026-12-11T14:30:25.909Z,99,,4045.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:25.909Z,2026-12-11T14:30:29.944Z,100,,4034.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:29.944Z,2026-12-11T14:30:33.970Z,101,,4025.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:33.970Z,2026-12-11T14:30:37.993Z,102,,4023.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:37.993Z,2026-12-11T14:30:42.023Z,103,,4030.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:42.024Z,2026-12-11T14:30:46.068Z,104,,4044.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:46.068Z,2026-12-11T14:30:50.131Z,105,,4062.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:50.131Z,2026-12-11T14:30:54.177Z,106,,4046.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:54.178Z,2026-12-11T14:30:58.195Z,107,,4017.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:30:58.195Z,2026-12-11T14:31:02.227Z,108,,4031.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:02.227Z,2026-12-11T14:31:06.259Z,109,,4031.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:06.259Z,2026-12-11T14:31:10.305Z,110,,4046.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:10.306Z,2026-12-11T14:31:14.322Z,111,,4016.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:14.322Z,2026-12-11T14:31:18.341Z,112,,4018.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:18.341Z,2026-12-11T14:31:22.368Z,113,,4027.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:22.368Z,2026-12-11T14:31:26.376Z,114,,4007.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:26.376Z,2026-12-11T14:31:30.391Z,115,,4015.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:30.392Z,2026-12-11T14:31:34.406Z,116,,4014.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:34.406Z,2026-12-11T14:31:38.414Z,117,,4008.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:38.414Z,2026-12-11T14:31:42.446Z,118,,4031.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:42.446Z,2026-12-11T14:31:46.476Z,119,,4029.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:46.476Z,2026-12-11T14:31:50.507Z,120,,4030.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:50.507Z,2026-12-11T14:31:54.555Z,121,,4047.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:54.555Z,2026-12-11T14:31:58.581Z,122,,4025.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:31:58.581Z,2026-12-11T14:32:02.627Z,123,,4045.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:02.627Z,2026-12-11T14:32:06.662Z,124,,4034.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:06.662Z,2026-12-11T14:32:10.689Z,125,,4026.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:10.689Z,2026-12-11T14:32:14.731Z,126,,4042.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:14.731Z,2026-12-11T14:32:18.758Z,127,,4026.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:18.758Z,2026-12-11T14:32:22.793Z,128,,4035.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:22.794Z,2026-12-11T14:32:26.836Z,129,,4042.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:26.837Z,2026-12-11T14:32:30.867Z,130,,4030.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:30.868Z,2026-12-11T14:32:34.895Z,131,,4027.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:34.895Z,2026-12-11T14:32:38.940Z,132,,4045.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:38.940Z,2026-12-11T14:32:42.986Z,133,,4046.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:42.987Z,2026-12-11T14:32:47.033Z,134,,4046.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:47.034Z,2026-12-11T14:32:51.191Z,135,,4157.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:51.192Z,2026-12-11T14:32:55.238Z,136,,4045.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:55.238Z,2026-12-11T14:32:59.274Z,137,,4035.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:32:59.274Z,2026-12-11T14:33:03.310Z,138,,4035.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:03.310Z,2026-12-11T14:33:07.356Z,139,,4046.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:07.357Z,2026-12-11T14:33:11.379Z,140,,4022.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:11.379Z,2026-12-11T14:33:15.421Z,141,,4041.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:15.421Z,2026-12-11T14:33:19.439Z,142,,4017.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:19.439Z,2026-12-11T14:33:23.467Z,143,,4027.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:23.467Z,2026-12-11T14:33:27.516Z,144,,4049.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:27.517Z,2026-12-11T14:33:31.541Z,145,,4024.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:31.542Z,2026-12-11T14:33:35.579Z,146,,4037.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:35.579Z,2026-12-11T14:33:39.618Z,147,,4038.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:39.618Z,2026-12-11T14:33:43.667Z,148,,4048.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:43.667Z,2026-12-11T14:33:47.708Z,149,,4040.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:47.708Z,2026-12-11T14:33:51.782Z,150,,4074.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:51.783Z,2026-12-11T14:33:55.818Z,151,,4035.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:55.819Z,2026-12-11T14:33:59.850Z,152,,4031.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:33:59.851Z,2026-12-11T14:34:03.892Z,153,,4041.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:03.892Z,2026-12-11T14:34:07.924Z,154,,4032.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:07.924Z,2026-12-11T14:34:11.960Z,155,,4035.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:11.960Z,2026-12-11T14:34:15.990Z,156,,4029.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:15.990Z,2026-12-11T14:34:20.026Z,157,,4035.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:20.026Z,2026-12-11T14:34:24.054Z,158,,4028.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:24.055Z,2026-12-11T14:34:28.096Z,159,,4041.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:28.097Z,2026-12-11T14:34:32.127Z,160,,4030.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:32.127Z,2026-12-11T14:34:36.159Z,161,,4031.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:36.159Z,2026-12-11T14:34:40.180Z,162,,4020.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:40.180Z,2026-12-11T14:34:44.201Z,163,,4020.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:44.201Z,2026-12-11T14:34:48.242Z,164,,4041.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:48.242Z,2026-12-11T14:34:52.261Z,165,,4018.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:52.261Z,2026-12-11T14:34:56.298Z,166,,4037.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:34:56.298Z,2026-12-11T14:35:00.319Z,167,,4020.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:00.319Z,2026-12-11T14:35:04.348Z,168,,4028.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:04.348Z,2026-12-11T14:35:08.386Z,169,,4038.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:08.386Z,2026-12-11T14:35:12.420Z,170,,4033.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:12.420Z,2026-12-11T14:35:16.461Z,171,,4041.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:16.462Z,2026-12-11T14:35:20.498Z,172,,4036.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:20.499Z,2026-12-11T14:35:24.531Z,173,,4032.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:24.531Z,2026-12-11T14:35:28.572Z,174,,4041.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:28.573Z,2026-12-11T14:35:32.609Z,175,,4036.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:32.609Z,2026-12-11T14:35:36.648Z,176,,4038.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:36.648Z,2026-12-11T14:35:40.694Z,177,,4046.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:40.694Z,2026-12-11T14:35:44.713Z,178,,4019.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:44.713Z,2026-12-11T14:35:48.738Z,179,,4025.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:48.739Z,2026-12-11T14:35:52.811Z,180,,4072.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:52.811Z,2026-12-11T14:35:56.833Z,181,,4021.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:35:56.833Z,2026-12-11T14:36:00.866Z,182,,4032.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:00.866Z,2026-12-11T14:36:04.887Z,183,,4021.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:04.887Z,2026-12-11T14:36:08.931Z,184,,4043.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:08.931Z,2026-12-11T14:36:12.963Z,185,,4031.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:12.963Z,2026-12-11T14:36:17.003Z,186,,4040.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:17.004Z,2026-12-11T14:36:21.026Z,187,,4022.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:21.026Z,2026-12-11T14:36:25.049Z,188,,4023.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:25.050Z,2026-12-11T14:36:29.072Z,189,,4022.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:29.072Z,2026-12-11T14:36:33.115Z,190,,4042.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:33.115Z,2026-12-11T14:36:37.163Z,191,,4047.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:37.163Z,2026-12-11T14:36:41.191Z,192,,4027.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:41.191Z,2026-12-11T14:36:45.214Z,193,,4022.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:45.214Z,2026-12-11T14:36:49.242Z,194,,4027.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:49.242Z,2026-12-11T14:36:53.317Z,195,,4075.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:53.318Z,2026-12-11T14:36:57.339Z,196,,4021.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:36:57.339Z,2026-12-11T14:37:01.350Z,197,,4011.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:01.351Z,2026-12-11T14:37:05.399Z,198,,4048.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:05.399Z,2026-12-11T14:37:09.425Z,199,,4026.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:09.426Z,2026-12-11T14:37:13.455Z,200,,4029.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:13.455Z,2026-12-11T14:37:17.500Z,201,,4045.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:17.501Z,2026-12-11T14:37:21.532Z,202,,4031.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:21.532Z,2026-12-11T14:37:25.554Z,203,,4021.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:25.554Z,2026-12-11T14:37:29.593Z,204,,4039.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:29.593Z,2026-12-11T14:37:33.621Z,205,,4027.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:33.621Z,2026-12-11T14:37:37.656Z,206,,4035.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:37.656Z,2026-12-11T14:37:41.687Z,207,,4031.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:41.688Z,2026-12-11T14:37:45.699Z,208,,4011.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:45.699Z,2026-12-11T14:37:49.730Z,209,,4031.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:49.731Z,2026-12-11T14:37:53.747Z,210,,4016.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:53.748Z,2026-12-11T14:37:57.783Z,211,,4035.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:37:57.783Z,2026-12-11T14:38:01.807Z,212,,4023.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:01.807Z,2026-12-11T14:38:05.835Z,213,,4028.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:05.836Z,2026-12-11T14:38:09.852Z,214,,4016.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:09.852Z,2026-12-11T14:38:13.864Z,215,,4011.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:13.864Z,2026-12-11T14:38:17.891Z,216,,4027.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:17.892Z,2026-12-11T14:38:21.904Z,217,,4012.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:21.905Z,2026-12-11T14:38:25.929Z,218,,4024.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:25.930Z,2026-12-11T14:38:29.948Z,219,,4018.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:29.949Z,2026-12-11T14:38:33.975Z,220,,4026.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:33.976Z,2026-12-11T14:38:38.006Z,221,,4030.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:38.007Z,2026-12-11T14:38:42.035Z,222,,4028.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:42.035Z,2026-12-11T14:38:46.074Z,223,,4038.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:46.074Z,2026-12-11T14:38:50.103Z,224,,4029.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:50.103Z,2026-12-11T14:38:54.155Z,225,,4052.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:54.156Z,2026-12-11T14:38:58.191Z,226,,4035.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:38:58.191Z,2026-12-11T14:39:02.231Z,227,,4039.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:02.231Z,2026-12-11T14:39:06.278Z,228,,4046.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:06.278Z,2026-12-11T14:39:10.306Z,229,,4027.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:10.307Z,2026-12-11T14:39:14.335Z,230,,4028.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:14.335Z,2026-12-11T14:39:18.357Z,231,,4021.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:18.357Z,2026-12-11T14:39:22.378Z,232,,4021.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:22.378Z,2026-12-11T14:39:26.406Z,233,,4028.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:26.406Z,2026-12-11T14:39:30.445Z,234,,4038.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:30.446Z,2026-12-11T14:39:34.466Z,235,,4020.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:34.466Z,2026-12-11T14:39:38.496Z,236,,4029.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:38.496Z,2026-12-11T14:39:42.533Z,237,,4036.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:42.533Z,2026-12-11T14:39:46.566Z,238,,4033.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:46.567Z,2026-12-11T14:39:50.586Z,239,,4019.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:50.586Z,2026-12-11T14:39:54.695Z,240,,4108.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:54.695Z,2026-12-11T14:39:58.726Z,241,,4030.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:39:58.726Z,2026-12-11T14:40:02.755Z,242,,4028.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:02.755Z,2026-12-11T14:40:06.807Z,243,,4051.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:06.807Z,2026-12-11T14:40:10.847Z,244,,4040.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:10.848Z,2026-12-11T14:40:14.879Z,245,,4030.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:14.879Z,2026-12-11T14:40:18.938Z,246,,4058.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:18.938Z,2026-12-11T14:40:22.970Z,247,,4031.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:22.970Z,2026-12-11T14:40:26.996Z,248,,4025.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:26.996Z,2026-12-11T14:40:31.013Z,249,,4016.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:31.013Z,2026-12-11T14:40:35.041Z,250,,4028.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:35.041Z,2026-12-11T14:40:39.081Z,251,,4039.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:39.081Z,2026-12-11T14:40:43.120Z,252,,4038.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:43.120Z,2026-12-11T14:40:47.154Z,253,,4034.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:47.155Z,2026-12-11T14:40:51.178Z,254,,4023.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:51.178Z,2026-12-11T14:40:55.270Z,255,,4091.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:55.270Z,2026-12-11T14:40:59.299Z,256,,4029.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:40:59.300Z,2026-12-11T14:41:03.333Z,257,,4033.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:03.333Z,2026-12-11T14:41:07.359Z,258,,4025.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:07.360Z,2026-12-11T14:41:11.419Z,259,,4058.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:11.419Z,2026-12-11T14:41:15.442Z,260,,4023.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:15.442Z,2026-12-11T14:41:19.487Z,261,,4045.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:19.488Z,2026-12-11T14:41:23.519Z,262,,4031.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:23.519Z,2026-12-11T14:41:27.566Z,263,,4046.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:27.566Z,2026-12-11T14:41:31.602Z,264,,4036.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:31.602Z,2026-12-11T14:41:35.641Z,265,,4039.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:35.642Z,2026-12-11T14:41:39.680Z,266,,4038.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:39.680Z,2026-12-11T14:41:43.705Z,267,,4024.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:43.705Z,2026-12-11T14:41:47.744Z,268,,4039.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:47.745Z,2026-12-11T14:41:51.782Z,269,,4036.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:51.782Z,2026-12-11T14:41:55.822Z,270,,4040.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:55.822Z,2026-12-11T14:41:59.854Z,271,,4031.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:41:59.854Z,2026-12-11T14:42:03.900Z,272,,4046.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:03.900Z,2026-12-11T14:42:07.929Z,273,,4028.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:07.929Z,2026-12-11T14:42:11.960Z,274,,4030.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:11.960Z,2026-12-11T14:42:15.993Z,275,,4032.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:15.993Z,2026-12-11T14:42:20.026Z,276,,4033.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:20.027Z,2026-12-11T14:42:24.056Z,277,,4029.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:24.056Z,2026-12-11T14:42:28.088Z,278,,4031.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:28.088Z,2026-12-11T14:42:32.119Z,279,,4031.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:32.119Z,2026-12-11T14:42:36.152Z,280,,4032.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:36.152Z,2026-12-11T14:42:40.177Z,281,,4024.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:40.177Z,2026-12-11T14:42:44.198Z,282,,4021.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:44.199Z,2026-12-11T14:42:48.222Z,283,,4023.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:48.222Z,2026-12-11T14:42:52.257Z,284,,4034.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:52.257Z,2026-12-11T14:42:56.324Z,285,,4066.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:42:56.324Z,2026-12-11T14:43:00.356Z,286,,4032.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:00.356Z,2026-12-11T14:43:04.390Z,287,,4033.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:04.390Z,2026-12-11T14:43:08.434Z,288,,4044.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:08.434Z,2026-12-11T14:43:12.468Z,289,,4033.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:12.468Z,2026-12-11T14:43:16.485Z,290,,4016.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:16.485Z,2026-12-11T14:43:20.525Z,291,,4040.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:20.525Z,2026-12-11T14:43:24.553Z,292,,4027.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:24.553Z,2026-12-11T14:43:28.601Z,293,,4047.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:28.601Z,2026-12-11T14:43:32.645Z,294,,4043.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:32.645Z,2026-12-11T14:43:36.702Z,295,,4057.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:36.702Z,2026-12-11T14:43:40.738Z,296,,4035.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:40.738Z,2026-12-11T14:43:44.782Z,297,,4043.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:44.782Z,2026-12-11T14:43:48.819Z,298,,4036.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:48.820Z,2026-12-11T14:43:52.845Z,299,,4025.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:52.846Z,2026-12-11T14:43:56.944Z,300,,4098.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:43:56.944Z,2026-12-11T14:44:00.978Z,301,,4033.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:00.978Z,2026-12-11T14:44:05.027Z,302,,4048.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:05.028Z,2026-12-11T14:44:09.061Z,303,,4033.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:09.061Z,2026-12-11T14:44:13.110Z,304,,4049.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:13.111Z,2026-12-11T14:44:17.150Z,305,,4039.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:17.150Z,2026-12-11T14:44:21.185Z,306,,4035.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:21.185Z,2026-12-11T14:44:25.201Z,307,,4015.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:25.201Z,2026-12-11T14:44:29.257Z,308,,4055.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:29.257Z,2026-12-11T14:44:33.293Z,309,,4035.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:33.293Z,2026-12-11T14:44:37.316Z,310,,4022.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:37.316Z,2026-12-11T14:44:41.365Z,311,,4048.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:41.365Z,2026-12-11T14:44:45.413Z,312,,4048.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:45.414Z,2026-12-11T14:44:49.442Z,313,,4027.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:49.442Z,2026-12-11T14:44:53.482Z,314,,4039.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:53.482Z,2026-12-11T14:44:57.558Z,315,,4076.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:44:57.559Z,2026-12-11T14:45:01.623Z,316,,4064.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:01.623Z,2026-12-11T14:45:05.674Z,317,,4050.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:05.674Z,2026-12-11T14:45:09.706Z,318,,4031.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:09.706Z,2026-12-11T14:45:13.747Z,319,,4041.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:13.748Z,2026-12-11T14:45:17.789Z,320,,4041.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:17.790Z,2026-12-11T14:45:21.830Z,321,,4040.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:21.831Z,2026-12-11T14:45:25.869Z,322,,4038.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:25.870Z,2026-12-11T14:45:29.905Z,323,,4035.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:29.905Z,2026-12-11T14:45:33.928Z,324,,4022.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:33.928Z,2026-12-11T14:45:37.964Z,325,,4036.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:37.964Z,2026-12-11T14:45:41.992Z,326,,4027.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:41.992Z,2026-12-11T14:45:46.021Z,327,,4028.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:46.022Z,2026-12-11T14:45:50.062Z,328,,4040.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:50.063Z,2026-12-11T14:45:54.094Z,329,,4031.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:54.095Z,2026-12-11T14:45:58.205Z,330,,4110.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:45:58.205Z,2026-12-11T14:46:02.228Z,331,,4022.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:02.229Z,2026-12-11T14:46:06.256Z,332,,4027.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:06.257Z,2026-12-11T14:46:10.285Z,333,,4028.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:10.285Z,2026-12-11T14:46:14.326Z,334,,4040.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:14.326Z,2026-12-11T14:46:18.345Z,335,,4019.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:18.346Z,2026-12-11T14:46:22.366Z,336,,4020.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:22.366Z,2026-12-11T14:46:26.395Z,337,,4029.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:26.395Z,2026-12-11T14:46:30.425Z,338,,4029.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:30.425Z,2026-12-11T14:46:34.455Z,339,,4030.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:34.456Z,2026-12-11T14:46:38.499Z,340,,4042.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:38.499Z,2026-12-11T14:46:42.528Z,341,,4028.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:42.528Z,2026-12-11T14:46:46.555Z,342,,4027.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:46.555Z,2026-12-11T14:46:50.601Z,343,,4046.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:50.602Z,2026-12-11T14:46:54.633Z,344,,4030.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:54.633Z,2026-12-11T14:46:58.710Z,345,,4076.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:46:58.710Z,2026-12-11T14:47:02.744Z,346,,4034.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:02.745Z,2026-12-11T14:47:06.790Z,347,,4045.5,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:06.791Z,2026-12-11T14:47:10.834Z,348,,4042.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:10.834Z,2026-12-11T14:47:14.871Z,349,,4037.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:14.871Z,2026-12-11T14:47:18.912Z,350,,4040.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:18.913Z,2026-12-11T14:47:22.956Z,351,,4043.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:22.957Z,2026-12-11T14:47:26.996Z,352,,4039.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:26.996Z,2026-12-11T14:47:31.024Z,353,,4028.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:31.024Z,2026-12-11T14:47:35.046Z,354,,4021.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:35.046Z,2026-12-11T14:47:39.091Z,355,,4045.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:39.092Z,2026-12-11T14:47:43.123Z,356,,4031.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:43.123Z,2026-12-11T14:47:47.146Z,357,,4022.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:47.146Z,2026-12-11T14:47:51.181Z,358,,4034.9,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:51.181Z,2026-12-11T14:47:55.206Z,359,,4025.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:55.206Z,2026-12-11T14:47:59.322Z,360,,4115.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:47:59.322Z,2026-12-11T14:48:03.351Z,361,,4029.2,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:03.351Z,2026-12-11T14:48:07.378Z,362,,4026.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:07.378Z,2026-12-11T14:48:11.407Z,363,,4028.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:11.407Z,2026-12-11T14:48:15.447Z,364,,4039.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:15.447Z,2026-12-11T14:48:19.481Z,365,,4034.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:19.482Z,2026-12-11T14:48:23.522Z,366,,4040.7,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:23.522Z,2026-12-11T14:48:27.547Z,367,,4024.1,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:27.547Z,2026-12-11T14:48:31.578Z,368,,4031.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:31.578Z,2026-12-11T14:48:35.616Z,369,,4037.4,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:35.616Z,2026-12-11T14:48:39.654Z,370,,4038.0,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:39.654Z,2026-12-11T14:48:43.677Z,371,,4022.8,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:43.677Z,2026-12-11T14:48:47.714Z,372,,4037.3,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:47.715Z,2026-12-11T14:48:51.737Z,373,,4022.6,URLError: <urlopen error timed out>,,,,,,
+2026-12-11T14:48:51.738Z,2026-12-11T14:48:55.072Z,374,503,3334.5,,,,,,,
+2026-12-11T14:48:55.073Z,2026-12-11T14:48:55.475Z,375,503,402.2,,,,,,,
+2026-12-11T14:48:55.475Z,2026-12-11T14:48:55.760Z,376,503,284.4,,,,,,,
+2026-12-11T14:48:55.760Z,2026-12-11T14:48:56.089Z,377,503,329.6,,,,,,,
+2026-12-11T14:48:56.090Z,2026-12-11T14:48:56.405Z,378,503,314.9,,,,,,,
+2026-12-11T14:48:56.405Z,2026-12-11T14:48:56.734Z,379,503,328.9,,,,,,,
+2026-12-11T14:48:56.734Z,2026-12-11T14:48:57.049Z,380,503,314.3,,,,,,,
+2026-12-11T14:48:57.050Z,2026-12-11T14:48:57.312Z,381,503,262.4,,,,,,,
+2026-12-11T14:48:57.312Z,2026-12-11T14:48:57.603Z,382,503,290.7,,,,,,,
+2026-12-11T14:48:57.603Z,2026-12-11T14:48:57.901Z,383,503,297.4,,,,,,,
+2026-12-11T14:48:57.901Z,2026-12-11T14:48:58.191Z,384,503,290.2,,,,,,,
+2026-12-11T14:48:58.191Z,2026-12-11T14:48:58.459Z,385,503,267.6,,,,,,,
+2026-12-11T14:48:58.459Z,2026-12-11T14:48:58.727Z,386,503,268.0,,,,,,,
+2026-12-11T14:48:58.727Z,2026-12-11T14:48:59.006Z,387,503,278.1,,,,,,,
+2026-12-11T14:48:59.006Z,2026-12-11T14:48:59.327Z,388,503,320.9,,,,,,,
+2026-12-11T14:48:59.327Z,2026-12-11T14:48:59.646Z,389,503,318.8,,,,,,,
+2026-12-11T14:48:59.646Z,2026-12-11T14:48:59.990Z,390,503,343.6,,,,,,,
+2026-12-11T14:48:59.990Z,2026-12-11T14:49:00.279Z,391,503,289.1,,,,,,,
+2026-12-11T14:49:00.279Z,2026-12-11T14:49:00.581Z,392,503,301.6,,,,,,,
+2026-12-11T14:49:00.581Z,2026-12-11T14:49:00.861Z,393,503,279.4,,,,,,,
+2026-12-11T14:49:00.861Z,2026-12-11T14:49:01.574Z,394,503,713.3,,,,,,,
+2026-12-11T14:49:01.574Z,2026-12-11T14:49:01.872Z,395,503,297.5,,,,,,,
+2026-12-11T14:49:01.872Z,2026-12-11T14:49:02.165Z,396,503,292.8,,,,,,,
+2026-12-11T14:49:02.165Z,2026-12-11T14:49:02.467Z,397,503,302.3,,,,,,,
+2026-12-11T14:49:02.468Z,2026-12-11T14:49:02.780Z,398,503,312.5,,,,,,,
+2026-12-11T14:49:02.781Z,2026-12-11T14:49:03.083Z,399,503,302.1,,,,,,,
+2026-12-11T14:49:03.083Z,2026-12-11T14:49:03.384Z,400,503,300.8,,,,,,,
+2026-12-11T14:49:03.384Z,2026-12-11T14:49:03.697Z,401,503,312.6,,,,,,,
+2026-12-11T14:49:03.697Z,2026-12-11T14:49:04.009Z,402,503,312.6,,,,,,,
+2026-12-11T14:49:04.010Z,2026-12-11T14:49:04.280Z,403,503,270.1,,,,,,,
+2026-12-11T14:49:04.280Z,2026-12-11T14:49:04.564Z,404,503,283.7,,,,,,,
+2026-12-11T14:49:04.564Z,2026-12-11T14:49:04.856Z,405,503,291.9,,,,,,,
+2026-12-11T14:49:04.857Z,2026-12-11T14:49:05.181Z,406,503,324.5,,,,,,,
+2026-12-11T14:49:05.181Z,2026-12-11T14:49:05.455Z,407,503,273.9,,,,,,,
+2026-12-11T14:49:05.456Z,2026-12-11T14:49:05.737Z,408,503,281.1,,,,,,,
+2026-12-11T14:49:05.737Z,2026-12-11T14:49:06.050Z,409,503,313.2,,,,,,,
+2026-12-11T14:49:06.050Z,2026-12-11T14:49:06.369Z,410,503,318.1,,,,,,,
+2026-12-11T14:49:06.369Z,2026-12-11T14:49:06.692Z,411,503,322.7,,,,,,,
+2026-12-11T14:49:06.692Z,2026-12-11T14:49:06.997Z,412,503,305.6,,,,,,,
+2026-12-11T14:49:06.998Z,2026-12-11T14:49:07.281Z,413,503,283.0,,,,,,,
+2026-12-11T14:49:07.281Z,2026-12-11T14:49:07.549Z,414,503,268.5,,,,,,,
+2026-12-11T14:49:07.550Z,2026-12-11T14:49:07.818Z,415,503,267.9,,,,,,,
+2026-12-11T14:49:07.818Z,2026-12-11T14:49:08.087Z,416,503,269.5,,,,,,,
+2026-12-11T14:49:08.088Z,2026-12-11T14:49:08.368Z,417,503,280.1,,,,,,,
+2026-12-11T14:49:08.368Z,2026-12-11T14:49:08.673Z,418,503,304.8,,,,,,,
+2026-12-11T14:49:08.673Z,2026-12-11T14:49:08.969Z,419,503,296.2,,,,,,,
+2026-12-11T14:49:08.970Z,2026-12-11T14:49:09.260Z,420,503,290.3,,,,,,,
+2026-12-11T14:49:09.260Z,2026-12-11T14:49:09.540Z,421,503,280.0,,,,,,,
+2026-12-11T14:49:09.540Z,2026-12-11T14:49:09.833Z,422,503,292.9,,,,,,,
+2026-12-11T14:49:09.834Z,2026-12-11T14:49:10.203Z,423,503,368.9,,,,,,,
+2026-12-11T14:49:10.203Z,2026-12-11T14:49:10.526Z,424,503,322.6,,,,,,,
+2026-12-11T14:49:10.526Z,2026-12-11T14:49:10.852Z,425,503,325.8,,,,,,,
+2026-12-11T14:49:10.852Z,2026-12-11T14:49:11.143Z,426,503,290.9,,,,,,,
+2026-12-11T14:49:11.143Z,2026-12-11T14:49:11.467Z,427,503,323.5,,,,,,,
+2026-12-11T14:49:11.467Z,2026-12-11T14:49:11.794Z,428,503,327.4,,,,,,,
+2026-12-11T14:49:11.794Z,2026-12-11T14:49:12.064Z,429,503,269.2,,,,,,,
+2026-12-11T14:49:12.064Z,2026-12-11T14:49:12.328Z,430,503,264.5,,,,,,,
+2026-12-11T14:49:12.329Z,2026-12-11T14:49:12.656Z,431,503,327.5,,,,,,,
+2026-12-11T14:49:12.656Z,2026-12-11T14:49:12.933Z,432,503,276.7,,,,,,,
+2026-12-11T14:49:12.934Z,2026-12-11T14:49:13.242Z,433,503,308.5,,,,,,,
+2026-12-11T14:49:13.242Z,2026-12-11T14:49:17.414Z,434,,4171.4,TimeoutError: timed out,,,,,,
+2026-12-11T14:49:17.414Z,2026-12-11T14:49:20.719Z,435,502,3304.6,,,,,,,
+2026-12-11T14:49:20.719Z,2026-12-11T14:49:21.021Z,436,502,302.1,,,,,,,
+2026-12-11T14:49:21.022Z,2026-12-11T14:49:21.384Z,437,502,362.5,,,,,,,
+2026-12-11T14:49:21.384Z,2026-12-11T14:49:21.709Z,438,502,324.7,,,,,,,
+2026-12-11T14:49:21.709Z,2026-12-11T14:49:21.978Z,439,502,268.6,,,,,,,
+2026-12-11T14:49:21.978Z,2026-12-11T14:49:22.277Z,440,502,298.5,,,,,,,
+2026-12-11T14:49:22.277Z,2026-12-11T14:49:22.559Z,441,502,281.6,,,,,,,
+2026-12-11T14:49:22.559Z,2026-12-11T14:49:22.867Z,442,502,308.0,,,,,,,
+2026-12-11T14:49:22.867Z,2026-12-11T14:49:23.152Z,443,502,285.2,,,,,,,
+2026-12-11T14:49:23.153Z,2026-12-11T14:49:23.430Z,444,502,277.6,,,,,,,
+2026-12-11T14:49:23.430Z,2026-12-11T14:49:23.740Z,445,502,309.2,,,,,,,
+2026-12-11T14:49:23.740Z,2026-12-11T14:49:24.053Z,446,502,313.1,,,,,,,
+2026-12-11T14:49:24.053Z,2026-12-11T14:49:24.374Z,447,502,320.7,,,,,,,
+2026-12-11T14:49:24.374Z,2026-12-11T14:49:24.662Z,448,502,287.8,,,,,,,
+2026-12-11T14:49:24.662Z,2026-12-11T14:49:26.029Z,449,502,1367.1,,,,,,,
+2026-12-11T14:49:26.030Z,2026-12-11T14:49:26.328Z,450,502,297.9,,,,,,,
+2026-12-11T14:49:26.328Z,2026-12-11T14:49:26.626Z,451,502,298.4,,,,,,,
+2026-12-11T14:49:26.627Z,2026-12-11T14:49:26.925Z,452,502,298.8,,,,,,,
+2026-12-11T14:49:26.926Z,2026-12-11T14:49:27.205Z,453,502,279.3,,,,,,,
+2026-12-11T14:49:27.205Z,2026-12-11T14:49:27.528Z,454,502,322.8,,,,,,,
+2026-12-11T14:49:27.529Z,2026-12-11T14:49:27.827Z,455,502,298.2,,,,,,,
+2026-12-11T14:49:27.827Z,2026-12-11T14:49:28.104Z,456,502,277.0,,,,,,,
+2026-12-11T14:49:28.104Z,2026-12-11T14:49:28.378Z,457,502,273.8,,,,,,,
+2026-12-11T14:49:28.378Z,2026-12-11T14:49:28.659Z,458,502,280.5,,,,,,,
+2026-12-11T14:49:28.659Z,2026-12-11T14:49:28.920Z,459,502,260.8,,,,,,,
+2026-12-11T14:49:28.920Z,2026-12-11T14:49:29.204Z,460,502,283.8,,,,,,,
+2026-12-11T14:49:29.204Z,2026-12-11T14:49:29.480Z,461,502,276.4,,,,,,,
+2026-12-11T14:49:29.481Z,2026-12-11T14:49:29.792Z,462,502,311.2,,,,,,,
+2026-12-11T14:49:29.792Z,2026-12-11T14:49:30.093Z,463,502,301.2,,,,,,,
+2026-12-11T14:49:30.093Z,2026-12-11T14:49:30.413Z,464,502,319.1,,,,,,,
+2026-12-11T14:49:30.413Z,2026-12-11T14:49:30.684Z,465,502,271.5,,,,,,,
+2026-12-11T14:49:30.685Z,2026-12-11T14:49:31.001Z,466,502,316.3,,,,,,,
+2026-12-11T14:49:31.001Z,2026-12-11T14:49:31.310Z,467,502,308.6,,,,,,,
+2026-12-11T14:49:31.310Z,2026-12-11T14:49:31.645Z,468,502,335.5,,,,,,,
+2026-12-11T14:49:31.646Z,2026-12-11T14:49:31.945Z,469,502,299.0,,,,,,,
+2026-12-11T14:49:31.945Z,2026-12-11T14:49:32.234Z,470,502,289.4,,,,,,,
+2026-12-11T14:49:32.235Z,2026-12-11T14:49:32.520Z,471,502,285.5,,,,,,,
+2026-12-11T14:49:32.520Z,2026-12-11T14:49:32.824Z,472,502,303.8,,,,,,,
+2026-12-11T14:49:32.824Z,2026-12-11T14:49:33.094Z,473,502,269.4,,,,,,,
+2026-12-11T14:49:33.094Z,2026-12-11T14:49:33.368Z,474,502,274.7,,,,,,,
+2026-12-11T14:49:33.369Z,2026-12-11T14:49:33.645Z,475,502,276.5,,,,,,,
+2026-12-11T14:49:33.645Z,2026-12-11T14:49:33.958Z,476,502,312.7,,,,,,,
+2026-12-11T14:49:33.958Z,2026-12-11T14:49:34.294Z,477,502,335.7,,,,,,,
+2026-12-11T14:49:34.294Z,2026-12-11T14:49:34.586Z,478,502,292.2,,,,,,,
+2026-12-11T14:49:34.587Z,2026-12-11T14:49:34.905Z,479,502,318.8,,,,,,,
+2026-12-11T14:49:34.906Z,2026-12-11T14:49:35.236Z,480,502,330.5,,,,,,,
+2026-12-11T14:49:35.236Z,2026-12-11T14:49:35.523Z,481,502,286.9,,,,,,,
+2026-12-11T14:49:35.523Z,2026-12-11T14:49:35.854Z,482,502,330.7,,,,,,,
+2026-12-11T14:49:35.855Z,2026-12-11T14:49:36.135Z,483,502,280.6,,,,,,,
+2026-12-11T14:49:36.136Z,2026-12-11T14:49:36.444Z,484,502,308.2,,,,,,,
+2026-12-11T14:49:36.445Z,2026-12-11T14:49:36.728Z,485,502,282.8,,,,,,,
+2026-12-11T14:49:36.729Z,2026-12-11T14:49:37.041Z,486,502,311.7,,,,,,,
+2026-12-11T14:49:37.041Z,2026-12-11T14:49:37.352Z,487,502,310.6,,,,,,,
+2026-12-11T14:49:37.352Z,2026-12-11T14:49:37.631Z,488,502,279.4,,,,,,,
+2026-12-11T14:49:37.632Z,2026-12-11T14:49:37.930Z,489,502,298.6,,,,,,,
+2026-12-11T14:49:37.930Z,2026-12-11T14:49:38.206Z,490,502,275.6,,,,,,,
+2026-12-11T14:49:38.206Z,2026-12-11T14:49:38.501Z,491,502,295.1,,,,,,,
+2026-12-11T14:49:38.501Z,2026-12-11T14:49:38.790Z,492,502,288.1,,,,,,,
+2026-12-11T14:49:38.790Z,2026-12-11T14:49:39.071Z,493,502,281.3,,,,,,,
+2026-12-11T14:49:39.071Z,2026-12-11T14:49:39.350Z,494,502,278.2,,,,,,,
+2026-12-11T14:49:39.350Z,2026-12-11T14:49:39.688Z,495,502,337.8,,,,,,,
+2026-12-11T14:49:39.688Z,2026-12-11T14:49:40.018Z,496,502,329.7,,,,,,,
+2026-12-11T14:49:40.018Z,2026-12-11T14:49:40.317Z,497,502,298.7,,,,,,,
+2026-12-11T14:49:40.317Z,2026-12-11T14:49:40.601Z,498,502,283.6,,,,,,,
+2026-12-11T14:49:40.601Z,2026-12-11T14:49:40.909Z,499,502,308.6,,,,,,,
+2026-12-11T14:49:40.910Z,2026-12-11T14:49:41.194Z,500,502,284.1,,,,,,,
+2026-12-11T14:49:41.194Z,2026-12-11T14:49:41.516Z,501,502,322.3,,,,,,,
+2026-12-11T14:49:41.516Z,2026-12-11T14:49:41.845Z,502,502,328.8,,,,,,,
+2026-12-11T14:49:41.846Z,2026-12-11T14:49:42.199Z,503,502,353.4,,,,,,,
+2026-12-11T14:49:42.199Z,2026-12-11T14:49:42.492Z,504,502,293.0,,,,,,,
+2026-12-11T14:49:42.492Z,2026-12-11T14:49:42.764Z,505,502,271.3,,,,,,,
+2026-12-11T14:49:42.764Z,2026-12-11T14:49:43.058Z,506,502,294.4,,,,,,,
+2026-12-11T14:49:43.059Z,2026-12-11T14:49:43.406Z,507,502,347.1,,,,,,,
+2026-12-11T14:49:43.406Z,2026-12-11T14:49:43.692Z,508,502,285.2,,,,,,,
+2026-12-11T14:49:43.692Z,2026-12-11T14:49:43.975Z,509,502,283.4,,,,,,,
+2026-12-11T14:49:43.976Z,2026-12-11T14:49:44.259Z,510,502,283.0,,,,,,,
+2026-12-11T14:49:44.259Z,2026-12-11T14:49:44.547Z,511,502,288.5,,,,,,,
+2026-12-11T14:49:44.548Z,2026-12-11T14:49:44.837Z,512,502,288.9,,,,,,,
+2026-12-11T14:49:44.837Z,2026-12-11T14:49:45.185Z,513,502,347.8,,,,,,,
+2026-12-11T14:49:45.185Z,2026-12-11T14:49:45.497Z,514,502,312.0,,,,,,,
+2026-12-11T14:49:45.497Z,2026-12-11T14:49:45.777Z,515,502,279.5,,,,,,,
+2026-12-11T14:49:45.777Z,2026-12-11T14:49:46.076Z,516,502,299.4,,,,,,,
+2026-12-11T14:49:46.076Z,2026-12-11T14:49:46.415Z,517,502,338.1,,,,,,,
+2026-12-11T14:49:46.415Z,2026-12-11T14:49:46.753Z,518,502,338.5,,,,,,,
+2026-12-11T14:49:46.754Z,2026-12-11T14:49:47.064Z,519,502,310.9,,,,,,,
+2026-12-11T14:49:47.065Z,2026-12-11T14:49:47.354Z,520,502,289.0,,,,,,,
+2026-12-11T14:49:47.354Z,2026-12-11T14:49:47.641Z,521,502,286.9,,,,,,,
+2026-12-11T14:49:47.641Z,2026-12-11T14:49:47.914Z,522,502,273.0,,,,,,,
+2026-12-11T14:49:47.914Z,2026-12-11T14:49:48.211Z,523,502,297.0,,,,,,,
+2026-12-11T14:49:48.211Z,2026-12-11T14:49:48.489Z,524,502,277.3,,,,,,,
+2026-12-11T14:49:48.489Z,2026-12-11T14:49:48.788Z,525,502,299.1,,,,,,,
+2026-12-11T14:49:48.788Z,2026-12-11T14:49:49.089Z,526,502,301.0,,,,,,,
+2026-12-11T14:49:49.090Z,2026-12-11T14:49:49.392Z,527,502,302.3,,,,,,,
+2026-12-11T14:49:49.392Z,2026-12-11T14:49:49.695Z,528,502,302.3,,,,,,,
+2026-12-11T14:49:49.695Z,2026-12-11T14:49:50.036Z,529,502,341.2,,,,,,,
+2026-12-11T14:49:50.037Z,2026-12-11T14:49:50.357Z,530,502,320.9,,,,,,,
+2026-12-11T14:49:50.358Z,2026-12-11T14:49:50.664Z,531,502,306.3,,,,,,,
+2026-12-11T14:49:50.664Z,2026-12-11T14:49:50.948Z,532,502,283.8,,,,,,,
+2026-12-11T14:49:50.948Z,2026-12-11T14:49:51.286Z,533,502,337.5,,,,,,,
+2026-12-11T14:49:51.286Z,2026-12-11T14:49:51.638Z,534,502,351.6,,,,,,,
+2026-12-11T14:49:51.638Z,2026-12-11T14:49:51.947Z,535,502,309.1,,,,,,,
+2026-12-11T14:49:51.947Z,2026-12-11T14:49:52.248Z,536,502,301.2,,,,,,,
+2026-12-11T14:49:52.249Z,2026-12-11T14:49:52.527Z,537,502,278.7,,,,,,,
+2026-12-11T14:49:52.528Z,2026-12-11T14:49:52.838Z,538,502,310.4,,,,,,,
+2026-12-11T14:49:52.838Z,2026-12-11T14:49:53.120Z,539,502,281.2,,,,,,,
+2026-12-11T14:49:53.120Z,2026-12-11T14:49:53.414Z,540,502,294.0,,,,,,,
+2026-12-11T14:49:53.414Z,2026-12-11T14:49:53.710Z,541,502,295.7,,,,,,,
+2026-12-11T14:49:53.710Z,2026-12-11T14:49:54.006Z,542,502,295.6,,,,,,,
+2026-12-11T14:49:54.006Z,2026-12-11T14:49:54.313Z,543,502,307.0,,,,,,,
+2026-12-11T14:49:54.314Z,2026-12-11T14:49:54.635Z,544,502,320.9,,,,,,,
+2026-12-11T14:49:54.635Z,2026-12-11T14:49:54.964Z,545,502,329.7,,,,,,,
+2026-12-11T14:49:54.965Z,2026-12-11T14:49:55.237Z,546,502,272.4,,,,,,,
+2026-12-11T14:49:55.237Z,2026-12-11T14:49:55.531Z,547,502,293.3,,,,,,,
+2026-12-11T14:49:55.531Z,2026-12-11T14:49:55.862Z,548,502,330.7,,,,,,,
+2026-12-11T14:49:55.862Z,2026-12-11T14:49:56.183Z,549,502,320.8,,,,,,,
+2026-12-11T14:49:56.183Z,2026-12-11T14:49:56.457Z,550,502,273.6,,,,,,,
+2026-12-11T14:49:56.457Z,2026-12-11T14:49:56.745Z,551,502,288.6,,,,,,,
+2026-12-11T14:49:56.746Z,2026-12-11T14:49:57.127Z,552,502,380.8,,,,,,,
+2026-12-11T14:49:57.127Z,2026-12-11T14:49:57.431Z,553,502,304.4,,,,,,,
+2026-12-11T14:49:57.431Z,2026-12-11T14:49:57.743Z,554,502,311.7,,,,,,,
+2026-12-11T14:49:57.744Z,2026-12-11T14:49:58.047Z,555,200,303.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:49:58.048Z,2026-12-11T14:49:58.368Z,556,502,320.5,,,,,,,
+2026-12-11T14:49:58.368Z,2026-12-11T14:49:58.659Z,557,200,291.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:49:58.660Z,2026-12-11T14:49:58.958Z,558,200,298.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:49:58.958Z,2026-12-11T14:49:59.220Z,559,502,262.3,,,,,,,
+2026-12-11T14:49:59.221Z,2026-12-11T14:49:59.512Z,560,502,291.8,,,,,,,
+2026-12-11T14:49:59.513Z,2026-12-11T14:49:59.894Z,561,200,381.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:49:59.894Z,2026-12-11T14:50:00.210Z,562,200,316.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:00.210Z,2026-12-11T14:50:00.543Z,563,502,332.3,,,,,,,
+2026-12-11T14:50:00.543Z,2026-12-11T14:50:00.891Z,564,200,347.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:00.891Z,2026-12-11T14:50:01.197Z,565,502,305.7,,,,,,,
+2026-12-11T14:50:01.197Z,2026-12-11T14:50:01.502Z,566,200,305.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:01.502Z,2026-12-11T14:50:01.812Z,567,502,309.8,,,,,,,
+2026-12-11T14:50:01.812Z,2026-12-11T14:50:02.143Z,568,200,330.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:02.143Z,2026-12-11T14:50:02.438Z,569,502,294.8,,,,,,,
+2026-12-11T14:50:02.439Z,2026-12-11T14:50:02.744Z,570,200,305.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:02.744Z,2026-12-11T14:50:03.044Z,571,502,299.8,,,,,,,
+2026-12-11T14:50:03.044Z,2026-12-11T14:50:03.333Z,572,200,288.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:03.333Z,2026-12-11T14:50:03.641Z,573,200,307.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:03.641Z,2026-12-11T14:50:03.919Z,574,200,278.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:03.919Z,2026-12-11T14:50:04.213Z,575,200,293.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:04.213Z,2026-12-11T14:50:04.541Z,576,200,327.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:04.541Z,2026-12-11T14:50:04.872Z,577,200,330.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:04.872Z,2026-12-11T14:50:05.197Z,578,200,325.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:05.197Z,2026-12-11T14:50:05.480Z,579,200,282.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:05.480Z,2026-12-11T14:50:05.766Z,580,200,285.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:05.766Z,2026-12-11T14:50:06.037Z,581,200,270.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:06.037Z,2026-12-11T14:50:06.347Z,582,200,310.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:06.347Z,2026-12-11T14:50:06.636Z,583,200,288.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:06.636Z,2026-12-11T14:50:06.932Z,584,200,295.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:06.932Z,2026-12-11T14:50:07.232Z,585,200,299.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:07.232Z,2026-12-11T14:50:07.528Z,586,200,296.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:07.528Z,2026-12-11T14:50:07.863Z,587,200,334.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:07.863Z,2026-12-11T14:50:08.140Z,588,200,276.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:08.140Z,2026-12-11T14:50:08.417Z,589,200,277.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:08.418Z,2026-12-11T14:50:08.704Z,590,200,286.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:08.704Z,2026-12-11T14:50:08.987Z,591,200,282.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:08.987Z,2026-12-11T14:50:09.291Z,592,200,303.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:09.291Z,2026-12-11T14:50:09.600Z,593,200,309.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:09.601Z,2026-12-11T14:50:09.895Z,594,200,294.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:09.895Z,2026-12-11T14:50:10.216Z,595,200,321.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:10.216Z,2026-12-11T14:50:10.489Z,596,200,272.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:10.489Z,2026-12-11T14:50:10.774Z,597,200,284.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:10.774Z,2026-12-11T14:50:11.037Z,598,200,263.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:11.038Z,2026-12-11T14:50:11.362Z,599,200,324.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:11.363Z,2026-12-11T14:50:11.645Z,600,200,282.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:11.645Z,2026-12-11T14:50:11.943Z,601,200,297.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:11.943Z,2026-12-11T14:50:12.239Z,602,200,295.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:12.239Z,2026-12-11T14:50:12.536Z,603,200,296.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:12.536Z,2026-12-11T14:50:12.865Z,604,200,329.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:12.866Z,2026-12-11T14:50:13.148Z,605,200,281.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:13.148Z,2026-12-11T14:50:13.421Z,606,200,273.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:13.421Z,2026-12-11T14:50:13.699Z,607,200,277.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:13.699Z,2026-12-11T14:50:13.985Z,608,200,286.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:13.985Z,2026-12-11T14:50:14.279Z,609,200,293.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:14.279Z,2026-12-11T14:50:14.563Z,610,200,284.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:14.563Z,2026-12-11T14:50:14.839Z,611,200,275.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:14.839Z,2026-12-11T14:50:15.133Z,612,200,294.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:15.134Z,2026-12-11T14:50:15.458Z,613,200,323.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:15.458Z,2026-12-11T14:50:15.735Z,614,200,277.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:15.736Z,2026-12-11T14:50:16.031Z,615,200,295.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:16.031Z,2026-12-11T14:50:16.311Z,616,200,279.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:16.311Z,2026-12-11T14:50:16.613Z,617,200,301.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:16.613Z,2026-12-11T14:50:16.961Z,618,200,348.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:16.961Z,2026-12-11T14:50:17.239Z,619,200,277.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:17.239Z,2026-12-11T14:50:17.512Z,620,200,273.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:17.513Z,2026-12-11T14:50:17.788Z,621,200,274.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:17.788Z,2026-12-11T14:50:18.066Z,622,200,278.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:18.066Z,2026-12-11T14:50:18.384Z,623,200,317.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:18.384Z,2026-12-11T14:50:18.651Z,624,200,266.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:18.651Z,2026-12-11T14:50:18.956Z,625,200,305.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:18.957Z,2026-12-11T14:50:19.250Z,626,200,292.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:19.250Z,2026-12-11T14:50:19.534Z,627,200,283.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:19.534Z,2026-12-11T14:50:19.840Z,628,200,306.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:19.841Z,2026-12-11T14:50:20.115Z,629,200,274.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:20.115Z,2026-12-11T14:50:20.412Z,630,200,296.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:20.412Z,2026-12-11T14:50:20.709Z,631,200,297.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:20.710Z,2026-12-11T14:50:21.024Z,632,200,314.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:21.024Z,2026-12-11T14:50:21.319Z,633,200,294.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:21.319Z,2026-12-11T14:50:21.624Z,634,200,304.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:21.624Z,2026-12-11T14:50:21.989Z,635,200,365.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:21.989Z,2026-12-11T14:50:22.330Z,636,200,341.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:22.331Z,2026-12-11T14:50:22.644Z,637,200,313.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:22.645Z,2026-12-11T14:50:22.923Z,638,200,278.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:22.923Z,2026-12-11T14:50:23.216Z,639,200,293.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:23.217Z,2026-12-11T14:50:23.502Z,640,200,285.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:23.502Z,2026-12-11T14:50:23.799Z,641,200,296.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:23.799Z,2026-12-11T14:50:24.080Z,642,200,281.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:24.081Z,2026-12-11T14:50:24.375Z,643,200,294.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:24.376Z,2026-12-11T14:50:24.689Z,644,200,313.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:24.690Z,2026-12-11T14:50:24.993Z,645,200,303.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:24.993Z,2026-12-11T14:50:25.307Z,646,200,314.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:25.308Z,2026-12-11T14:50:25.600Z,647,200,292.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:25.600Z,2026-12-11T14:50:25.883Z,648,200,282.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:25.883Z,2026-12-11T14:50:26.200Z,649,200,317.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:26.200Z,2026-12-11T14:50:26.509Z,650,200,308.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:26.509Z,2026-12-11T14:50:26.808Z,651,200,298.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:26.808Z,2026-12-11T14:50:27.112Z,652,200,303.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:27.112Z,2026-12-11T14:50:27.389Z,653,200,276.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:27.389Z,2026-12-11T14:50:27.688Z,654,200,298.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:27.688Z,2026-12-11T14:50:27.988Z,655,200,299.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:27.988Z,2026-12-11T14:50:28.273Z,656,200,285.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:28.273Z,2026-12-11T14:50:28.560Z,657,200,286.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:28.560Z,2026-12-11T14:50:28.842Z,658,200,282.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:28.843Z,2026-12-11T14:50:29.166Z,659,200,323.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:29.166Z,2026-12-11T14:50:29.469Z,660,200,303.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:29.470Z,2026-12-11T14:50:29.765Z,661,200,295.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:29.765Z,2026-12-11T14:50:30.077Z,662,200,311.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:30.077Z,2026-12-11T14:50:30.353Z,663,200,276.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:30.354Z,2026-12-11T14:50:30.697Z,664,200,342.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:30.697Z,2026-12-11T14:50:31.000Z,665,200,303.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:31.000Z,2026-12-11T14:50:31.284Z,666,200,283.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:31.284Z,2026-12-11T14:50:31.567Z,667,200,283.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:31.567Z,2026-12-11T14:50:31.889Z,668,200,321.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:31.889Z,2026-12-11T14:50:32.174Z,669,200,284.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:32.174Z,2026-12-11T14:50:32.466Z,670,200,292.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:32.466Z,2026-12-11T14:50:32.789Z,671,200,322.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:32.790Z,2026-12-11T14:50:33.092Z,672,200,302.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:33.092Z,2026-12-11T14:50:33.382Z,673,200,289.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:33.382Z,2026-12-11T14:50:33.666Z,674,200,283.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:33.666Z,2026-12-11T14:50:33.954Z,675,200,287.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:33.954Z,2026-12-11T14:50:34.261Z,676,200,306.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:34.261Z,2026-12-11T14:50:34.577Z,677,200,316.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:34.578Z,2026-12-11T14:50:34.876Z,678,200,298.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:34.876Z,2026-12-11T14:50:35.161Z,679,200,285.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:35.162Z,2026-12-11T14:50:35.517Z,680,200,355.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:35.518Z,2026-12-11T14:50:35.814Z,681,200,296.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:35.814Z,2026-12-11T14:50:36.085Z,682,200,270.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:36.085Z,2026-12-11T14:50:36.366Z,683,200,280.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:36.366Z,2026-12-11T14:50:36.685Z,684,200,318.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:36.685Z,2026-12-11T14:50:37.011Z,685,200,325.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:37.011Z,2026-12-11T14:50:37.312Z,686,200,301.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:37.312Z,2026-12-11T14:50:37.608Z,687,200,295.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:37.608Z,2026-12-11T14:50:37.880Z,688,200,271.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:37.880Z,2026-12-11T14:50:38.175Z,689,200,294.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:38.175Z,2026-12-11T14:50:38.461Z,690,200,285.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:38.461Z,2026-12-11T14:50:38.727Z,691,200,265.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:38.727Z,2026-12-11T14:50:39.020Z,692,200,293.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:39.020Z,2026-12-11T14:50:39.299Z,693,200,279.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:39.300Z,2026-12-11T14:50:39.580Z,694,200,279.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:39.580Z,2026-12-11T14:50:39.859Z,695,200,279.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:39.860Z,2026-12-11T14:50:40.149Z,696,200,289.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:40.150Z,2026-12-11T14:50:40.466Z,697,200,316.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:40.466Z,2026-12-11T14:50:40.746Z,698,200,279.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:40.746Z,2026-12-11T14:50:41.038Z,699,200,291.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:41.038Z,2026-12-11T14:50:41.368Z,700,200,330.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:41.369Z,2026-12-11T14:50:41.711Z,701,200,342.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:41.712Z,2026-12-11T14:50:42.095Z,702,200,383.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:42.096Z,2026-12-11T14:50:42.389Z,703,200,293.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:42.389Z,2026-12-11T14:50:42.719Z,704,200,330.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:42.720Z,2026-12-11T14:50:43.028Z,705,200,308.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:43.028Z,2026-12-11T14:50:43.312Z,706,200,284.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:43.313Z,2026-12-11T14:50:43.592Z,707,200,279.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:43.592Z,2026-12-11T14:50:43.863Z,708,200,271.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:43.864Z,2026-12-11T14:50:44.167Z,709,200,303.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:44.167Z,2026-12-11T14:50:44.449Z,710,200,282.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:44.449Z,2026-12-11T14:50:44.737Z,711,200,287.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:44.738Z,2026-12-11T14:50:45.060Z,712,200,322.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:45.060Z,2026-12-11T14:50:45.362Z,713,200,301.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:45.362Z,2026-12-11T14:50:45.649Z,714,200,287.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:45.649Z,2026-12-11T14:50:45.966Z,715,200,317.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:45.967Z,2026-12-11T14:50:46.301Z,716,200,334.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:46.301Z,2026-12-11T14:50:46.661Z,717,200,359.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:46.661Z,2026-12-11T14:50:46.960Z,718,200,299.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:46.961Z,2026-12-11T14:50:47.264Z,719,200,303.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:47.264Z,2026-12-11T14:50:47.597Z,720,200,332.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:47.597Z,2026-12-11T14:50:47.890Z,721,200,292.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:47.890Z,2026-12-11T14:50:48.193Z,722,200,302.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:48.193Z,2026-12-11T14:50:48.467Z,723,200,273.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:48.468Z,2026-12-11T14:50:48.765Z,724,200,297.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:48.765Z,2026-12-11T14:50:49.055Z,725,200,289.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:49.055Z,2026-12-11T14:50:49.360Z,726,200,305.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:49.361Z,2026-12-11T14:50:49.693Z,727,200,332.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:49.694Z,2026-12-11T14:50:49.992Z,728,200,298.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:49.993Z,2026-12-11T14:50:50.291Z,729,200,298.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:50.291Z,2026-12-11T14:50:50.602Z,730,200,310.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:50.602Z,2026-12-11T14:50:50.889Z,731,200,286.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:50.889Z,2026-12-11T14:50:51.241Z,732,200,351.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:51.241Z,2026-12-11T14:50:51.551Z,733,200,310.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:51.551Z,2026-12-11T14:50:51.819Z,734,200,267.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:51.819Z,2026-12-11T14:50:52.109Z,735,200,290.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:52.109Z,2026-12-11T14:50:52.436Z,736,200,326.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:52.437Z,2026-12-11T14:50:52.759Z,737,200,322.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:52.759Z,2026-12-11T14:50:53.033Z,738,200,274.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:53.033Z,2026-12-11T14:50:53.311Z,739,200,277.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:53.311Z,2026-12-11T14:50:53.586Z,740,200,274.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:53.586Z,2026-12-11T14:50:53.893Z,741,200,306.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:53.894Z,2026-12-11T14:50:54.175Z,742,200,281.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:54.175Z,2026-12-11T14:50:54.461Z,743,200,286.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:54.461Z,2026-12-11T14:50:54.753Z,744,200,291.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:54.753Z,2026-12-11T14:50:55.105Z,745,200,351.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:55.105Z,2026-12-11T14:50:55.426Z,746,200,321.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:55.426Z,2026-12-11T14:50:55.702Z,747,200,275.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:55.703Z,2026-12-11T14:50:55.985Z,748,200,282.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:55.986Z,2026-12-11T14:50:56.263Z,749,200,277.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:56.264Z,2026-12-11T14:50:56.589Z,750,200,324.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:56.589Z,2026-12-11T14:50:56.891Z,751,200,302.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:56.892Z,2026-12-11T14:50:57.234Z,752,200,342.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:57.234Z,2026-12-11T14:50:57.550Z,753,200,315.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:57.550Z,2026-12-11T14:50:57.817Z,754,200,267.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:57.817Z,2026-12-11T14:50:58.098Z,755,200,280.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:58.098Z,2026-12-11T14:50:58.387Z,756,200,288.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:58.388Z,2026-12-11T14:50:58.685Z,757,200,297.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:58.686Z,2026-12-11T14:50:58.961Z,758,200,275.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:58.961Z,2026-12-11T14:50:59.308Z,759,200,346.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:59.308Z,2026-12-11T14:50:59.608Z,760,200,300.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:59.609Z,2026-12-11T14:50:59.935Z,761,200,326.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:50:59.936Z,2026-12-11T14:51:00.312Z,762,200,376.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:00.312Z,2026-12-11T14:51:00.600Z,763,200,287.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:00.600Z,2026-12-11T14:51:00.884Z,764,200,283.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:00.884Z,2026-12-11T14:51:01.207Z,765,200,322.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:01.207Z,2026-12-11T14:51:01.499Z,766,200,292.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:01.499Z,2026-12-11T14:51:01.820Z,767,200,320.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:01.820Z,2026-12-11T14:51:02.131Z,768,200,310.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:02.131Z,2026-12-11T14:51:02.417Z,769,200,286.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:02.417Z,2026-12-11T14:51:02.712Z,770,200,294.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:02.712Z,2026-12-11T14:51:02.980Z,771,200,268.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:02.981Z,2026-12-11T14:51:03.287Z,772,200,306.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:03.287Z,2026-12-11T14:51:03.576Z,773,200,288.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:03.576Z,2026-12-11T14:51:03.900Z,774,200,324.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:03.901Z,2026-12-11T14:51:04.262Z,775,200,361.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:04.262Z,2026-12-11T14:51:04.576Z,776,200,314.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:04.576Z,2026-12-11T14:51:04.855Z,777,200,278.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:04.855Z,2026-12-11T14:51:05.160Z,778,200,305.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:05.160Z,2026-12-11T14:51:05.480Z,779,200,319.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:05.480Z,2026-12-11T14:51:05.784Z,780,200,303.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:05.784Z,2026-12-11T14:51:06.064Z,781,200,280.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:06.065Z,2026-12-11T14:51:06.360Z,782,200,295.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:06.361Z,2026-12-11T14:51:06.659Z,783,200,298.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:06.660Z,2026-12-11T14:51:06.968Z,784,200,308.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:06.969Z,2026-12-11T14:51:07.284Z,785,200,315.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:07.285Z,2026-12-11T14:51:07.576Z,786,200,291.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:07.576Z,2026-12-11T14:51:07.852Z,787,200,276.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:07.854Z,2026-12-11T14:51:08.130Z,788,200,276.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:08.130Z,2026-12-11T14:51:08.404Z,789,200,273.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:08.404Z,2026-12-11T14:51:08.684Z,790,200,279.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:08.684Z,2026-12-11T14:51:08.998Z,791,200,313.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:08.998Z,2026-12-11T14:51:09.301Z,792,200,302.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:09.301Z,2026-12-11T14:51:09.611Z,793,200,310.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:09.611Z,2026-12-11T14:51:09.929Z,794,200,317.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:09.929Z,2026-12-11T14:51:10.198Z,795,200,268.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:10.198Z,2026-12-11T14:51:10.506Z,796,200,307.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:10.506Z,2026-12-11T14:51:10.820Z,797,200,313.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:10.820Z,2026-12-11T14:51:11.161Z,798,200,340.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:11.161Z,2026-12-11T14:51:11.428Z,799,200,267.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:11.428Z,2026-12-11T14:51:11.824Z,800,200,395.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:11.824Z,2026-12-11T14:51:12.101Z,801,200,276.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:12.101Z,2026-12-11T14:51:12.388Z,802,200,286.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:12.388Z,2026-12-11T14:51:12.705Z,803,200,316.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:12.705Z,2026-12-11T14:51:12.993Z,804,200,287.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:12.993Z,2026-12-11T14:51:13.294Z,805,200,300.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:13.294Z,2026-12-11T14:51:13.567Z,806,200,272.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:13.568Z,2026-12-11T14:51:13.861Z,807,200,293.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:13.862Z,2026-12-11T14:51:14.140Z,808,200,278.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:14.141Z,2026-12-11T14:51:14.426Z,809,200,285.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:14.426Z,2026-12-11T14:51:14.728Z,810,200,302.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:14.728Z,2026-12-11T14:51:15.035Z,811,200,306.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:15.035Z,2026-12-11T14:51:15.328Z,812,200,292.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:15.328Z,2026-12-11T14:51:15.633Z,813,200,304.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:15.633Z,2026-12-11T14:51:15.973Z,814,200,340.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:15.974Z,2026-12-11T14:51:16.313Z,815,200,338.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:16.313Z,2026-12-11T14:51:16.581Z,816,200,268.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:16.581Z,2026-12-11T14:51:16.884Z,817,200,302.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:16.884Z,2026-12-11T14:51:17.172Z,818,200,288.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:17.173Z,2026-12-11T14:51:17.465Z,819,200,291.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:17.465Z,2026-12-11T14:51:17.794Z,820,200,329.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:17.795Z,2026-12-11T14:51:18.071Z,821,200,275.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:18.071Z,2026-12-11T14:51:18.355Z,822,200,284.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:18.355Z,2026-12-11T14:51:18.639Z,823,200,283.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:18.639Z,2026-12-11T14:51:18.924Z,824,200,284.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:18.924Z,2026-12-11T14:51:19.190Z,825,200,265.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:19.190Z,2026-12-11T14:51:19.507Z,826,200,316.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:19.507Z,2026-12-11T14:51:19.814Z,827,200,306.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:19.814Z,2026-12-11T14:51:20.091Z,828,200,276.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:20.323Z,2026-12-11T14:51:20.687Z,829,200,364.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:22.310Z,2026-12-11T14:51:22.592Z,830,200,282.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:24.317Z,2026-12-11T14:51:24.661Z,831,200,343.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:26.317Z,2026-12-11T14:51:26.661Z,832,200,344.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:28.318Z,2026-12-11T14:51:28.593Z,833,200,275.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:30.318Z,2026-12-11T14:51:30.594Z,834,200,276.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:32.313Z,2026-12-11T14:51:32.605Z,835,200,291.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:34.326Z,2026-12-11T14:51:34.615Z,836,200,289.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:36.309Z,2026-12-11T14:51:36.646Z,837,200,336.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:38.323Z,2026-12-11T14:51:38.633Z,838,200,310.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:40.321Z,2026-12-11T14:51:40.623Z,839,200,301.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:42.319Z,2026-12-11T14:51:42.634Z,840,200,314.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:44.317Z,2026-12-11T14:51:44.609Z,841,200,291.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:46.314Z,2026-12-11T14:51:46.593Z,842,200,279.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:48.313Z,2026-12-11T14:51:48.617Z,843,200,303.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:50.312Z,2026-12-11T14:51:50.648Z,844,200,336.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:52.326Z,2026-12-11T14:51:52.605Z,845,200,278.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:54.318Z,2026-12-11T14:51:54.581Z,846,200,263.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:56.322Z,2026-12-11T14:51:56.800Z,847,200,477.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:51:58.320Z,2026-12-11T14:51:58.600Z,848,200,279.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:00.318Z,2026-12-11T14:52:00.628Z,849,200,310.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:02.316Z,2026-12-11T14:52:02.595Z,850,200,279.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:04.319Z,2026-12-11T14:52:04.584Z,851,200,264.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:06.313Z,2026-12-11T14:52:06.601Z,852,200,288.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:08.310Z,2026-12-11T14:52:08.582Z,853,200,272.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:10.310Z,2026-12-11T14:52:10.616Z,854,200,305.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:12.305Z,2026-12-11T14:52:12.592Z,855,200,286.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:14.304Z,2026-12-11T14:52:14.581Z,856,200,277.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:16.319Z,2026-12-11T14:52:16.643Z,857,200,324.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:18.315Z,2026-12-11T14:52:18.581Z,858,200,265.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:20.317Z,2026-12-11T14:52:20.635Z,859,200,318.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:22.308Z,2026-12-11T14:52:22.599Z,860,200,290.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:24.323Z,2026-12-11T14:52:24.592Z,861,200,269.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:26.309Z,2026-12-11T14:52:26.586Z,862,200,277.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:28.322Z,2026-12-11T14:52:28.600Z,863,200,277.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:30.304Z,2026-12-11T14:52:30.654Z,864,200,349.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:32.320Z,2026-12-11T14:52:32.615Z,865,200,295.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:34.318Z,2026-12-11T14:52:34.595Z,866,200,276.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:36.316Z,2026-12-11T14:52:36.582Z,867,200,266.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:38.315Z,2026-12-11T14:52:38.595Z,868,200,280.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:40.312Z,2026-12-11T14:52:40.595Z,869,200,282.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:42.313Z,2026-12-11T14:52:42.626Z,870,200,312.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:44.324Z,2026-12-11T14:52:44.616Z,871,200,291.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:46.318Z,2026-12-11T14:52:46.583Z,872,200,265.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:48.305Z,2026-12-11T14:52:48.571Z,873,200,266.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:50.318Z,2026-12-11T14:52:50.593Z,874,200,275.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:52.317Z,2026-12-11T14:52:52.599Z,875,200,282.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:54.314Z,2026-12-11T14:52:54.593Z,876,200,279.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:56.313Z,2026-12-11T14:52:56.674Z,877,200,360.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:52:58.312Z,2026-12-11T14:52:58.622Z,878,200,310.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:00.302Z,2026-12-11T14:53:00.571Z,879,200,269.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:02.323Z,2026-12-11T14:53:02.625Z,880,200,301.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:04.304Z,2026-12-11T14:53:04.574Z,881,200,269.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:06.313Z,2026-12-11T14:53:06.603Z,882,200,289.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:08.320Z,2026-12-11T14:53:08.609Z,883,200,289.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:10.314Z,2026-12-11T14:53:10.636Z,884,200,322.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:12.322Z,2026-12-11T14:53:12.603Z,885,200,280.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:14.315Z,2026-12-11T14:53:14.588Z,886,200,272.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:16.314Z,2026-12-11T14:53:16.600Z,887,200,286.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:18.305Z,2026-12-11T14:53:18.599Z,888,200,294.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:20.307Z,2026-12-11T14:53:20.600Z,889,200,293.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:22.320Z,2026-12-11T14:53:22.605Z,890,200,284.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:24.313Z,2026-12-11T14:53:24.606Z,891,200,292.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:26.319Z,2026-12-11T14:53:26.630Z,892,200,311.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:28.311Z,2026-12-11T14:53:28.644Z,893,200,333.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:30.308Z,2026-12-11T14:53:30.611Z,894,200,303.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:32.318Z,2026-12-11T14:53:32.713Z,895,200,395.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:34.298Z,2026-12-11T14:53:34.572Z,896,200,273.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:36.316Z,2026-12-11T14:53:36.588Z,897,200,271.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:38.323Z,2026-12-11T14:53:38.616Z,898,200,293.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:40.313Z,2026-12-11T14:53:40.606Z,899,200,293.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:42.322Z,2026-12-11T14:53:42.591Z,900,200,269.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:44.313Z,2026-12-11T14:53:44.592Z,901,200,278.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:46.305Z,2026-12-11T14:53:46.628Z,902,200,322.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:48.324Z,2026-12-11T14:53:48.626Z,903,200,302.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:50.316Z,2026-12-11T14:53:50.651Z,904,200,335.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:52.312Z,2026-12-11T14:53:52.631Z,905,200,319.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:54.319Z,2026-12-11T14:53:54.581Z,906,200,262.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:56.306Z,2026-12-11T14:53:56.677Z,907,200,370.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:53:58.318Z,2026-12-11T14:53:58.610Z,908,200,292.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:00.319Z,2026-12-11T14:54:00.662Z,909,200,342.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:02.324Z,2026-12-11T14:54:02.650Z,910,200,325.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:04.312Z,2026-12-11T14:54:04.642Z,911,200,330.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:06.298Z,2026-12-11T14:54:06.592Z,912,200,294.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:08.320Z,2026-12-11T14:54:08.630Z,913,200,309.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:10.308Z,2026-12-11T14:54:10.610Z,914,200,302.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:12.323Z,2026-12-11T14:54:12.611Z,915,200,287.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:14.324Z,2026-12-11T14:54:14.614Z,916,200,290.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:16.311Z,2026-12-11T14:54:16.605Z,917,200,293.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:18.318Z,2026-12-11T14:54:18.636Z,918,200,317.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:20.326Z,2026-12-11T14:54:20.683Z,919,200,357.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:22.316Z,2026-12-11T14:54:22.635Z,920,200,319.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:24.296Z,2026-12-11T14:54:24.593Z,921,200,296.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:26.322Z,2026-12-11T14:54:26.622Z,922,200,300.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:28.321Z,2026-12-11T14:54:28.627Z,923,200,305.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:30.319Z,2026-12-11T14:54:30.635Z,924,200,316.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:32.318Z,2026-12-11T14:54:32.638Z,925,200,320.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:34.316Z,2026-12-11T14:54:34.629Z,926,200,313.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:36.312Z,2026-12-11T14:54:36.654Z,927,200,342.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:38.313Z,2026-12-11T14:54:38.598Z,928,200,284.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:40.313Z,2026-12-11T14:54:40.592Z,929,200,279.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:42.321Z,2026-12-11T14:54:42.623Z,930,200,301.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:44.314Z,2026-12-11T14:54:44.650Z,931,200,335.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:46.311Z,2026-12-11T14:54:46.572Z,932,200,260.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:48.319Z,2026-12-11T14:54:48.602Z,933,200,282.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:50.316Z,2026-12-11T14:54:50.605Z,934,200,288.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:52.310Z,2026-12-11T14:54:52.613Z,935,200,303.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:54.315Z,2026-12-11T14:54:54.619Z,936,200,304.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:56.313Z,2026-12-11T14:54:56.636Z,937,200,322.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:54:58.309Z,2026-12-11T14:54:58.587Z,938,200,278.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:00.308Z,2026-12-11T14:55:00.607Z,939,200,299.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:02.305Z,2026-12-11T14:55:02.565Z,940,200,259.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:04.315Z,2026-12-11T14:55:04.591Z,941,200,275.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:06.319Z,2026-12-11T14:55:06.623Z,942,200,303.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:08.317Z,2026-12-11T14:55:08.595Z,943,200,277.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:10.313Z,2026-12-11T14:55:10.600Z,944,200,286.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:12.315Z,2026-12-11T14:55:12.617Z,945,200,302.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:14.308Z,2026-12-11T14:55:14.587Z,946,200,278.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:16.315Z,2026-12-11T14:55:16.580Z,947,200,265.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:18.301Z,2026-12-11T14:55:18.561Z,948,200,260.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:20.316Z,2026-12-11T14:55:20.628Z,949,200,311.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:22.321Z,2026-12-11T14:55:22.649Z,950,200,328.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:24.300Z,2026-12-11T14:55:24.573Z,951,200,272.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:26.316Z,2026-12-11T14:55:26.589Z,952,200,273.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:28.310Z,2026-12-11T14:55:28.634Z,953,200,323.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:30.311Z,2026-12-11T14:55:30.601Z,954,200,289.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:32.310Z,2026-12-11T14:55:32.593Z,955,200,283.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:34.325Z,2026-12-11T14:55:34.602Z,956,200,277.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:36.323Z,2026-12-11T14:55:36.637Z,957,200,313.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:38.320Z,2026-12-11T14:55:38.602Z,958,200,281.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:40.318Z,2026-12-11T14:55:40.593Z,959,200,275.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:42.316Z,2026-12-11T14:55:42.596Z,960,200,279.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:44.314Z,2026-12-11T14:55:44.590Z,961,200,275.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:46.312Z,2026-12-11T14:55:46.586Z,962,200,273.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:48.311Z,2026-12-11T14:55:48.634Z,963,200,322.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:50.316Z,2026-12-11T14:55:50.587Z,964,200,270.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:52.321Z,2026-12-11T14:55:52.633Z,965,200,311.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:54.319Z,2026-12-11T14:55:54.591Z,966,200,271.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:56.321Z,2026-12-11T14:55:56.641Z,967,200,319.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:55:58.322Z,2026-12-11T14:55:58.591Z,968,200,269.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:00.310Z,2026-12-11T14:56:00.592Z,969,200,281.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:02.314Z,2026-12-11T14:56:02.611Z,970,200,297.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:04.317Z,2026-12-11T14:56:04.615Z,971,200,298.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:06.324Z,2026-12-11T14:56:06.608Z,972,200,283.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:08.316Z,2026-12-11T14:56:08.611Z,973,200,294.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:10.323Z,2026-12-11T14:56:10.605Z,974,200,281.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:12.317Z,2026-12-11T14:56:12.646Z,975,200,328.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:14.321Z,2026-12-11T14:56:14.623Z,976,200,301.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:16.314Z,2026-12-11T14:56:16.652Z,977,200,337.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:18.318Z,2026-12-11T14:56:18.638Z,978,200,320.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:20.313Z,2026-12-11T14:56:20.602Z,979,200,289.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:22.313Z,2026-12-11T14:56:22.594Z,980,200,280.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:24.324Z,2026-12-11T14:56:24.603Z,981,200,278.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:26.322Z,2026-12-11T14:56:26.587Z,982,200,265.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:28.318Z,2026-12-11T14:56:28.647Z,983,200,329.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:30.317Z,2026-12-11T14:56:30.593Z,984,200,275.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:32.314Z,2026-12-11T14:56:32.590Z,985,200,276.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:34.320Z,2026-12-11T14:56:34.615Z,986,200,295.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:36.322Z,2026-12-11T14:56:36.591Z,987,200,269.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:38.320Z,2026-12-11T14:56:38.604Z,988,200,283.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:40.320Z,2026-12-11T14:56:40.605Z,989,200,285.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:42.310Z,2026-12-11T14:56:42.633Z,990,200,322.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:44.317Z,2026-12-11T14:56:44.593Z,991,200,275.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:46.313Z,2026-12-11T14:56:46.609Z,992,200,296.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:48.324Z,2026-12-11T14:56:48.651Z,993,200,327.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:50.326Z,2026-12-11T14:56:50.589Z,994,200,263.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:52.311Z,2026-12-11T14:56:52.583Z,995,200,272.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:54.316Z,2026-12-11T14:56:54.581Z,996,200,265.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:56.313Z,2026-12-11T14:56:56.620Z,997,200,306.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:56:58.311Z,2026-12-11T14:56:58.592Z,998,200,281.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:00.323Z,2026-12-11T14:57:00.587Z,999,200,263.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:02.314Z,2026-12-11T14:57:02.585Z,1000,200,271.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:04.318Z,2026-12-11T14:57:04.594Z,1001,200,276.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:06.318Z,2026-12-11T14:57:06.584Z,1002,200,266.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:08.316Z,2026-12-11T14:57:08.598Z,1003,200,281.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:10.315Z,2026-12-11T14:57:10.597Z,1004,200,281.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:12.312Z,2026-12-11T14:57:12.613Z,1005,200,301.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:14.309Z,2026-12-11T14:57:14.617Z,1006,200,308.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:16.325Z,2026-12-11T14:57:16.625Z,1007,200,299.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:18.320Z,2026-12-11T14:57:18.635Z,1008,200,315.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:20.312Z,2026-12-11T14:57:20.585Z,1009,200,273.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:22.317Z,2026-12-11T14:57:22.585Z,1010,200,268.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:24.315Z,2026-12-11T14:57:24.594Z,1011,200,278.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:26.315Z,2026-12-11T14:57:26.636Z,1012,200,321.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:28.313Z,2026-12-11T14:57:28.594Z,1013,200,281.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:30.319Z,2026-12-11T14:57:30.604Z,1014,200,284.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:32.316Z,2026-12-11T14:57:32.666Z,1015,200,350.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:34.319Z,2026-12-11T14:57:34.620Z,1016,200,301.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:36.321Z,2026-12-11T14:57:36.615Z,1017,200,293.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:38.317Z,2026-12-11T14:57:38.619Z,1018,200,301.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:40.319Z,2026-12-11T14:57:40.643Z,1019,200,323.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:42.323Z,2026-12-11T14:57:42.713Z,1020,200,390.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:44.316Z,2026-12-11T14:57:44.616Z,1021,200,300.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:46.315Z,2026-12-11T14:57:46.650Z,1022,200,334.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:48.310Z,2026-12-11T14:57:48.627Z,1023,200,316.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:50.311Z,2026-12-11T14:57:50.591Z,1024,200,279.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:52.321Z,2026-12-11T14:57:52.602Z,1025,200,280.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:54.312Z,2026-12-11T14:57:54.572Z,1026,200,260.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:56.321Z,2026-12-11T14:57:56.624Z,1027,200,303.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:57:58.316Z,2026-12-11T14:57:58.600Z,1028,200,284.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:00.318Z,2026-12-11T14:58:00.597Z,1029,200,279.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:02.314Z,2026-12-11T14:58:02.587Z,1030,200,273.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:04.311Z,2026-12-11T14:58:04.568Z,1031,200,256.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:06.324Z,2026-12-11T14:58:06.599Z,1032,200,274.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:08.307Z,2026-12-11T14:58:08.573Z,1033,200,266.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:10.325Z,2026-12-11T14:58:10.610Z,1034,200,285.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:12.320Z,2026-12-11T14:58:12.616Z,1035,200,295.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:14.317Z,2026-12-11T14:58:14.607Z,1036,200,289.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:16.315Z,2026-12-11T14:58:16.612Z,1037,200,296.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:18.325Z,2026-12-11T14:58:18.643Z,1038,200,318.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:20.310Z,2026-12-11T14:58:20.581Z,1039,200,271.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:22.327Z,2026-12-11T14:58:22.604Z,1040,200,276.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:24.311Z,2026-12-11T14:58:24.605Z,1041,200,294.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:26.322Z,2026-12-11T14:58:26.625Z,1042,200,303.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:28.312Z,2026-12-11T14:58:28.633Z,1043,200,321.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:30.318Z,2026-12-11T14:58:30.824Z,1044,200,505.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:32.317Z,2026-12-11T14:58:32.609Z,1045,200,291.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:34.315Z,2026-12-11T14:58:34.609Z,1046,200,294.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:36.312Z,2026-12-11T14:58:36.604Z,1047,200,292.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:38.311Z,2026-12-11T14:58:38.655Z,1048,200,344.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:40.310Z,2026-12-11T14:58:40.615Z,1049,200,304.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:42.323Z,2026-12-11T14:58:42.628Z,1050,200,304.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:44.321Z,2026-12-11T14:58:44.590Z,1051,200,269.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:46.320Z,2026-12-11T14:58:46.618Z,1052,200,297.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:48.318Z,2026-12-11T14:58:48.596Z,1053,200,278.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:50.316Z,2026-12-11T14:58:50.598Z,1054,200,282.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:52.312Z,2026-12-11T14:58:52.592Z,1055,200,280.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:54.312Z,2026-12-11T14:58:54.606Z,1056,200,293.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:56.317Z,2026-12-11T14:58:56.660Z,1057,200,342.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:58:58.322Z,2026-12-11T14:58:58.612Z,1058,200,289.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:00.322Z,2026-12-11T14:59:00.635Z,1059,200,313.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:02.326Z,2026-12-11T14:59:02.607Z,1060,200,281.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:04.315Z,2026-12-11T14:59:04.629Z,1061,200,313.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:06.321Z,2026-12-11T14:59:06.616Z,1062,200,294.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:08.322Z,2026-12-11T14:59:08.625Z,1063,200,303.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:10.315Z,2026-12-11T14:59:10.594Z,1064,200,279.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:12.311Z,2026-12-11T14:59:12.660Z,1065,200,349.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:14.326Z,2026-12-11T14:59:14.705Z,1066,200,378.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:16.323Z,2026-12-11T14:59:16.607Z,1067,200,283.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:18.311Z,2026-12-11T14:59:18.844Z,1068,200,533.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:20.325Z,2026-12-11T14:59:20.610Z,1069,200,284.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:22.322Z,2026-12-11T14:59:22.591Z,1070,200,269.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:24.316Z,2026-12-11T14:59:24.663Z,1071,200,347.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:26.325Z,2026-12-11T14:59:26.620Z,1072,200,294.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:28.315Z,2026-12-11T14:59:28.606Z,1073,200,290.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:30.320Z,2026-12-11T14:59:30.596Z,1074,200,276.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:32.324Z,2026-12-11T14:59:32.612Z,1075,200,288.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:34.318Z,2026-12-11T14:59:34.586Z,1076,200,267.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:36.321Z,2026-12-11T14:59:36.602Z,1077,200,281.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:38.318Z,2026-12-11T14:59:38.608Z,1078,200,289.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:40.313Z,2026-12-11T14:59:40.609Z,1079,200,295.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:42.322Z,2026-12-11T14:59:42.644Z,1080,200,322.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:44.315Z,2026-12-11T14:59:44.594Z,1081,200,278.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:46.310Z,2026-12-11T14:59:46.598Z,1082,200,287.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:48.310Z,2026-12-11T14:59:48.583Z,1083,200,273.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:50.312Z,2026-12-11T14:59:50.585Z,1084,200,273.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:52.317Z,2026-12-11T14:59:52.627Z,1085,200,309.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:54.322Z,2026-12-11T14:59:54.634Z,1086,200,311.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:56.316Z,2026-12-11T14:59:56.651Z,1087,200,334.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T14:59:58.311Z,2026-12-11T14:59:58.599Z,1088,200,287.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:00.311Z,2026-12-11T15:00:00.614Z,1089,200,302.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:02.312Z,2026-12-11T15:00:02.621Z,1090,200,308.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:04.321Z,2026-12-11T15:00:04.660Z,1091,200,338.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:06.315Z,2026-12-11T15:00:06.627Z,1092,200,311.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:08.322Z,2026-12-11T15:00:08.715Z,1093,200,393.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:10.318Z,2026-12-11T15:00:10.623Z,1094,200,305.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:12.318Z,2026-12-11T15:00:12.589Z,1095,200,270.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:14.316Z,2026-12-11T15:00:14.606Z,1096,200,289.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:16.312Z,2026-12-11T15:00:16.597Z,1097,200,284.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:18.314Z,2026-12-11T15:00:18.605Z,1098,200,290.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:20.313Z,2026-12-11T15:00:20.599Z,1099,200,286.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:22.311Z,2026-12-11T15:00:22.621Z,1100,200,309.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:24.313Z,2026-12-11T15:00:24.594Z,1101,200,280.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:26.321Z,2026-12-11T15:00:26.626Z,1102,200,304.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:28.314Z,2026-12-11T15:00:28.626Z,1103,200,311.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:30.320Z,2026-12-11T15:00:30.667Z,1104,200,347.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:32.312Z,2026-12-11T15:00:32.642Z,1105,200,329.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:34.313Z,2026-12-11T15:00:34.574Z,1106,200,260.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:36.314Z,2026-12-11T15:00:36.601Z,1107,200,287.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:38.310Z,2026-12-11T15:00:38.629Z,1108,200,319.6,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:40.314Z,2026-12-11T15:00:40.594Z,1109,200,279.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:42.311Z,2026-12-11T15:00:42.638Z,1110,200,326.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:44.321Z,2026-12-11T15:00:44.610Z,1111,200,288.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:46.323Z,2026-12-11T15:00:46.610Z,1112,200,286.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:48.330Z,2026-12-11T15:00:48.617Z,1113,200,286.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:50.315Z,2026-12-11T15:00:50.610Z,1114,200,295.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:52.315Z,2026-12-11T15:00:52.601Z,1115,200,285.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:54.310Z,2026-12-11T15:00:54.615Z,1116,200,305.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:56.315Z,2026-12-11T15:00:56.603Z,1117,200,287.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:00:58.323Z,2026-12-11T15:00:58.622Z,1118,200,299.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:00.322Z,2026-12-11T15:01:00.670Z,1119,200,347.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:02.316Z,2026-12-11T15:01:02.632Z,1120,200,315.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:04.318Z,2026-12-11T15:01:04.622Z,1121,200,303.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:06.319Z,2026-12-11T15:01:06.599Z,1122,200,280.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:08.317Z,2026-12-11T15:01:08.584Z,1123,200,266.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:10.317Z,2026-12-11T15:01:10.594Z,1124,200,276.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:12.310Z,2026-12-11T15:01:12.644Z,1125,200,333.4,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:14.325Z,2026-12-11T15:01:14.593Z,1126,200,268.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:16.320Z,2026-12-11T15:01:16.617Z,1127,200,297.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:18.311Z,2026-12-11T15:01:18.584Z,1128,200,272.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:20.308Z,2026-12-11T15:01:20.605Z,1129,200,296.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:22.317Z,2026-12-11T15:01:22.593Z,1130,200,276.2,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:24.314Z,2026-12-11T15:01:24.622Z,1131,200,308.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:26.321Z,2026-12-11T15:01:26.639Z,1132,200,317.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:28.314Z,2026-12-11T15:01:28.603Z,1133,200,289.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:30.310Z,2026-12-11T15:01:30.607Z,1134,200,296.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:32.311Z,2026-12-11T15:01:32.638Z,1135,200,327.3,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:34.316Z,2026-12-11T15:01:34.600Z,1136,200,283.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:36.324Z,2026-12-11T15:01:36.642Z,1137,200,318.5,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:38.321Z,2026-12-11T15:01:38.607Z,1138,200,285.4,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:40.318Z,2026-12-11T15:01:40.597Z,1139,200,278.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:42.317Z,2026-12-11T15:01:42.613Z,1140,200,296.2,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:44.309Z,2026-12-11T15:01:44.602Z,1141,200,292.9,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:46.324Z,2026-12-11T15:01:46.623Z,1142,200,299.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:48.320Z,2026-12-11T15:01:48.657Z,1143,200,337.1,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:50.314Z,2026-12-11T15:01:50.616Z,1144,200,301.8,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:52.318Z,2026-12-11T15:01:52.609Z,1145,200,290.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:54.318Z,2026-12-11T15:01:54.637Z,1146,200,318.7,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:56.318Z,2026-12-11T15:01:56.624Z,1147,200,306.1,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:01:58.313Z,2026-12-11T15:01:58.602Z,1148,200,289.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:00.320Z,2026-12-11T15:02:00.610Z,1149,200,290.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:02.318Z,2026-12-11T15:02:02.635Z,1150,200,316.3,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:04.308Z,2026-12-11T15:02:04.589Z,1151,200,281.0,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:06.319Z,2026-12-11T15:02:06.594Z,1152,200,274.9,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:08.324Z,2026-12-11T15:02:08.606Z,1153,200,281.5,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:10.322Z,2026-12-11T15:02:10.589Z,1154,200,266.8,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:12.320Z,2026-12-11T15:02:12.597Z,1155,200,277.7,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:14.316Z,2026-12-11T15:02:14.620Z,1156,200,303.6,,i-0960a80f63951f3ec,us-east-1b,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2
+2026-12-11T15:02:16.312Z,2026-12-11T15:02:16.587Z,1157,200,275.0,,i-0a86782a857b4fce6,us-east-1a,True,v1,3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce,0.1.2

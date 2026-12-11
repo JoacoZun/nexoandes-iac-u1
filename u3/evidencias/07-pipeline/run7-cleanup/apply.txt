@@ -1,0 +1,67 @@
+module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["<OPERATOR_IP>/32"]: Destroying... [id=sgr-03e53228699022b96]
+module.infrastructure.aws_vpc_security_group_egress_rule.alb_portal: Destroying... [id=sgr-04893c6aa4ea737eb]
+module.infrastructure.aws_cloudwatch_dashboard.portal: Destroying... [id=na-u3-c50-a008-operations]
+module.infrastructure.aws_autoscaling_policy.cpu[0]: Destroying... [id=na-u3-c50-a008-cpu-target]
+module.infrastructure.aws_vpc_security_group_ingress_rule.portal_http: Destroying... [id=sgr-00546e626205d04c7]
+module.infrastructure.aws_cloudwatch_dashboard.portal: Destruction complete after 0s
+module.infrastructure.aws_cloudwatch_metric_alarm.unhealthy: Destroying... [id=na-u3-c50-a008-unhealthy-target]
+module.infrastructure.aws_cloudwatch_metric_alarm.unhealthy: Destruction complete after 0s
+module.infrastructure.aws_vpc_security_group_egress_rule.alb_portal: Destruction complete after 0s
+module.infrastructure.aws_vpc_security_group_ingress_rule.portal_http: Destruction complete after 0s
+module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["<OPERATOR_IP>/32"]: Destruction complete after 0s
+module.infrastructure.aws_autoscaling_policy.cpu[0]: Destruction complete after 0s
+module.infrastructure.aws_autoscaling_group.portal[0]: Destroying... [id=na-u3-c50-a008-aws-asg]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 00m10s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 00m20s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 00m30s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 00m40s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 00m50s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 01m00s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 01m10s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Still destroying... [id=na-u3-c50-a008-aws-asg, 01m20s elapsed]
+module.infrastructure.aws_autoscaling_group.portal[0]: Destruction complete after 1m28s
+module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["443"]: Destroying... [id=sgr-060e765ea007876c5]
+module.infrastructure.aws_s3_bucket_ownership_controls.coordination: Destroying... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_route_table_association.public["1"]: Destroying... [id=rtbassoc-04b6de7a146ecbeda]
+module.infrastructure.aws_s3_bucket_server_side_encryption_configuration.coordination: Destroying... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_s3_bucket_policy.coordination: Destroying... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["80"]: Destroying... [id=sgr-0c87eea4e58e593d2]
+module.infrastructure.aws_route_table_association.public["0"]: Destroying... [id=rtbassoc-0cf14597f7fb3d898]
+module.infrastructure.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b/84ce2956b191570a]
+module.infrastructure.aws_route.internet: Destroying... [id=r-rtb-00ce4309d9f8732b01080289494]
+module.infrastructure.aws_launch_template.portal: Destroying... [id=lt-02504fe180940d307]
+module.infrastructure.aws_lb_listener.http: Destruction complete after 0s
+module.infrastructure.aws_lb.portal: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b]
+module.infrastructure.aws_launch_template.portal: Destruction complete after 1s
+module.infrastructure.aws_lb_target_group.portal: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c]
+module.infrastructure.aws_route_table_association.public["0"]: Destruction complete after 1s
+module.infrastructure.aws_lb_target_group.portal: Destruction complete after 0s
+module.infrastructure.aws_route_table_association.public["1"]: Destruction complete after 1s
+module.infrastructure.aws_s3_bucket_policy.coordination: Destruction complete after 1s
+module.infrastructure.aws_s3_bucket_public_access_block.coordination: Destroying... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["443"]: Destruction complete after 1s
+module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["80"]: Destruction complete after 1s
+module.infrastructure.aws_security_group.ec2: Destroying... [id=sg-08068faf7e19f8fda]
+module.infrastructure.aws_s3_bucket_public_access_block.coordination: Destruction complete after 0s
+module.infrastructure.aws_route.internet: Destruction complete after 1s
+module.infrastructure.aws_internet_gateway.portal: Destroying... [id=igw-0a79b587c1a34bc75]
+module.infrastructure.aws_route_table.public: Destroying... [id=rtb-00ce4309d9f8732b0]
+module.infrastructure.aws_s3_bucket_server_side_encryption_configuration.coordination: Destruction complete after 1s
+module.infrastructure.aws_s3_bucket_ownership_controls.coordination: Destruction complete after 1s
+module.infrastructure.aws_route_table.public: Destruction complete after 0s
+module.infrastructure.aws_security_group.ec2: Destruction complete after 0s
+module.infrastructure.aws_lb.portal: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...a-u3-c50-a008-aws-alb/f4da2f65bde01b6b, 00m10s elapsed]
+module.infrastructure.aws_internet_gateway.portal: Still destroying... [id=igw-0a79b587c1a34bc75, 00m10s elapsed]
+module.infrastructure.aws_lb.portal: Destruction complete after 17s
+module.infrastructure.aws_subnet.public["0"]: Destroying... [id=subnet-0c9d4c56c05319231]
+module.infrastructure.aws_subnet.public["1"]: Destroying... [id=subnet-05f0f3f14a0d32df0]
+module.infrastructure.aws_security_group.alb: Destroying... [id=sg-0200d49117978da9d]
+module.infrastructure.aws_subnet.public["0"]: Destruction complete after 0s
+module.infrastructure.aws_security_group.alb: Destruction complete after 0s
+module.infrastructure.aws_subnet.public["1"]: Destruction complete after 0s
+module.infrastructure.aws_internet_gateway.portal: Destruction complete after 17s
+module.infrastructure.aws_vpc.portal: Destroying... [id=vpc-057751fa973aadd14]
+module.infrastructure.aws_vpc.portal: Destruction complete after 1s
+
+Apply complete! Resources: 0 added, 0 changed, 27 destroyed.
+

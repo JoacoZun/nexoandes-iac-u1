@@ -439,7 +439,9 @@ def watch(args):
     for t in threads:
         t.start()
     deadline = time.monotonic() + args.minutes * 60
-    print(f"Observando -> {folder}\nNota + Enter para marcar con UTC. Ctrl+C para terminar. Fin automático en {args.minutes} min.", flush=True)
+    print(f"Observando -> {folder}\nNota + Enter para marcar con UTC. Escribe FIN + Enter (o Ctrl+C dos veces) para terminar.\n"
+          f"Para copiar texto en Git Bash selecciónalo con el mouse: Ctrl+C NO copia. Fin automático en {args.minutes} min.", flush=True)
+    user_stop = threading.Event()
     writers["notes"].write({"utc": utc(), "note": "observer_started"})
 
     def notes_loop():
@@ -453,13 +455,22 @@ def watch(args):
             if line.strip():
                 writers["notes"].write({"utc": utc(), "note": line.strip()})
                 print(f"  marcado {utc()}: {line.strip()}", flush=True)
+                if line.strip().upper() == "FIN":
+                    user_stop.set()
+                    return
 
     threading.Thread(target=notes_loop, daemon=True).start()
-    try:
-        while time.monotonic() < deadline:
+    last_interrupt = 0.0
+    while time.monotonic() < deadline and not user_stop.is_set():
+        try:
             time.sleep(1)
-    except KeyboardInterrupt:
-        pass
+        except KeyboardInterrupt:
+            now = time.monotonic()
+            if now - last_interrupt < 5:
+                break
+            last_interrupt = now
+            writers["notes"].write({"utc": utc(), "note": "ctrl_c_ignored_once"})
+            print("\n  Ctrl+C detectado: la observación SIGUE. Para terminar, Ctrl+C otra vez antes de 5 s o escribe FIN.", flush=True)
     writers["notes"].write({"utc": utc(), "note": "observer_stopping"})
     stop.set()
     for t in threads:
