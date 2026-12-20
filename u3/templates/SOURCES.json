@@ -15,6 +15,22 @@
       "bytes": 36741,
       "sha256": "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6",
       "copied_verbatim": true
+    },
+    {
+      "file": "README_ET.md",
+      "source": "paquete docente Examen Transversal (ET 1.0.0); ruta personal no publicada",
+      "bytes": 32626,
+      "sha256": "df37803138e8c3ecc1d6f42600b00ba66ae7bfb789ea0c595c403508eebcb802",
+      "copied_verbatim": true,
+      "package_version": "1.0.0"
+    },
+    {
+      "file": "user_data_et.sh.tpl",
+      "source": "paquete docente Examen Transversal (ET 1.0.0); ruta personal no publicada",
+      "bytes": 35824,
+      "sha256": "b3582fa67759a7b1d5a751e62f562d39d402a3bc8790bffe69b8cb9938574e84",
+      "copied_verbatim": true,
+      "package_version": "1.0.0"
     }
   ],
   "academic_references": [
@@ -39,5 +55,12 @@
     "user_data_sha256": "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf",
     "readme_sha256": "c04252449e0186d6ad971be2d1128c2bf555954dd01c2cb6b51f90d0d5c9bc33",
     "replaced_reason": "Docente publicó 0.1.2 (permisos del venv, error 203/EXEC; comprobación de arranque; controles de ensayo)"
+  },
+  "et_package": {
+    "version": "1.0.0",
+    "received_local_date": "2026-12-20",
+    "known_issue": "La plantilla ET 1.0.0 no incluye la corrección de permisos del venv publicada en U3 0.1.2 (chgrp -R nexoandes y chmod -R g+rX sobre /opt/nexoandes/venv). Reproducido offline: el usuario nexoandes recibe Permission denied al ejecutar venv/bin/python (203/EXEC en systemd).",
+    "integration_adaptation": "La plantilla se usa byte a byte (hash intacto). El user data se entrega como MIME multipart: parte 1 = plantilla oficial renderizada; parte 2 = u3/modules/portal/files/et_venv_permissions.sh, que aplica solo las dos líneas de 0.1.2 y reinicia nexoandes-et. Adaptación decidida por el estudiante sin respuesta docente; declarada como contingencia en la ficha.",
+    "u3_package_role": "base restaurada (versión recuperable v1)"
   }
 }

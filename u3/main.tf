@@ -19,6 +19,7 @@ locals {
 
 # Composición pura derivada del diseño U2, sin importar roots, providers o state U2.
 module "portal" {
-  source = "./modules/portal"
-  config = local.portal_config
+  source  = "./modules/portal"
+  config  = local.portal_config
+  package = var.portal_package
 }

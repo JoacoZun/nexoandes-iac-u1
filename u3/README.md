@@ -1,5 +1,11 @@
 # NexoAndes U3 base local
 
+**Examen Transversal (2026-12-20):** el cambio hacia la versión `et` (paquete docente ET 1.0.0,
+objetivo de CPU 40 %, Instance Refresh heredado, contingencia azul/verde y adaptación de
+permisos del venv) se analiza y declara en [EXAMEN_ET.md](EXAMEN_ET.md); los resultados reales,
+en [BITACORA_ET.md](BITACORA_ET.md). El parámetro funcional versionado está en
+[aws/release.json](aws/release.json).
+
 **Actualización 1 de diciembre de 2026:** se añadió infraestructura AWS independiente
 en [aws/](aws/README.md), con ASG/ALB/TG, S3 coordinación, perfil existente configurable,
 CloudWatch y target tracking; workflows U3 de controles y despliegue manual preparado.

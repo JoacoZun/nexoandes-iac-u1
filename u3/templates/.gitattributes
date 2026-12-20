@@ -1,3 +1,5 @@
 # Preservar bytes docentes y hashes también tras un checkout en Windows.
 README_U3.md -text
 user_data_u3.sh.tpl -text
+README_ET.md -text
+user_data_et.sh.tpl -text

@@ -1,7 +1,7 @@
 locals {
   student  = format("a%03d", var.x)
   name     = "na-u3-${var.course}-${local.student}"
-  asg_name = "${local.name}-aws-asg"
+  asg_name = var.release.asg_generation == "" ? "${local.name}-aws-asg" : "${local.name}-aws-asg-${var.release.asg_generation}"
   enabled  = var.stage == "portal"
   contract = {
     name         = "${local.name}-aws"
@@ -13,7 +13,8 @@ locals {
 }
 
 module "portal" {
-  source = "../../../modules/portal"
+  source  = "../../../modules/portal"
+  package = var.release.portal_package
   config = {
     student             = local.student
     course              = var.course

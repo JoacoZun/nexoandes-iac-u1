@@ -4,11 +4,15 @@ output "bootstrap" {
     compressed_bytes     = local.gzip_bytes
     rendered_sha256      = sha256(local.rendered)
     template_sha256      = filesha256(local.template_path)
+    package              = var.package
+    package_version      = local.selected.version
+    integration_fix      = var.package == "et" ? filesha256(local.fix_path) : null
+    format               = var.package == "et" ? "mime_multipart" : "shell_script"
     encoding             = "base64gzip_once"
     execution            = "not_executed"
   }
   precondition {
-    condition     = filesha256(local.template_path) == "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6"
+    condition     = filesha256(local.template_path) == local.selected.sha256
     error_message = "La plantilla docente cambió: no continuar sin revisar procedencia y contrato."
   }
   precondition {

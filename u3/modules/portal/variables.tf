@@ -32,3 +32,14 @@ variable "config" {
     error_message = "Identidad, build, versión, límite o prefijo exclusivo incoherentes."
   }
 }
+
+variable "package" {
+  description = "Paquete docente: u3 (base recuperable 0.1.2) o et (Examen Transversal 1.0.0)."
+  type        = string
+  default     = "u3"
+  nullable    = false
+  validation {
+    condition     = contains(["u3", "et"], var.package)
+    error_message = "Paquete docente desconocido."
+  }
+}
