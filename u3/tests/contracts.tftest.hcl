@@ -41,15 +41,15 @@ run "render_and_compress" {
   }
 }
 
-run "et_package_multipart_and_compress" {
+run "et_package_shell_wrapper_and_compress" {
   command = plan
   variables {
     portal_package = "et"
     app_version    = "et"
   }
   assert {
-    condition     = output.bootstrap.package == "et" && output.bootstrap.package_version == "1.0.0" && output.bootstrap.template_sha256 == "b3582fa67759a7b1d5a751e62f562d39d402a3bc8790bffe69b8cb9938574e84" && output.bootstrap.format == "mime_multipart"
-    error_message = "ET usa la plantilla docente intacta dentro de MIME multipart."
+    condition     = output.bootstrap.package == "et" && output.bootstrap.package_version == "1.0.0" && output.bootstrap.template_sha256 == "b3582fa67759a7b1d5a751e62f562d39d402a3bc8790bffe69b8cb9938574e84" && output.bootstrap.format == "shell_wrapper" && output.bootstrap.rendered_embedded
+    error_message = "ET usa la plantilla docente intacta dentro del envoltorio de script único (INC-ET-002)."
   }
   assert {
     condition     = output.bootstrap.compressed_bytes > 0 && output.bootstrap.compressed_bytes < 16384 && output.portal_config.app_version == "et"

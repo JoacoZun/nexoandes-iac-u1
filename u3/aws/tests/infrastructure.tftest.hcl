@@ -123,7 +123,7 @@ run "et_instance_refresh_target_40" {
     error_message = "Reemplazo heredado: Instance Refresh Rolling con 100 % sano, margen 166 % y retorno automático, mismo ASG."
   }
   assert {
-    condition     = aws_autoscaling_policy.cpu[0].target_tracking_configuration[0].target_value == 40 && aws_autoscaling_group.portal[0].min_size == 2 && aws_autoscaling_group.portal[0].max_size == 3 && output.bootstrap_summary.package_version == "1.0.0" && output.bootstrap_summary.format == "mime_multipart" && output.bootstrap_summary.compressed_bytes < 16384
+    condition     = aws_autoscaling_policy.cpu[0].target_tracking_configuration[0].target_value == 40 && aws_autoscaling_group.portal[0].min_size == 2 && aws_autoscaling_group.portal[0].max_size == 3 && output.bootstrap_summary.package_version == "1.0.0" && output.bootstrap_summary.format == "shell_wrapper" && output.bootstrap_summary.compressed_bytes < 16384
     error_message = "Versión et: objetivo 40 %, mínimo 2, máximo 3, paquete ET 1.0.0 en MIME bajo 16 KiB."
   }
 }

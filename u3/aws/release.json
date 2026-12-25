@@ -3,7 +3,7 @@
   "release": {
     "portal_package": "et",
     "replacement": "blue_green",
-    "asg_generation": "et"
+    "asg_generation": "et2"
   },
   "app_version": "et",
   "cpu_policy": {

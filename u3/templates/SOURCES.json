@@ -60,7 +60,7 @@
     "version": "1.0.0",
     "received_local_date": "2026-12-20",
     "known_issue": "La plantilla ET 1.0.0 no incluye la corrección de permisos del venv publicada en U3 0.1.2 (chgrp -R nexoandes y chmod -R g+rX sobre /opt/nexoandes/venv). Reproducido offline: el usuario nexoandes recibe Permission denied al ejecutar venv/bin/python (203/EXEC en systemd).",
-    "integration_adaptation": "La plantilla se usa byte a byte (hash intacto). El user data se entrega como MIME multipart: parte 1 = plantilla oficial renderizada; parte 2 = u3/modules/portal/files/et_venv_permissions.sh, que aplica solo las dos líneas de 0.1.2 y reinicia nexoandes-et. Adaptación decidida por el estudiante sin respuesta docente; declarada como contingencia en la ficha.",
+    "integration_adaptation": "La plantilla se usa byte a byte (hash intacto). El user data se entrega como script único de cloud-init (formato U3): un envoltorio escribe con heredoc entre comillas la plantilla oficial renderizada byte a byte (parte 1) y u3/modules/portal/files/et_venv_permissions.sh (parte 2, solo las dos líneas de 0.1.2 y reinicio de nexoandes-et), y las ejecuta en orden. Se reemplazó el MIME multipart inicial por INC-ET-002 (cloud-init 26.2 corrompe texto no ASCII en partes MIME sin Content-Transfer-Encoding; base64 por parte supera 16 KiB). Adaptación decidida por el estudiante sin respuesta docente; declarada como contingencia en la ficha.",
     "u3_package_role": "base restaurada (versión recuperable v1)"
   }
 }

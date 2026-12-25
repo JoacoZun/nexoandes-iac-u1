@@ -54,6 +54,16 @@ como MIME multipart de cloud-init. Parte 1 = plantilla oficial renderizada; part
 `nexoandes-et`. Tamaño gzip ≈ 13 KB (< 16 KiB, verificado por precondición). No hubo respuesta
 docente; la decisión es del estudiante y se declara como contingencia en la ficha.
 
+> **Corrección tras ejecución (INC-ET-002, 2026-12-25):** en EC2 el MIME multipart no se ejecutó.
+> cloud-init 26.2 de la AMI registró `Failed calling handler ShellScriptPartHandler` en ambas
+> partes: corrompe el texto no ASCII de partes MIME sin `Content-Transfer-Encoding` (defecto
+> corregido aguas arriba en cloud-init #7102, posterior a 26.2). Reproducido offline con el código
+> de 26.2 (`UnicodeEncodeError`). Base64 por parte lo evita pero eleva el user data a ≈ 19,7 KB
+> (> 16 KiB). Se adopta un **script único** (mismo formato que U3): un envoltorio escribe con
+> heredoc entre comillas la plantilla renderizada byte a byte (parte 1) y la corrección (parte 2)
+> y las ejecuta en orden. Verificado offline con cloud-init 26.2: script aceptado, partes
+> idénticas byte a byte, ≈ 13 KB gzip.
+
 ## 3. Alternativas
 
 | Alternativa | Continuidad | Reproducibilidad | Permisos / riesgo | Capacidad temporal | Decisión |
