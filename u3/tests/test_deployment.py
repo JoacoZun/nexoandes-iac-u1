@@ -26,6 +26,7 @@ class FakeAWS:
         self.token_present = True
         self.healthy = True
         self.group_instances = []
+        self.group_name = "na-u3-c50-a008-aws-asg"
         self.instance_lt_version = "2"
         self.refreshes = []
 
@@ -48,7 +49,7 @@ class FakeAWS:
         if operation == "describe-auto-scaling-groups":
             groups = []
             if self.group_instances and region == "us-east-1":
-                groups.append({"AutoScalingGroupName": "na-u3-c50-a008-aws-asg", "DesiredCapacity": len(self.group_instances), "Instances": [{"InstanceId": i, "LifecycleState": "InService", "HealthStatus": "Healthy", "LaunchTemplate": {"Version": self.instance_lt_version}} for i in self.group_instances]})
+                groups.append({"AutoScalingGroupName": self.group_name, "DesiredCapacity": len(self.group_instances), "Instances": [{"InstanceId": i, "LifecycleState": "InService", "HealthStatus": "Healthy", "LaunchTemplate": {"Version": self.instance_lt_version}} for i in self.group_instances]})
             if self.other_asg:
                 groups.append({"AutoScalingGroupName": "synthetic-other", "DesiredCapacity": 1})
             return {"AutoScalingGroups": groups}
@@ -96,6 +97,17 @@ class DeploymentTests(unittest.TestCase):
         inventory = deployment.preflight(fixture(), "dependencies", aws)
         self.assertEqual(inventory["other_ec2_count"], 0)
         self.assertNotIn(("s3api", "head-object"), aws.calls)
+
+    def test_blue_green_generation_counts_as_own_group(self):
+        for name, own in (("na-u3-c50-a008-aws-asg-et", True), ("na-u3-c50-a008-aws-asg", True),
+                          ("na-u3-c50-a008-aws-asgx", False), ("na-u3-c50-a009-aws-asg-et", False), ("na-u3-c50-a008-aws-asg-ET", False)):
+            aws = FakeAWS()
+            aws.group_instances, aws.group_name = ["i-00000000000000011", "i-00000000000000012"], name
+            if own:
+                self.assertEqual(deployment.preflight(fixture(), "dependencies", aws)["other_ec2_count"], 0)
+            else:
+                with self.assertRaises(deployment.GateError):
+                    deployment.preflight(fixture(), "dependencies", aws)
 
     def test_portal_requires_encrypted_operator_metadata_without_getting_token(self):
         aws = FakeAWS()
@@ -255,14 +267,14 @@ class DeploymentTests(unittest.TestCase):
     def test_versioned_release_overrides_only_functional_fields(self):
         config = fixture()
         release = json.loads((ROOT / "aws/release.json").read_text(encoding="utf-8"))
-        self.assertEqual(release["release"], {"portal_package": "et", "replacement": "instance_refresh", "asg_generation": ""})
+        self.assertEqual(release["release"], {"portal_package": "et", "replacement": "blue_green", "asg_generation": "et"})
         deployment.load_release(config)
         self.assertEqual((config["app_version"], config["cpu_policy"]["target_percent"], config["portal_limits"]["max_cpu_percent"]), ("et", 40, 90))
         self.assertEqual(config["capacity"], fixture()["capacity"])
         with tempfile.TemporaryDirectory() as temp:
             bad = Path(temp) / "release.json"
             for mutate in (lambda r: r["release"].update(replacement="manual"),
-                           lambda r: r["release"].update(replacement="blue_green"),
+                           lambda r: r["release"].update(asg_generation=""),
                            lambda r: r["portal_limits"].update(max_cpu_percent=95),
                            lambda r: r.update(token="x")):
                 data = copy.deepcopy(release)
