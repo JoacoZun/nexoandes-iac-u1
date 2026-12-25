@@ -1,4 +1,10 @@
-# Sin Instance Refresh: la remediación usa salud ELB, no APIs denegadas de U2.
+# Remediación de fallas: salud ELB del ASG. Actualización de versión (Examen Transversal):
+# estrategia heredada de U2, Instance Refresh Rolling (min 100 %, máximo por reserva), activada
+# solo por var.release.replacement. Contingencia declarada: azul/verde por generación del ASG.
+locals {
+  # Margen transitorio de mantenimiento/refresh: base 2 y reserva 2 sobre máximo 3 => 166 % (3 EC2 con desired 2).
+  max_healthy_percentage = min(200, 100 + floor(100 * var.capacity.replacement_reserve / var.capacity.maximum))
+}
 resource "aws_launch_template" "portal" {
   name_prefix            = "${local.contract.name}-"
   image_id               = var.deployment.ami_id
@@ -63,7 +69,22 @@ resource "aws_autoscaling_group" "portal" {
   }
   instance_maintenance_policy {
     min_healthy_percentage = 100
-    max_healthy_percentage = min(200, 100 + floor(100 * var.capacity.replacement_reserve / var.capacity.maximum))
+    max_healthy_percentage = local.max_healthy_percentage
+  }
+  dynamic "instance_refresh" {
+    for_each = var.release.replacement == "instance_refresh" ? [true] : []
+    content {
+      strategy = "Rolling"
+      preferences {
+        min_healthy_percentage       = 100
+        max_healthy_percentage       = local.max_healthy_percentage
+        instance_warmup              = var.capacity.warmup_seconds
+        skip_matching                = true
+        auto_rollback                = true # Retorno automático a la configuración previa si el refresh falla.
+        scale_in_protected_instances = "Wait"
+        standby_instances            = "Wait"
+      }
+    }
   }
   dynamic "tag" {
     for_each = local.contract.tags
@@ -76,6 +97,9 @@ resource "aws_autoscaling_group" "portal" {
   lifecycle {
     # Solo desired lo administra la policy tras crear el grupo. Min/max/LT siguen auditables.
     ignore_changes = [desired_capacity]
+    # Contingencia azul/verde: una generación nueva crea el grupo nuevo y espera min_elb_capacity
+    # destinos sanos antes de retirar el anterior (mismo ALB/TG, endpoint estable).
+    create_before_destroy = true
     precondition {
       condition     = var.authorization.operator_token_prepared
       error_message = "Preparar y verificar operator.json privadamente ANTES de crear el ASG. No se gestiona en Terraform."

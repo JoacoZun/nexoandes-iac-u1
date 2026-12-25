@@ -26,6 +26,8 @@ class FakeAWS:
         self.token_present = True
         self.healthy = True
         self.group_instances = []
+        self.instance_lt_version = "2"
+        self.refreshes = []
 
     def __call__(self, service, operation, args=(), region=None):
         self.calls.append((service, operation))
@@ -46,7 +48,7 @@ class FakeAWS:
         if operation == "describe-auto-scaling-groups":
             groups = []
             if self.group_instances and region == "us-east-1":
-                groups.append({"AutoScalingGroupName": "na-u3-c50-a008-aws-asg", "DesiredCapacity": len(self.group_instances), "Instances": [{"InstanceId": i, "LifecycleState": "InService", "HealthStatus": "Healthy"} for i in self.group_instances]})
+                groups.append({"AutoScalingGroupName": "na-u3-c50-a008-aws-asg", "DesiredCapacity": len(self.group_instances), "Instances": [{"InstanceId": i, "LifecycleState": "InService", "HealthStatus": "Healthy", "LaunchTemplate": {"Version": self.instance_lt_version}} for i in self.group_instances]})
             if self.other_asg:
                 groups.append({"AutoScalingGroupName": "synthetic-other", "DesiredCapacity": 1})
             return {"AutoScalingGroups": groups}
@@ -68,6 +70,8 @@ class FakeAWS:
             return {}
         if operation == "describe-target-health":
             return {"TargetHealthDescriptions": [{"Target": {"Id": i}, "TargetHealth": {"State": "healthy" if self.healthy else "unhealthy"}} for i in self.group_instances]}
+        if operation == "describe-instance-refreshes":
+            return {"InstanceRefreshes": self.refreshes.pop(0) if len(self.refreshes) > 1 else (self.refreshes[0] if self.refreshes else [])}
         raise AssertionError("Unexpected fake call: " + service + ":" + operation)
 
 
@@ -247,6 +251,71 @@ class DeploymentTests(unittest.TestCase):
             aws.healthy = good_health
             with self.assertRaises(deployment.GateError):
                 deployment.verify_service(config, outputs, aws, lambda _: {**body, "build": "synthetic-build" if good_build else "wrong"})
+
+    def test_versioned_release_overrides_only_functional_fields(self):
+        config = fixture()
+        release = json.loads((ROOT / "aws/release.json").read_text(encoding="utf-8"))
+        self.assertEqual(release["release"], {"portal_package": "et", "replacement": "instance_refresh", "asg_generation": ""})
+        deployment.load_release(config)
+        self.assertEqual((config["app_version"], config["cpu_policy"]["target_percent"], config["portal_limits"]["max_cpu_percent"]), ("et", 40, 90))
+        self.assertEqual(config["capacity"], fixture()["capacity"])
+        with tempfile.TemporaryDirectory() as temp:
+            bad = Path(temp) / "release.json"
+            for mutate in (lambda r: r["release"].update(replacement="manual"),
+                           lambda r: r["release"].update(replacement="blue_green"),
+                           lambda r: r["portal_limits"].update(max_cpu_percent=95),
+                           lambda r: r.update(token="x")):
+                data = copy.deepcopy(release)
+                mutate(data)
+                bad.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaises(deployment.GateError):
+                    deployment.load_release(fixture(), bad)
+
+    def test_blue_green_replacement_allowed_only_when_declared(self):
+        asg = {"type": "aws_autoscaling_group", "address": "module.infrastructure.aws_autoscaling_group.portal[0]", "change": {"actions": ["create", "delete"]}}
+        policy = {"type": "aws_autoscaling_policy", "address": "module.infrastructure.aws_autoscaling_policy.cpu[0]", "change": {"actions": ["delete", "create"]}}
+        deployment.inspect_plan({"resource_changes": [asg, policy]}, "portal", "blue_green")
+        for replacement, changes in (("instance_refresh", [asg]), ("blue_green", [{**asg, "change": {"actions": ["delete", "create"]}}]),
+                                     ("blue_green", [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["delete", "create"]}}])):
+            with self.assertRaises(deployment.GateError):
+                deployment.inspect_plan({"resource_changes": changes}, "portal", replacement)
+
+    def test_launch_template_rollout_detection(self):
+        lt = {"address": "module.infrastructure.aws_launch_template.portal", "change": {"actions": ["update"]}}
+        asg = {"address": "module.infrastructure.aws_autoscaling_group.portal[0]", "change": {"actions": ["update"]}}
+        self.assertTrue(deployment.launch_template_rollout({"resource_changes": [lt, asg]}))
+        self.assertFalse(deployment.launch_template_rollout({"resource_changes": [asg]}))
+        self.assertFalse(deployment.launch_template_rollout({"resource_changes": [lt, {**asg, "change": {"actions": ["create"]}}]}))
+
+    def test_instance_refresh_is_observed_until_terminal_and_failures_kept(self):
+        aws = FakeAWS()
+        start = "2026-12-20T18:00:00Z"
+        old = {"InstanceRefreshId": "old", "Status": "Successful", "StartTime": "2026-12-11T15:00:00+00:00"}
+        running = {"InstanceRefreshId": "r-1", "Status": "InProgress", "PercentageComplete": 50, "StartTime": "2026-12-20T18:00:05+00:00"}
+        aws.refreshes = [[running, old], [{**running, "Status": "Successful", "PercentageComplete": 100, "EndTime": "2026-12-20T18:20:00+00:00"}, old]]
+        with tempfile.TemporaryDirectory() as temp, patch.object(deployment, "WORK", Path(temp)):
+            result = deployment.wait_for_instance_refresh(fixture(), "na-u3-c50-a008-aws-asg", start, aws, sleep=lambda _: None, clock=lambda: 0)
+            self.assertEqual((result["instance_refresh_id"], result["status"], result["samples"]), ("r-1", "Successful", 2))
+            self.assertEqual(len(json.loads((Path(temp) / "instance-refresh.json").read_text())), 2)
+            aws.refreshes = [[{**running, "Status": "RollbackSuccessful"}]]
+            with self.assertRaises(deployment.GateError):
+                deployment.wait_for_instance_refresh(fixture(), "na-u3-c50-a008-aws-asg", start, aws, sleep=lambda _: None, clock=lambda: 0)
+            aws.refreshes = [[old]]
+            with self.assertRaises(deployment.GateError):
+                deployment.wait_for_instance_refresh(fixture(), "na-u3-c50-a008-aws-asg", start, aws, sleep=lambda _: None, clock=lambda: 0)
+
+    def test_et_baseline_requires_et_package_and_applied_template_version(self):
+        aws = FakeAWS()
+        aws.group_instances = ["i-00000000000000011", "i-00000000000000012"]
+        config = {**fixture(), "build_ref": "synthetic-build", "app_version": "et", "release": {"portal_package": "et", "replacement": "instance_refresh", "asg_generation": ""}}
+        outputs = {"ids": {"value": {"asg_name": "na-u3-c50-a008-aws-asg", "target_group_arn": "synthetic-tg", "launch_template_version": 2}}, "endpoint": {"value": {"url": "http://synthetic.us-east-1.elb.amazonaws.com"}}}
+        body = {"functional": True, "phase": "ET", "provider": "AWS", "package_version": "1.0.0", "student": "a008", "course": "c50", "x": 8, "build": "synthetic-build", "app_version": "et", "identity": {"instanceId": aws.group_instances[0], "accountId": "000000000000", "region": "us-east-1"}}
+        self.assertIn("baseline", deployment.verify_service(config, outputs, aws, lambda _: body))
+        with self.assertRaises(deployment.GateError):
+            deployment.verify_service(config, outputs, aws, lambda _: {**body, "phase": "U3", "package_version": "0.1.2"})
+        aws.instance_lt_version = "1"
+        with self.assertRaises(deployment.GateError):
+            deployment.verify_service_api(config, outputs, aws)
 
 
 if __name__ == "__main__":

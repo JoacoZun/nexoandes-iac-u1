@@ -97,10 +97,23 @@ def walk_config(folder, provider, visited, base=BASE):
             for kind, resources in block.items():
                 if kind == "aws_autoscaling_group":
                     for body in resources.values():
-                        require("instance_refresh" not in body, "No Instance Refresh in U3")
+                        # Instance Refresh solo como bloque dinámico gobernado por var.release.replacement
+                        # (estrategia heredada de U2 para el cambio et): Rolling, 100 % mínimo, auto-rollback.
+                        require("instance_refresh" not in body, "Static Instance Refresh forbidden; use the release-gated dynamic block")
+                        for dynamic in body.get("dynamic", []):
+                            for name, spec in dynamic.items():
+                                if name != "instance_refresh":
+                                    continue
+                                require('var.release.replacement == "instance_refresh"' in str(spec.get("for_each")), "Instance Refresh must be gated by the versioned release")
+                                content = spec["content"][0]
+                                prefs = content["preferences"][0]
+                                require(scalar(content.get("strategy")) == "Rolling", "Rolling strategy required")
+                                require(prefs.get("min_healthy_percentage") == 100 and prefs.get("auto_rollback") is True and prefs.get("skip_matching") is True, "Refresh must keep 100 % healthy, skip matching and auto-rollback")
                         require("service_linked_role_arn" not in body, "Do not pass the ASG service-linked role explicitly (avoids iam:PassRole); default existing role is verified by preflight")
                         require(scalar(body.get("health_check_type")) == "ELB", "ELB health required")
                         require(len(body.get("lifecycle", [])) == 1, "Narrow desired lifecycle required")
+                        require(set(body["lifecycle"][0]).issubset({"ignore_changes", "create_before_destroy", "precondition"}), "Unexpected ASG lifecycle settings")
+                        require(body["lifecycle"][0].get("create_before_destroy", True) is True, "ASG generations must be created before the previous one is retired")
                         ignored = body["lifecycle"][0].get("ignore_changes", [])
                         require(ignored == ["${desired_capacity}"] or ignored == ["desired_capacity"], "Ignore only desired_capacity")
         for block in doc.get("provider", []):
@@ -140,15 +153,16 @@ def audit(root_name, base=BASE):
             for module in body.get("module", []):
                 walk_config(local_source(scalar(module["source"]), folder, base), provider, visited, base)
             count += 1
-    require(count == 8, "Expected eight audited AWS runs")
-    template = base / "templates/user_data_u3.sh.tpl"
-    require(hashlib.sha256(template.read_bytes()).hexdigest() == "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6", "Official template changed")
+    require(count == 11, "Expected eleven audited AWS runs")
+    for name, expected in (("user_data_u3.sh.tpl", "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6"),
+                           ("user_data_et.sh.tpl", "b3582fa67759a7b1d5a751e62f562d39d402a3bc8790bffe69b8cb9938574e84")):
+        require(hashlib.sha256((base / "templates" / name).read_bytes()).hexdigest() == expected, "Official template changed: " + name)
     if provider:
         lock = load(folder / ".terraform.lock.hcl")
         expected = "registry.terraform.io/hashicorp/" + provider
         require(len(lock.get("provider", [])) == 1 and expected in lock["provider"][0], "Missing/unexpected provider lock")
         require(scalar(lock["provider"][0][expected].get("version")) == VERSIONS[provider], "Unexpected locked version")
-    print(f"PASS {root_name}: local modules, eight mock plan-only runs, expected mocks, template and lock")
+    print(f"PASS {root_name}: local modules, eleven mock plan-only runs, expected mocks, template and lock")
 
 
 if __name__ == "__main__":

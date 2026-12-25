@@ -107,3 +107,47 @@ run "coordination_cannot_use_state_bucket" {
   variables { state_bucket_name = "synthetic-na-u3-c50-a008-control" }
   expect_failures = [var.state_bucket_name]
 }
+run "et_instance_refresh_target_40" {
+  command = plan
+  module { source = "./modules/infrastructure" }
+  variables {
+    stage         = "portal"
+    app_version   = "et"
+    release       = { portal_package = "et", replacement = "instance_refresh", asg_generation = "" }
+    cpu_policy    = { target_percent = 40, detailed_monitoring = true }
+    portal_limits = { max_load_seconds = 600, max_cpu_percent = 90, max_workers = 2 }
+    authorization = { teacher_reference = "SYNTHETIC-NOT-APPROVED", permissions_verified = true, inventory_verified = true, operator_token_prepared = true }
+  }
+  assert {
+    condition     = aws_autoscaling_group.portal[0].name == "na-u3-c50-a008-aws-asg" && one(aws_autoscaling_group.portal[0].instance_refresh).strategy == "Rolling" && one(one(aws_autoscaling_group.portal[0].instance_refresh).preferences).min_healthy_percentage == 100 && one(one(aws_autoscaling_group.portal[0].instance_refresh).preferences).max_healthy_percentage == 166 && one(one(aws_autoscaling_group.portal[0].instance_refresh).preferences).auto_rollback
+    error_message = "Reemplazo heredado: Instance Refresh Rolling con 100 % sano, margen 166 % y retorno automático, mismo ASG."
+  }
+  assert {
+    condition     = aws_autoscaling_policy.cpu[0].target_tracking_configuration[0].target_value == 40 && aws_autoscaling_group.portal[0].min_size == 2 && aws_autoscaling_group.portal[0].max_size == 3 && output.bootstrap_summary.package_version == "1.0.0" && output.bootstrap_summary.format == "mime_multipart" && output.bootstrap_summary.compressed_bytes < 16384
+    error_message = "Versión et: objetivo 40 %, mínimo 2, máximo 3, paquete ET 1.0.0 en MIME bajo 16 KiB."
+  }
+}
+run "blue_green_contingency_new_generation" {
+  command = plan
+  module { source = "./modules/infrastructure" }
+  variables {
+    stage         = "portal"
+    app_version   = "et"
+    release       = { portal_package = "et", replacement = "blue_green", asg_generation = "et" }
+    cpu_policy    = { target_percent = 40, detailed_monitoring = true }
+    portal_limits = { max_load_seconds = 600, max_cpu_percent = 90, max_workers = 2 }
+    authorization = { teacher_reference = "SYNTHETIC-NOT-APPROVED", permissions_verified = true, inventory_verified = true, operator_token_prepared = true }
+  }
+  assert {
+    condition     = aws_autoscaling_group.portal[0].name == "na-u3-c50-a008-aws-asg-et" && length(aws_autoscaling_group.portal[0].instance_refresh) == 0 && aws_autoscaling_group.portal[0].min_elb_capacity == 2 && aws_autoscaling_policy.cpu[0].autoscaling_group_name == "na-u3-c50-a008-aws-asg-et"
+    error_message = "Contingencia azul/verde: generación nueva del ASG en el mismo TG, sin refresh, esperando dos destinos sanos."
+  }
+}
+run "et_ceilings_rejected_for_u3_package" {
+  command = plan
+  module { source = "./modules/infrastructure" }
+  variables {
+    portal_limits = { max_load_seconds = 600, max_cpu_percent = 90, max_workers = 2 }
+  }
+  expect_failures = [var.portal_limits]
+}

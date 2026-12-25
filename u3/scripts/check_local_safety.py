@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HASHES = {
     "README_U3.md": "b4fef50214f218c2c6acd728e1d1bbc2afd2f624ccac23b66ab9074c8404dd6e",
     "user_data_u3.sh.tpl": "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6",
+    "README_ET.md": "df37803138e8c3ecc1d6f42600b00ba66ae7bfb789ea0c595c403508eebcb802",
+    "user_data_et.sh.tpl": "b3582fa67759a7b1d5a751e62f562d39d402a3bc8790bffe69b8cb9938574e84",
 }
 
 

@@ -93,11 +93,11 @@ variable "portal_limits" {
   type = object({ max_load_seconds = number, max_cpu_percent = number, max_workers = number })
   validation {
     condition = (
-      var.portal_limits.max_load_seconds >= 5 && var.portal_limits.max_load_seconds <= 300 && floor(var.portal_limits.max_load_seconds) == var.portal_limits.max_load_seconds &&
-      var.portal_limits.max_cpu_percent >= 10 && var.portal_limits.max_cpu_percent <= 70 && floor(var.portal_limits.max_cpu_percent) == var.portal_limits.max_cpu_percent &&
+      var.portal_limits.max_load_seconds >= 5 && var.portal_limits.max_load_seconds <= (var.release.portal_package == "et" ? 600 : 300) && floor(var.portal_limits.max_load_seconds) == var.portal_limits.max_load_seconds &&
+      var.portal_limits.max_cpu_percent >= 10 && var.portal_limits.max_cpu_percent <= (var.release.portal_package == "et" ? 90 : 70) && floor(var.portal_limits.max_cpu_percent) == var.portal_limits.max_cpu_percent &&
       var.portal_limits.max_workers >= 1 && var.portal_limits.max_workers <= 2 && floor(var.portal_limits.max_workers) == var.portal_limits.max_workers
     )
-    error_message = "Techos docentes: carga 5–300 s, CPU 10–70 y procesos 1–2, enteros; no equivalen a autorización."
+    error_message = "Techos docentes enteros: U3 carga 5–300 s y CPU 10–70; ET carga 5–600 s y CPU 10–90; procesos 1–2. No equivalen a autorización."
   }
 }
 variable "coordination_bucket" {
@@ -144,3 +144,19 @@ variable "authorization" {
 }
 
 variable "x_ratified" { type = bool }
+
+variable "release" {
+  description = "Cambio evaluado: paquete docente, mecanismo de reemplazo y generación del ASG. Default = base U3 restaurada."
+  type        = object({ portal_package = string, replacement = string, asg_generation = string })
+  default     = { portal_package = "u3", replacement = "none", asg_generation = "" }
+  nullable    = false
+  validation {
+    condition = (
+      contains(["u3", "et"], var.release.portal_package) &&
+      contains(["none", "instance_refresh", "blue_green"], var.release.replacement) &&
+      can(regex("^[a-z0-9]{0,8}$", var.release.asg_generation)) &&
+      (var.release.replacement != "blue_green" || var.release.asg_generation != "")
+    )
+    error_message = "Paquete u3|et, reemplazo none|instance_refresh|blue_green; azul/verde exige una generación nueva del ASG."
+  }
+}

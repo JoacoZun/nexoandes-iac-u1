@@ -77,3 +77,14 @@ variable "portal_settings" {
     error_message = "Reserva 1–3, duración 5–300 s, CPU 10–70 y procesos 1–2; solo enteros. Son techos técnicos, no autorización."
   }
 }
+
+variable "portal_package" {
+  description = "Paquete docente renderizado: u3 (base 0.1.2) o et (Examen Transversal 1.0.0)."
+  type        = string
+  default     = "u3"
+  nullable    = false
+  validation {
+    condition     = contains(["u3", "et"], var.portal_package)
+    error_message = "Paquete docente desconocido."
+  }
+}

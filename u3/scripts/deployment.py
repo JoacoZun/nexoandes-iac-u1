@@ -1,10 +1,13 @@
 """Workflow MANUAL futuro. Importar este módulo no ejecuta cloud.
 
 Los tests inyectan funciones AWS falsas; nunca invocan live(). No genera tokens,
-no crea IAM, no modifica desired manualmente ni llama StartInstanceRefresh.
+no crea IAM, no modifica desired manualmente ni llama StartInstanceRefresh: si el release
+versionado elige instance_refresh, lo inicia el provider al cambiar el Launch Template y este
+script solo lo observa hasta su estado terminal.
 """
 import argparse
 import hashlib
+import datetime as dt
 import json
 import os
 from pathlib import Path
@@ -134,10 +137,39 @@ def preflight(config, stage, aws=aws_json):
     return {"other_ec2_count": other, "total_nonterminated": len(instances), "own_asg": own_name}
 
 
+RELEASE_FILE = ROOT / "u3/aws/release.json"
+
+
+def load_release(config, path=None):
+    """Cambio evaluado versionado (no secreto). Sobrescribe solo campos funcionales del secreto."""
+    path = RELEASE_FILE if path is None else path
+    if not path.exists():
+        return None
+    release = json.loads(path.read_text(encoding="utf-8"))
+    require(set(release) == {"requirement", "release", "app_version", "cpu_policy", "portal_limits"}, "Unexpected release fields")
+    rel = release["release"]
+    require(set(rel) == {"portal_package", "replacement", "asg_generation"}, "Unexpected release.release fields")
+    require(rel["portal_package"] in ("u3", "et") and rel["replacement"] in ("none", "instance_refresh", "blue_green"), "Unknown package or replacement")
+    require(re.fullmatch(r"[a-z0-9]{0,8}", rel["asg_generation"]) is not None, "Invalid ASG generation")
+    require(rel["replacement"] != "blue_green" or rel["asg_generation"] != "", "Blue/green requires a new ASG generation")
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,39}", release["app_version"]) is not None, "Invalid app_version")
+    require(set(release["cpu_policy"]) == {"target_percent"} and type(release["cpu_policy"]["target_percent"]) is int and 1 <= release["cpu_policy"]["target_percent"] <= 99, "Invalid CPU target")
+    limits = release["portal_limits"]
+    require(set(limits) == {"max_load_seconds", "max_cpu_percent", "max_workers"} and all(type(v) is int for v in limits.values()), "Invalid portal limits")
+    ceiling = (600, 90) if rel["portal_package"] == "et" else (300, 70)
+    require(5 <= limits["max_load_seconds"] <= ceiling[0] and 10 <= limits["max_cpu_percent"] <= ceiling[1] and 1 <= limits["max_workers"] <= 2, "Portal limits exceed teacher package ceilings")
+    config["release"] = rel
+    config["app_version"] = release["app_version"]
+    config["cpu_policy"] = {**config["cpu_policy"], "target_percent": release["cpu_policy"]["target_percent"]}
+    config["portal_limits"] = dict(limits)
+    return release
+
+
+
 ALB_INGRESS_ADDRESS = "module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["
 
 
-def inspect_plan(plan, stage):
+def inspect_plan(plan, stage, release_replacement="none"):
     require(not plan.get("errored", False), "Plan errored")
     alb_ingress_creates = sum(1 for c in plan.get("resource_changes", [])
                               if c.get("address", "").startswith(ALB_INGRESS_ADDRESS) and c["change"]["actions"] == ["create"])
@@ -151,7 +183,12 @@ def inspect_plan(plan, stage):
             # Se exige que el mismo plan cree al menos una regla de reemplazo (sin quedar abierto ni sin acceso).
             rotation = (kind == "aws_vpc_security_group_ingress_rule" and actions == ["delete"]
                         and change["address"].startswith(ALB_INGRESS_ADDRESS) and alb_ingress_creates > 0)
-            require(rotation, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
+            # Contingencia azul/verde declarada en release.json: el ASG se crea antes de retirar el
+            # anterior (create_before_destroy) y su policy se recrea sobre el grupo nuevo.
+            blue_green = (stage == "portal" and release_replacement == "blue_green" and (
+                (kind == "aws_autoscaling_group" and actions == ["create", "delete"] and change["address"] == "module.infrastructure.aws_autoscaling_group.portal[0]") or
+                (kind == "aws_autoscaling_policy" and actions in (["delete", "create"], ["create", "delete"]) and change["address"] == "module.infrastructure.aws_autoscaling_policy.cpu[0]")))
+            require(rotation or blue_green, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
         if stage == "dependencies":
             require(kind not in ("aws_autoscaling_group", "aws_autoscaling_policy"), "Dependencies cannot create or retire an ASG")
 
@@ -265,6 +302,10 @@ def verify_service(config, outputs, aws=aws_json, fetch=None, http=True):
     targets = aws("elbv2", "describe-target-health", ["--target-group-arn", ids["target_group_arn"]], dep["region"])["TargetHealthDescriptions"]
     healthy = {t["Target"]["Id"] for t in targets if t["TargetHealth"]["State"] == "healthy"}
     require(members.issubset(healthy), "ASG members not all healthy in TG")
+    expected_version = ids.get("launch_template_version")
+    if expected_version is not None:
+        versions = {i["InstanceId"]: str(i.get("LaunchTemplate", {}).get("Version")) for i in group["Instances"] if i["InstanceId"] in members}
+        require(all(v == str(expected_version) for v in versions.values()), "Healthy members are not all on the applied launch template version")
     url = outputs["endpoint"]["value"]["url"]
     require(re.fullmatch(r"http://[a-zA-Z0-9.-]+\.elb\.amazonaws\.com", url) is not None, "Unexpected ALB endpoint")
     if not http:
@@ -276,8 +317,10 @@ def verify_service(config, outputs, aws=aws_json, fetch=None, http=True):
                 require(response.status == 200, "HTTP not 200")
                 return json.load(response)
     body = fetch(url)
-    require(body.get("functional") is True and body.get("phase") == "U3" and body.get("student") == "a008" and body.get("course") == "c50" and body.get("x") == 8, "Portal function/identity mismatch")
-    require(body.get("provider") == "AWS" and body.get("package_version") == "0.1.2", "Wrong provider or teacher package")
+    package = config.get("release", {}).get("portal_package", "u3")
+    phase, package_version = {"u3": ("U3", "0.1.2"), "et": ("ET", "1.0.0")}[package]
+    require(body.get("functional") is True and body.get("phase") == phase and body.get("student") == "a008" and body.get("course") == "c50" and body.get("x") == 8, "Portal function/identity mismatch")
+    require(body.get("provider") == "AWS" and body.get("package_version") == package_version, "Wrong provider or teacher package")
     require(body.get("build") == config["build_ref"] and body.get("app_version") == config["app_version"], "Portal build/version mismatch")
     require(body.get("identity", {}).get("instanceId") in members, "Response is not from healthy ASG member")
     require(body["identity"].get("accountId") == dep["account_id"] and body["identity"].get("region") == dep["region"], "Backend account/region mismatch")
@@ -303,6 +346,43 @@ def wait_for_service(config, outputs, check=verify_service_api, sleep=time.sleep
             sleep(5)
 
 
+def parse_utc(value):
+    return dt.datetime.fromisoformat(str(value).replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+
+
+def launch_template_rollout(plan):
+    """True si el plan aprobado cambia el Launch Template de un ASG existente (inicia refresh)."""
+    actions = {c["address"]: c["change"]["actions"] for c in plan.get("resource_changes", [])}
+    return (actions.get("module.infrastructure.aws_launch_template.portal") == ["update"]
+            and actions.get("module.infrastructure.aws_autoscaling_group.portal[0]") == ["update"])
+
+
+TERMINAL_REFRESH = {"Successful", "Failed", "Cancelled", "RollbackSuccessful", "RollbackFailed", "Baseline"}
+
+
+def wait_for_instance_refresh(config, asg_name, started_after, aws=aws_json, sleep=time.sleep, clock=time.monotonic, limit=2700):
+    """Sigue el Instance Refresh iniciado por el provider hasta un estado terminal.
+
+    Terraform/provider no esperan el refresh: el pipeline lo observa (sin iniciar, cancelar ni
+    duplicar operaciones). Cada muestra se conserva aunque el resultado final sea exitoso.
+    """
+    region, samples, deadline = config["deployment"]["region"], [], clock() + limit
+    while True:
+        refreshes = aws("autoscaling", "describe-instance-refreshes", ["--auto-scaling-group-name", asg_name, "--max-records", "5"], region).get("InstanceRefreshes", [])
+        mine = [r for r in refreshes if r.get("StartTime") and parse_utc(r["StartTime"]) >= parse_utc(started_after)]
+        current = max(mine, key=lambda r: parse_utc(r["StartTime"])) if mine else None
+        sample = {"utc_epoch": int(time.time()), "refresh": None if current is None else {k: current.get(k) for k in ("InstanceRefreshId", "Status", "StatusReason", "PercentageComplete", "InstancesToUpdate", "StartTime", "EndTime")}}
+        samples.append(sample)
+        (WORK / "instance-refresh.json").write_bytes(canonical(samples))
+        if current is not None and current.get("Status") in TERMINAL_REFRESH:
+            require(current["Status"] == "Successful", f"Instance Refresh ended as {current['Status']}; apply contingency, do not repeat blindly")
+            return {"instance_refresh_id": current["InstanceRefreshId"], "status": current["Status"], "start": current.get("StartTime"), "end": current.get("EndTime"), "samples": len(samples)}
+        require(clock() < deadline, "Instance Refresh not terminal within 45 minutes; keep observing and apply contingency")
+        if current is None:
+            require(len(samples) < 12, "No Instance Refresh started after apply; launch template unchanged or StartInstanceRefresh denied")
+        sleep(20)
+
+
 def post_plan_summary(exit_code, commit, run):
     require(exit_code in (0, 2), "Unexpected post-plan exit code")
     return {"commit": commit, "run": run, "utc_epoch": int(time.time()), "exit_code": exit_code,
@@ -323,6 +403,7 @@ def live(phase):
     reference = os.environ["U3_TEACHER_REFERENCE"]
     require(re.fullmatch(r"[A-Za-z0-9._:/ -]{4,120}", reference) is not None, "Teacher authorization reference required")
     config = read_config(os.environ["U3_DEPLOYMENT_JSON"])
+    release = load_release(config)
     input_hash = digest(canonical(config))
     # cleanup reutiliza las variables de la etapa portal y produce un plan -destroy revisado.
     config.update(stage="portal" if stage == "cleanup" else stage, build_ref=commit)
@@ -379,7 +460,7 @@ def live(phase):
         if stage == "cleanup":
             inspect_cleanup_plan(plan)
         else:
-            inspect_plan(plan, stage)
+            inspect_plan(plan, stage, (release or {}).get("release", {}).get("replacement", "none"))
         manifest = {"commit": commit, "run": run, "stage": stage, "teacher_reference": reference, "input_sha256": input_hash, "created": int(time.time()), "plan_sha256": digest(plan_path.read_bytes()), "vars_sha256": digest(vars_path.read_bytes())}
         manifest_path.write_bytes(canonical(manifest))
         for name, file in (("review.tfplan", plan_path), ("deployment.tfvars.json", vars_path), ("manifest.json", manifest_path)):
@@ -407,8 +488,16 @@ def live(phase):
         print("Authorized U3 cleanup completed: state empty, coordination archived without token and deleted.")
     else:
         (WORK / "coordination-bucket.json").write_bytes(canonical(ensure_coordination_bucket(config)))
+        approved_plan = json.loads(tf(["show", "-json", str(plan_path)], "approved-plan.json").stdout)
+        apply_started = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         tf(["apply", "-input=false", "-lock-timeout=120s", "-no-color", str(plan_path)], "apply.log")
         outputs = json.loads(tf(["output", "-json"], "outputs.json").stdout)
+        rollout = stage == "portal" and config.get("release", {}).get("replacement") == "instance_refresh" and launch_template_rollout(approved_plan)
+        if rollout:
+            refresh = wait_for_instance_refresh(config, outputs["ids"]["value"]["asg_name"], apply_started)
+            (WORK / "instance-refresh-summary.json").write_bytes(canonical(refresh))
+            for name in ("instance-refresh.json", "instance-refresh-summary.json"):
+                transfer("put-object", name, WORK / name)
         if stage == "portal":
             baseline = wait_for_service(config, outputs)
             (WORK / "baseline.json").write_bytes(canonical(baseline))

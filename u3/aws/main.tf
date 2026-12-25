@@ -21,5 +21,6 @@ module "infrastructure" {
   asg_service_linked_role_arn = var.asg_service_linked_role_arn
   other_ec2_count             = var.other_ec2_count
   authorization               = var.authorization
+  release                     = var.release
   x_ratified                  = true # Asignación X=8 ya ratificada; no concede permisos cloud.
 }

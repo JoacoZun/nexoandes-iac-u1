@@ -1,0 +1,17 @@
+{
+  "requirement": "Examen Transversal: publicar la versión et del Portal con build trazable, base 2/2/3 y target tracking CPU media 40 %",
+  "release": {
+    "portal_package": "et",
+    "replacement": "instance_refresh",
+    "asg_generation": ""
+  },
+  "app_version": "et",
+  "cpu_policy": {
+    "target_percent": 40
+  },
+  "portal_limits": {
+    "max_load_seconds": 600,
+    "max_cpu_percent": 90,
+    "max_workers": 2
+  }
+}
