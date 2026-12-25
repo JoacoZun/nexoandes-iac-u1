@@ -1,0 +1,33 @@
+module.infrastructure.aws_s3_bucket_ownership_controls.coordination: Refreshing state... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_s3_bucket_public_access_block.coordination: Refreshing state... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_vpc.portal: Refreshing state... [id=vpc-057751fa973aadd14]
+module.infrastructure.aws_s3_bucket_server_side_encryption_configuration.coordination: Refreshing state... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_s3_bucket_policy.coordination: Refreshing state... [id=na-u3-c50-a008-control-ff18f2]
+module.infrastructure.aws_internet_gateway.portal: Refreshing state... [id=igw-0a79b587c1a34bc75]
+module.infrastructure.aws_security_group.alb: Refreshing state... [id=sg-0200d49117978da9d]
+module.infrastructure.aws_lb_target_group.portal: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c]
+module.infrastructure.aws_security_group.ec2: Refreshing state... [id=sg-08068faf7e19f8fda]
+module.infrastructure.aws_route_table.public: Refreshing state... [id=rtb-00ce4309d9f8732b0]
+module.infrastructure.aws_subnet.public["1"]: Refreshing state... [id=subnet-05f0f3f14a0d32df0]
+module.infrastructure.aws_subnet.public["0"]: Refreshing state... [id=subnet-0c9d4c56c05319231]
+module.infrastructure.aws_route.internet: Refreshing state... [id=r-rtb-00ce4309d9f8732b01080289494]
+module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["<OPERATOR_IP>/32"]: Refreshing state... [id=sgr-03e53228699022b96]
+module.infrastructure.aws_vpc_security_group_egress_rule.alb_portal: Refreshing state... [id=sgr-04893c6aa4ea737eb]
+module.infrastructure.aws_vpc_security_group_ingress_rule.portal_http: Refreshing state... [id=sgr-00546e626205d04c7]
+module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["443"]: Refreshing state... [id=sgr-060e765ea007876c5]
+module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["80"]: Refreshing state... [id=sgr-0c87eea4e58e593d2]
+module.infrastructure.aws_route_table_association.public["1"]: Refreshing state... [id=rtbassoc-04b6de7a146ecbeda]
+module.infrastructure.aws_route_table_association.public["0"]: Refreshing state... [id=rtbassoc-0cf14597f7fb3d898]
+module.infrastructure.aws_lb.portal: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b]
+module.infrastructure.aws_launch_template.portal: Refreshing state... [id=lt-02504fe180940d307]
+module.infrastructure.aws_cloudwatch_metric_alarm.unhealthy: Refreshing state... [id=na-u3-c50-a008-unhealthy-target]
+module.infrastructure.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b/84ce2956b191570a]
+module.infrastructure.aws_autoscaling_group.portal[0]: Refreshing state... [id=na-u3-c50-a008-aws-asg]
+module.infrastructure.aws_cloudwatch_dashboard.portal: Refreshing state... [id=na-u3-c50-a008-operations]
+module.infrastructure.aws_autoscaling_policy.cpu[0]: Refreshing state... [id=na-u3-c50-a008-cpu-target]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+

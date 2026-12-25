@@ -20,7 +20,8 @@ class GuardTests(unittest.TestCase):
         mutations = [
             ("aws/tests/root.tftest.hcl", 'mock_provider "aws"', 'provider "aws"'),
             ("aws/tests/root.tftest.hcl", 'command = plan', 'command = apply'),
-            ("aws/modules/infrastructure/coordination.tf", 'resource "aws_s3_bucket"', 'resource "aws_s3_object"'),
+            ("aws/modules/infrastructure/coordination.tf", 'resource "aws_s3_bucket_policy"', 'resource "aws_s3_object"'),
+            ("aws/modules/infrastructure/coordination.tf", 'resource "aws_s3_bucket_policy"', 'resource "aws_s3_bucket"'),
             ("aws/modules/infrastructure/compute.tf", 'ignore_changes = [desired_capacity]', 'ignore_changes = all'),
         ]
         for file, old, new in mutations:

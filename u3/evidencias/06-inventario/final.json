@@ -1,0 +1,60 @@
+{
+  "label": "final",
+  "queried_utc": "20261211T174114Z",
+  "regions": {
+    "us-east-1": {
+      "ec2_nonterminated": [],
+      "ebs_volumes": [],
+      "asg": [],
+      "launch_templates_u3": [],
+      "load_balancers_u3": [],
+      "target_groups_u3": [],
+      "vpcs_u3": [],
+      "subnets_u3": [],
+      "route_tables_u3": [],
+      "security_groups_u3": [],
+      "network_interfaces_u3": [],
+      "internet_gateways_u3": [],
+      "elastic_ips": [],
+      "alarms_u3": []
+    },
+    "us-west-2": {
+      "ec2_nonterminated": [],
+      "ebs_volumes": [],
+      "asg": [],
+      "launch_templates_u3": [],
+      "load_balancers_u3": [],
+      "target_groups_u3": [],
+      "vpcs_u3": [],
+      "subnets_u3": [],
+      "route_tables_u3": [],
+      "security_groups_u3": [],
+      "network_interfaces_u3": [],
+      "internet_gateways_u3": [],
+      "elastic_ips": [],
+      "alarms_u3": []
+    }
+  },
+  "global": {
+    "dashboards_u3": []
+  },
+  "backend": {
+    "backend_bucket": "nexoandes-tfstate-est8-1793333880",
+    "state_key": "u3/c50/a008/aws/terraform.tfstate",
+    "public_access_blocked": true,
+    "encryption": [
+      "AES256"
+    ],
+    "versioning": "Enabled",
+    "locking": "S3 native lockfile (use_lockfile = true)",
+    "state_object_present": true,
+    "state_resources_count": {
+      "resource_blocks": 0,
+      "resource_instances": 0
+    },
+    "lock_object_present": false,
+    "coordination_bucket": "na-u3-c50-a008-control-ff18f2",
+    "coordination_bucket_present": false
+  },
+  "query_errors": []
+}

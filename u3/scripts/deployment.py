@@ -134,14 +134,102 @@ def preflight(config, stage, aws=aws_json):
     return {"other_ec2_count": other, "total_nonterminated": len(instances), "own_asg": own_name}
 
 
+ALB_INGRESS_ADDRESS = "module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["
+
+
 def inspect_plan(plan, stage):
     require(not plan.get("errored", False), "Plan errored")
+    alb_ingress_creates = sum(1 for c in plan.get("resource_changes", [])
+                              if c.get("address", "").startswith(ALB_INGRESS_ADDRESS) and c["change"]["actions"] == ["create"])
     for change in plan.get("resource_changes", []):
         kind, actions = change["type"], change["change"]["actions"]
         require(kind.startswith("aws_") and not kind.startswith("aws_iam_") and kind not in ("aws_s3_object", "aws_s3_bucket_object", "aws_instance"), "Disallowed resource")
-        require("delete" not in actions, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
+        require(kind != "aws_s3_bucket", "aws_s3_bucket is not manageable in Learner Lab (SCP denies GetBucketObjectLockConfiguration); bucket is created by the approved apply")
+        if "delete" in actions:
+            # Única excepción: rotación de la IP pública del operador. La regla de entrada HTTP
+            # del ALB se indexa por CIDR; cambiar la IP elimina la regla anterior y crea otra.
+            # Se exige que el mismo plan cree al menos una regla de reemplazo (sin quedar abierto ni sin acceso).
+            rotation = (kind == "aws_vpc_security_group_ingress_rule" and actions == ["delete"]
+                        and change["address"].startswith(ALB_INGRESS_ADDRESS) and alb_ingress_creates > 0)
+            require(rotation, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
         if stage == "dependencies":
             require(kind not in ("aws_autoscaling_group", "aws_autoscaling_policy"), "Dependencies cannot create or retire an ASG")
+
+
+def inspect_cleanup_plan(plan):
+    """Limpieza U3: solo eliminaciones de recursos del módulo U3; nunca crea ni modifica."""
+    require(not plan.get("errored", False), "Plan errored")
+    deletes = 0
+    for change in plan.get("resource_changes", []):
+        kind, actions, address = change["type"], change["change"]["actions"], change["address"]
+        require(address.startswith("module.infrastructure."), "Cleanup may only retire U3 module resources")
+        require(kind.startswith("aws_") and not kind.startswith("aws_iam_"), "Disallowed resource in cleanup")
+        require(actions in (["delete"], ["no-op"]), "Cleanup plan must contain deletions only")
+        deletes += actions == ["delete"]
+    require(deletes > 0, "Nothing to retire")
+    return deletes
+
+
+def retire_coordination_bucket(config, bucket_state, prefix, runner=subprocess.run):
+    """Tras destruir la infraestructura: archiva registros del Portal (sin operator.json) en el
+    backend privado y elimina el bucket de coordinación creado por el pipeline.
+    Verifica propietario y etiqueta de propósito antes de borrar; nunca toca el backend."""
+    dep = config["deployment"]
+    coord, region, account = config["coordination_bucket"], dep["region"], dep["account_id"]
+    require(coord != bucket_state, "Never delete the Terraform backend")
+    tail = ["--region", region, "--no-cli-pager"]
+
+    def call(*args):
+        result = runner(["aws", *args, *tail], capture_output=True, text=True, timeout=600)
+        if result.returncode and WORK.is_dir():
+            with (WORK / "aws-errors.log").open("a", encoding="utf-8") as stream:
+                stream.write(f"{args[0]}:{args[1]}\n{result.stderr}\n")
+        return result
+
+    head = call("s3api", "head-bucket", "--bucket", coord, "--expected-bucket-owner", account)
+    if head.returncode:
+        require("404" in (head.stderr or "") or "Not Found" in (head.stderr or ""), "Coordination bucket not owned/readable; stop")
+        return {"bucket": coord, "action": "already_absent", "utc_epoch": int(time.time())}
+    tags = call("s3api", "get-bucket-tagging", "--bucket", coord, "--expected-bucket-owner", account, "--output", "json")
+    require(tags.returncode == 0 and '"trial-control-not-tfstate"' in tags.stdout, "Coordination bucket purpose tag missing; refuse deletion")
+    archive = call("s3", "sync", f"s3://{coord}/", f"s3://{bucket_state}/{prefix}/coordination-archive/", "--exclude", "*operator.json", "--sse", "AES256")
+    require(archive.returncode == 0, "Could not archive Portal records; bucket kept")
+    require(call("s3", "rm", f"s3://{coord}/", "--recursive").returncode == 0, "Could not empty coordination bucket")
+    require(call("s3api", "delete-bucket", "--bucket", coord, "--expected-bucket-owner", account).returncode == 0, "Could not delete coordination bucket")
+    return {"bucket": coord, "action": "archived_without_token_and_deleted", "archive": f"s3://{bucket_state}/{prefix}/coordination-archive/", "utc_epoch": int(time.time())}
+
+
+def ensure_coordination_bucket(config, runner=subprocess.run):
+    """Crea el bucket de coordinación tras la aprobación, si no existe.
+
+    El SCP de Learner Lab deniega s3:GetBucketObjectLockConfiguration, que el recurso Terraform
+    aws_s3_bucket lee siempre. Esta función solo usa HeadBucket/CreateBucket/PutBucketTagging;
+    no elude la denegación ni lee Object Lock. Terraform aplica después bloqueo público,
+    propiedad, cifrado y política. Un bucket existente ajeno o ilegible detiene el despliegue.
+    """
+    dep = config["deployment"]
+    bucket, region = config["coordination_bucket"], dep["region"]
+    tail = ["--region", region, "--output", "json", "--no-cli-pager"]
+
+    def call(*args):
+        result = runner(["aws", "s3api", *args, *tail], capture_output=True, text=True, timeout=60)
+        if result.returncode and WORK.is_dir():
+            with (WORK / "aws-errors.log").open("a", encoding="utf-8") as stream:
+                stream.write(f"s3api:{args[0]}\n{result.stderr}\n")
+        return result
+
+    head = call("head-bucket", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"])
+    if head.returncode == 0:
+        return {"bucket": bucket, "action": "existing", "utc_epoch": int(time.time())}
+    require("404" in (head.stderr or "") or "Not Found" in (head.stderr or ""), "Coordination bucket exists but is not owned or readable; stop")
+    create = ["create-bucket", "--bucket", bucket, "--object-ownership", "BucketOwnerEnforced"]
+    if region != "us-east-1":
+        create += ["--create-bucket-configuration", f"LocationConstraint={region}"]
+    require(call(*create).returncode == 0, "Coordination bucket creation denied/failed; no fallback")
+    tags = {"TagSet": [{"Key": "Name", "Value": "na-u3-c50-a008-coordination"}, {"Key": "purpose", "Value": "trial-control-not-tfstate"},
+                       {"Key": "fase", "Value": "U3"}, {"Key": "managed_by", "Value": "u3-deploy pipeline (CLI) + Terraform controls"}]}
+    require(call("put-bucket-tagging", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"], "--tagging", json.dumps(tags)).returncode == 0, "Coordination bucket tagging failed")
+    return {"bucket": bucket, "action": "created", "utc_epoch": int(time.time())}
 
 
 def verify_service(config, outputs, aws=aws_json, fetch=None, http=True):
@@ -171,7 +259,7 @@ def verify_service(config, outputs, aws=aws_json, fetch=None, http=True):
                 return json.load(response)
     body = fetch(url)
     require(body.get("functional") is True and body.get("phase") == "U3" and body.get("student") == "a008" and body.get("course") == "c50" and body.get("x") == 8, "Portal function/identity mismatch")
-    require(body.get("provider") == "AWS" and body.get("package_version") == "0.1.1", "Wrong provider or teacher package")
+    require(body.get("provider") == "AWS" and body.get("package_version") == "0.1.2", "Wrong provider or teacher package")
     require(body.get("build") == config["build_ref"] and body.get("app_version") == config["app_version"], "Portal build/version mismatch")
     require(body.get("identity", {}).get("instanceId") in members, "Response is not from healthy ASG member")
     require(body["identity"].get("accountId") == dep["account_id"] and body["identity"].get("region") == dep["region"], "Backend account/region mismatch")
@@ -212,12 +300,14 @@ def live(phase):
     for name in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN"):
         require(bool(os.environ.get(name)), "Temporary AWS credentials missing")
     stage, commit, run = os.environ["U3_STAGE"], os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"]
+    require(stage in ("dependencies", "portal", "cleanup"), "Invalid stage")
     require(re.fullmatch(r"[0-9a-f]{40}", commit) is not None and run.isdigit(), "Invalid execution identity")
     reference = os.environ["U3_TEACHER_REFERENCE"]
     require(re.fullmatch(r"[A-Za-z0-9._:/ -]{4,120}", reference) is not None, "Teacher authorization reference required")
     config = read_config(os.environ["U3_DEPLOYMENT_JSON"])
     input_hash = digest(canonical(config))
-    config.update(stage=stage, build_ref=commit)
+    # cleanup reutiliza las variables de la etapa portal y produce un plan -destroy revisado.
+    config.update(stage="portal" if stage == "cleanup" else stage, build_ref=commit)
     os.umask(0o077)
     WORK.mkdir(parents=True, exist_ok=True)
     prefix = f"u3/c50/a008/plans/{run}/{commit}"
@@ -254,7 +344,7 @@ def live(phase):
         require(0 <= time.time() - manifest["created"] <= 2700, "Plan older than 45 minutes; create a new run")
         require(digest(plan_path.read_bytes()) == manifest["plan_sha256"] and digest(vars_path.read_bytes()) == manifest["vars_sha256"], "Approved plan/input hashes mismatch")
         config = json.loads(vars_path.read_bytes())
-    inventory = preflight(config, stage)
+    inventory = preflight(config, "dependencies" if stage == "cleanup" else stage)
     if phase == "apply":
         require(inventory["other_ec2_count"] == config["other_ec2_count"], "Inventory changed since plan; rebuild and reapprove")
     else:
@@ -265,9 +355,13 @@ def live(phase):
     backend.write_text(f'bucket = "{bucket}"\nregion = "{region}"\nkey = "u3/c50/a008/aws/terraform.tfstate"\nencrypt = true\nuse_lockfile = true\n')
     tf(["init", "-input=false", "-lockfile=readonly", f"-backend-config={backend}"], "init.log")
     if phase == "plan":
-        tf(["plan", "-input=false", "-lock-timeout=120s", "-no-color", f"-var-file={vars_path}", f"-out={plan_path}"], "plan.log")
+        destroy = ["-destroy"] if stage == "cleanup" else []
+        tf(["plan", *destroy, "-input=false", "-lock-timeout=120s", "-no-color", f"-var-file={vars_path}", f"-out={plan_path}"], "plan.log")
         plan = json.loads(tf(["show", "-json", str(plan_path)], "plan.json").stdout)
-        inspect_plan(plan, stage)
+        if stage == "cleanup":
+            inspect_cleanup_plan(plan)
+        else:
+            inspect_plan(plan, stage)
         manifest = {"commit": commit, "run": run, "stage": stage, "teacher_reference": reference, "input_sha256": input_hash, "created": int(time.time()), "plan_sha256": digest(plan_path.read_bytes()), "vars_sha256": digest(vars_path.read_bytes())}
         manifest_path.write_bytes(canonical(manifest))
         for name, file in (("review.tfplan", plan_path), ("deployment.tfvars.json", vars_path), ("manifest.json", manifest_path)):
@@ -282,7 +376,19 @@ def live(phase):
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
                 stream.write(f"### U3 {stage} awaiting required reviewer\n- Commit: `{commit}`\n- Private review: `s3://{bucket}/{prefix}/review.txt`\n- Plan SHA-256: `{manifest['plan_sha256']}`\n- Counts: {counts}\n- Review this exact object before approval. Plan expires 45 minutes after creation.\n")
+    elif stage == "cleanup":
+        tf(["apply", "-input=false", "-lock-timeout=120s", "-no-color", str(plan_path)], "apply.log")
+        remaining = [line for line in tf(["state", "list"], "state-after.txt").stdout.decode().splitlines() if line.strip()]
+        require(not remaining, "Resources remain in U3 state after cleanup; inspect before retrying")
+        retired = retire_coordination_bucket(config, bucket, prefix)
+        summary = {"commit": commit, "run": run, "utc_epoch": int(time.time()), "state_resources_after": 0, "coordination": retired,
+                   "note": "Backend bucket and other units untouched; verify inventory independently in both regions"}
+        (WORK / "cleanup-summary.json").write_bytes(canonical(summary))
+        for name in ("apply.log", "state-after.txt", "cleanup-summary.json"):
+            transfer("put-object", name, WORK / name)
+        print("Authorized U3 cleanup completed: state empty, coordination archived without token and deleted.")
     else:
+        (WORK / "coordination-bucket.json").write_bytes(canonical(ensure_coordination_bucket(config)))
         tf(["apply", "-input=false", "-lock-timeout=120s", "-no-color", str(plan_path)], "apply.log")
         outputs = json.loads(tf(["output", "-json"], "outputs.json").stdout)
         if stage == "portal":

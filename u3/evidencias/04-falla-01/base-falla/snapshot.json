@@ -1,0 +1,1093 @@
+{
+  "label": "base-falla",
+  "commit": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+  "aws": {
+    "queried_utc": "2026-12-11T15:51:01.159Z",
+    "errors": {},
+    "asg": {
+      "desired": 2,
+      "min": 2,
+      "max": 3,
+      "health_check_type": "ELB",
+      "grace_seconds": 420,
+      "default_instance_warmup": 300,
+      "target_group_arns": [
+        "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+      ],
+      "instances": [
+        {
+          "id": "i-0960a80f63951f3ec",
+          "lifecycle": "InService",
+          "health": "Healthy",
+          "az": "us-east-1b",
+          "lt_version": "2"
+        },
+        {
+          "id": "i-0a86782a857b4fce6",
+          "lifecycle": "InService",
+          "health": "Healthy",
+          "az": "us-east-1a",
+          "lt_version": "2"
+        }
+      ]
+    },
+    "targets": [
+      {
+        "id": "i-0a86782a857b4fce6",
+        "state": "healthy",
+        "reason": null,
+        "description": null
+      },
+      {
+        "id": "i-0960a80f63951f3ec",
+        "state": "healthy",
+        "reason": null,
+        "description": null
+      }
+    ],
+    "activities": [
+      {
+        "id": "c3148511-fdf0-463e-bee8-c683c8c0f77c",
+        "start": "2026-12-11T15:42:35.778000+00:00",
+        "end": "2026-12-11T15:43:49+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Terminating EC2 instance: i-0aa2d821cce31db16",
+        "cause": "At 2026-12-11T15:42:33Z a monitor alarm TargetTracking-na-u3-c50-a008-aws-asg-AlarmLow-9381ae56-c07f-45e3-be2c-4440e2b5ed4d in state ALARM triggered policy na-u3-c50-a008-cpu-target changing the desired capacity from 3 to 2.  At 2026-12-11T15:42:35Z an instance was taken out of service in response to a difference between desired and actual capacity, shrinking the capacity from 3 to 2.  At 2026-12-11T15:42:35Z instance i-0aa2d821cce31db16 was selected for termination."
+      },
+      {
+        "id": "e2f68996-d6af-0eea-d257-50ba1698f3be",
+        "start": "2026-12-11T15:25:34.531000+00:00",
+        "end": "2026-12-11T15:30:41+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0aa2d821cce31db16",
+        "cause": "At 2026-12-11T15:25:26Z a monitor alarm TargetTracking-na-u3-c50-a008-aws-asg-AlarmHigh-a7d4f80e-cd63-40f1-b8bf-630b8d1de4a2 in state ALARM triggered policy na-u3-c50-a008-cpu-target changing the desired capacity from 2 to 3.  At 2026-12-11T15:25:32Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 2 to 3."
+      },
+      {
+        "id": "a7668996-512e-babd-c2d7-2940ad5e0ae5",
+        "start": "2026-12-11T14:49:07.246000+00:00",
+        "end": "2026-12-11T14:54:12+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0960a80f63951f3ec",
+        "cause": "At 2026-12-11T14:49:00Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-11T14:49:05Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "23268996-512d-e96d-a721-8cddf53df8d3",
+        "start": "2026-12-11T14:49:07.194000+00:00",
+        "end": "2026-12-11T14:54:23+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0a86782a857b4fce6",
+        "cause": "At 2026-12-11T14:49:00Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-11T14:49:05Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      }
+    ],
+    "alarms": [
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmHigh-a7d4f80e-cd63-40f1-b8bf-630b8d1de4a2",
+        "state": "OK",
+        "updated": "2026-12-11T12:28:26.053000-03:00",
+        "reason": "Threshold Crossed: 1 datapoint [1.8961040044030089 (11/12/26 15:27:00)] was not greater than the threshold (25.0).",
+        "metric": "CPUUtilization",
+        "period": 60,
+        "evaluation_periods": 3,
+        "datapoints_to_alarm": null,
+        "threshold": 25.0,
+        "comparison": "GreaterThanThreshold",
+        "actions": 1
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmLow-9381ae56-c07f-45e3-be2c-4440e2b5ed4d",
+        "state": "ALARM",
+        "updated": "2026-12-11T12:42:33.460000-03:00",
+        "reason": "Threshold Crossed: 15 datapoints were less than the threshold (17.5). The most recent datapoints which crossed the threshold: [0.718219396930203 (11/12/26 15:41:00), 0.7217108100890868 (11/12/26 15:40:00), 0.5492054161463605 (11/12/26 15:39:00), 0.7274237026686405 (11/12/26 15:38:00), 0.7113883751472745 (11/12/26 15:37:00)].",
+        "metric": "CPUUtilization",
+        "period": 60,
+        "evaluation_periods": 15,
+        "datapoints_to_alarm": null,
+        "threshold": 17.5,
+        "comparison": "LessThanThreshold",
+        "actions": 1
+      },
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "OK",
+        "updated": "2026-12-11T11:53:19.530000-03:00",
+        "reason": "Threshold Crossed: 1 out of the last 2 datapoints [0.0 (11/12/26 14:50:00)] was not greater than or equal to the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition).",
+        "metric": "UnHealthyHostCount",
+        "period": 60,
+        "evaluation_periods": 2,
+        "datapoints_to_alarm": 2,
+        "threshold": 1.0,
+        "comparison": "GreaterThanOrEqualToThreshold",
+        "actions": 0
+      }
+    ],
+    "inventory": [
+      {
+        "id": "i-0960a80f63951f3ec",
+        "state": "running",
+        "region": "us-east-1",
+        "type": "t3.micro"
+      },
+      {
+        "id": "i-0a86782a857b4fce6",
+        "state": "running",
+        "region": "us-east-1",
+        "type": "t3.micro"
+      }
+    ],
+    "inventory_count_nonterminated": 2
+  },
+  "metrics": {
+    "queried_utc": "2026-12-11T15:51:20.161Z",
+    "window_start": "2026-12-11T15:32:00.000Z",
+    "window_end": "2026-12-11T15:52:00.000Z",
+    "period_seconds": 60,
+    "note": "Solo datapoints publicados; ausencia no equivale a cero.",
+    "series": {
+      "cpu_asg": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            0.7163036115259608
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            0.7459415508418233
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            0.71376069883331
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            0.6917724992695261
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            0.655258298346825
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            0.7113883751472745
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            0.7274237026686405
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            0.5492054161463605
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            0.7217108100890868
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            0.718219396930203
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            0.7298883972323876
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            0.7160589319255065
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            0.7794865651866303
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            0.7464338676255359
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            0.6708497924896244
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            0.7418268788353748
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            0.7583088568562658
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            0.6282859779850463
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            0.905020548288478
+          ]
+        ]
+      },
+      "desired": {
+        "metric": "GroupDesiredCapacity",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "inservice": {
+        "metric": "GroupInServiceInstances",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "pending": {
+        "metric": "GroupPendingInstances",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            0.0
+          ]
+        ]
+      },
+      "healthy": {
+        "metric": "HealthyHostCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            3.0
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "unhealthy": {
+        "metric": "UnHealthyHostCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            0.0
+          ]
+        ]
+      },
+      "requests": {
+        "metric": "RequestCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            34.0
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            34.0
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            35.0
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            21.0
+          ]
+        ]
+      },
+      "target_5xx": {
+        "metric": "HTTPCode_Target_5XX_Count",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+          }
+        ],
+        "status": "Complete",
+        "points": []
+      },
+      "cpu_i0": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0960a80f63951f3ec"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            0.7166666666666667
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            0.6833561118703957
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            0.7583333333333333
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            0.6680696128536594
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            0.7572479446127218
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            0.707837846840545
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            0.6666888896296543
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            0.4416445844374447
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            0.7500250008333612
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            0.6931337998764051
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            0.6819126819126818
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            0.724939588367636
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            0.7583459724328739
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            0.7500125002083368
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            0.6583662516459156
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            0.7348643006263048
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            0.8154842145555612
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            0.7078614257161892
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            1.0833333333333335
+          ]
+        ]
+      },
+      "cpu_i1": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0a86782a857b4fce6"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-11T12:32:00-03:00",
+            0.6494587843463779
+          ],
+          [
+            "2026-12-11T12:33:00-03:00",
+            0.7512019230769231
+          ],
+          [
+            "2026-12-11T12:34:00-03:00",
+            0.7078024814722292
+          ],
+          [
+            "2026-12-11T12:35:00-03:00",
+            0.6738656594732201
+          ],
+          [
+            "2026-12-11T12:36:00-03:00",
+            0.4086602615425674
+          ],
+          [
+            "2026-12-11T12:37:00-03:00",
+            0.7428800373944108
+          ],
+          [
+            "2026-12-11T12:38:00-03:00",
+            0.7072488850429342
+          ],
+          [
+            "2026-12-11T12:39:00-03:00",
+            0.6499458378468461
+          ],
+          [
+            "2026-12-11T12:40:00-03:00",
+            0.7743804956035172
+          ],
+          [
+            "2026-12-11T12:41:00-03:00",
+            0.643221117701111
+          ],
+          [
+            "2026-12-11T12:42:00-03:00",
+            0.7577650095761512
+          ],
+          [
+            "2026-12-11T12:43:00-03:00",
+            0.7071782754833771
+          ],
+          [
+            "2026-12-11T12:44:00-03:00",
+            0.8006271579403866
+          ],
+          [
+            "2026-12-11T12:45:00-03:00",
+            0.742855235042735
+          ],
+          [
+            "2026-12-11T12:46:00-03:00",
+            0.6833333333333333
+          ],
+          [
+            "2026-12-11T12:47:00-03:00",
+            0.7487894570444448
+          ],
+          [
+            "2026-12-11T12:48:00-03:00",
+            0.7011334991569704
+          ],
+          [
+            "2026-12-11T12:49:00-03:00",
+            0.5487105302539034
+          ],
+          [
+            "2026-12-11T12:50:00-03:00",
+            0.7267077632436225
+          ]
+        ]
+      }
+    }
+  },
+  "http": [
+    {
+      "seq": 0,
+      "sent_utc": "2026-12-11T15:51:22.548Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-11T15:51:23+00:00",
+      "phase": "U3",
+      "instance_id": "i-0a86782a857b4fce6",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.8.10.220",
+      "latency_ms": 394.2,
+      "received_utc": "2026-12-11T15:51:22.943Z"
+    },
+    {
+      "seq": 1,
+      "sent_utc": "2026-12-11T15:51:22.943Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-11T15:51:23+00:00",
+      "phase": "U3",
+      "instance_id": "i-0960a80f63951f3ec",
+      "availability_zone": "us-east-1b",
+      "private_ip": "10.8.20.221",
+      "latency_ms": 287.9,
+      "received_utc": "2026-12-11T15:51:23.231Z"
+    },
+    {
+      "seq": 2,
+      "sent_utc": "2026-12-11T15:51:23.231Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-11T15:51:23+00:00",
+      "phase": "U3",
+      "instance_id": "i-0960a80f63951f3ec",
+      "availability_zone": "us-east-1b",
+      "private_ip": "10.8.20.221",
+      "latency_ms": 262.4,
+      "received_utc": "2026-12-11T15:51:23.493Z"
+    },
+    {
+      "seq": 3,
+      "sent_utc": "2026-12-11T15:51:23.493Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-11T15:51:24+00:00",
+      "phase": "U3",
+      "instance_id": "i-0a86782a857b4fce6",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.8.10.220",
+      "latency_ms": 266.6,
+      "received_utc": "2026-12-11T15:51:23.760Z"
+    },
+    {
+      "seq": 4,
+      "sent_utc": "2026-12-11T15:51:23.760Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-11T15:51:24+00:00",
+      "phase": "U3",
+      "instance_id": "i-0960a80f63951f3ec",
+      "availability_zone": "us-east-1b",
+      "private_ip": "10.8.20.221",
+      "latency_ms": 276.7,
+      "received_utc": "2026-12-11T15:51:24.036Z"
+    },
+    {
+      "seq": 5,
+      "sent_utc": "2026-12-11T15:51:24.036Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-11T15:51:24+00:00",
+      "phase": "U3",
+      "instance_id": "i-0a86782a857b4fce6",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.8.10.220",
+      "latency_ms": 285.2,
+      "received_utc": "2026-12-11T15:51:24.322Z"
+    }
+  ]
+}

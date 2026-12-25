@@ -20,7 +20,7 @@ fuentes del contrato; no constituyen autorización para ejecutar sus acciones ah
 - X=8 ratificado en el proyecto; student=a008 derivado. course=c50 conserva la
   equivalencia asumida con sección 50, sin inventar una confirmación documental.
 - Build y versión funcional son obligatorios y no tienen defaults reales. La
-  versión del paquete docente `0.1.1` es distinta de `app_version`.
+  versión del paquete docente `0.1.2` es distinta de `app_version`.
 - Propuesta de key FUTURO: `u3/c50/a008/aws/terraform.tfstate`, distinto de
   `fase1/terraform.tfstate` y `u2/c50/a008/aws/terraform.tfstate`. No está configurado
   ni inicializado remotamente. Console/init usan únicamente metadata local de u3/.
@@ -100,7 +100,7 @@ validar primero cualquier JSON bruto con el validador cerrado para rechazar secr
 
 `templates/SHA256SUMS` y `templates/SOURCES.json` registran los bytes recibidos.
 La plantilla SHA-256 es
-`16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf`.
+`afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6`.
 Las reglas `.gitattributes` de templates/ evitan conversión de fin de línea de los
 dos materiales. No se modifica la lógica docente para resolver discrepancias.
 
@@ -131,5 +131,5 @@ generaron tokens, resultados cloud ni autorizaciones ficticias.
 
 - Instituto Profesional San Sebastián. (s. f.). *Evaluación Sumativa U3* [Material docente local].
 - Instituto Profesional San Sebastián. (s. f.). *Rúbrica Evaluación U3* [Material docente local].
-- Instituto Profesional San Sebastián. (s. f.). *README_U3 y user_data_u3.sh.tpl, paquete 0.1.1* [Material docente local].
+- Instituto Profesional San Sebastián. (s. f.). *README_U3 y user_data_u3.sh.tpl, paquete 0.1.2* [Material docente local, actualizado el 8 de diciembre de 2026].
 - Proyecto NexoAndes. (2026). *Implementación U2, commit fc2672d*. https://github.com/JoacoZun/nexoandes-iac-u1/commit/fc2672dd43047ce41afd3304d0d11e04ecba6e59

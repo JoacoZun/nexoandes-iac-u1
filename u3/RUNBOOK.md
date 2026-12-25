@@ -181,11 +181,25 @@ python -c "import json;print(json.load(open('$HOME/.nexoandes-u3/operator.json')
 
 1. Ejecutar `observer.py snapshot --label final` y lanzar el pipeline `stage = portal`. El job
    `plan` muestra las diferencias (se esperan cero). **Rechazar** el apply y registrar la decisión (E07).
-2. Limpieza: procedimiento en preparación (A2). Antes, descargar los eventos S3:
+2. Limpieza con el mismo pipeline: **Run workflow** con `stage = cleanup`.
+   - El plan es un `plan -destroy` revisado: solo eliminaciones de recursos `module.infrastructure.*`. El pipeline rechaza cualquier otra acción.
+   - Tras aprobarlo:
+     1. destruye la infraestructura U3 (el ASG se reduce a 0 y espera);
+     2. verifica que el state U3 quede vacío;
+     3. archiva los registros del Portal **sin** `operator.json` en el backend privado (`.../coordination-archive/`);
+     4. elimina el bucket de coordinación solo si tiene la etiqueta de propósito.
+   - Nunca toca el backend ni recursos de U1/U2.
+   - Antes, descargar los eventos a tu equipo:
    ```bash
    aws s3 sync "s3://$COORD/na-u3-c50-a008/control/events" u3/local/evidence/events --profile nexoandes-u2
    ```
-3. Inventario final en ambas regiones con `preflight_readonly.sh` (E08).
+3. Inventario independiente de cierre (E08), antes y después del `cleanup`:
+   ```bash
+   py -3 u3/scripts/final_inventory.py --label antes-cleanup
+   # ... run cleanup aprobado ...
+   py -3 u3/scripts/final_inventory.py --label final
+   ```
+   Cubre EC2, volúmenes, interfaces, IP elásticas, ASG, Launch Templates, ALB, Target Groups, VPC y red, security groups, alarmas (incluidas las de target tracking), paneles, el bucket de coordinación, el state final (conteo de recursos) y el backend con su bloqueo. Lo esperado al final es 0 en todas las categorías U3 y `state_resources_count` igual a 0.
 
 ## Fase 9 — Entregables
 

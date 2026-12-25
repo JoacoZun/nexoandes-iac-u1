@@ -143,6 +143,67 @@ class DeploymentTests(unittest.TestCase):
             deployment.verify_service(fixture(), outputs, aws, forbidden, http=False)
         self.assertIs(deployment.wait_for_service.__defaults__[0], deployment.verify_service_api)
 
+    def test_coordination_bucket_created_only_when_missing_and_never_reads_object_lock(self):
+        class R:
+            def __init__(self, code, err=""):
+                self.returncode, self.stderr, self.stdout = code, err, "{}"
+        for head, expected_calls, action in ((R(0), ["head-bucket"], "existing"),
+                                             (R(254, "An error occurred (404) when calling the HeadBucket operation: Not Found"), ["head-bucket", "create-bucket", "put-bucket-tagging"], "created")):
+            calls = []
+            def runner(command, **kwargs):
+                calls.append(command[2])
+                return head if command[2] == "head-bucket" else R(0)
+            result = deployment.ensure_coordination_bucket(fixture(), runner)
+            self.assertEqual((calls, result["action"]), (expected_calls, action))
+            self.assertNotIn("get-object-lock-configuration", calls)
+        with self.assertRaises(deployment.GateError):
+            deployment.ensure_coordination_bucket(fixture(), lambda c, **k: R(254, "An error occurred (403) Forbidden"))
+
+    def test_plan_rejects_s3_bucket_resource(self):
+        plan = {"resource_changes": [{"type": "aws_s3_bucket", "change": {"actions": ["create"]}}]}
+        with self.assertRaises(deployment.GateError):
+            deployment.inspect_plan(plan, "dependencies")
+
+    def test_cleanup_plan_only_retires_u3_module(self):
+        ok = {"resource_changes": [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["delete"]}}]}
+        self.assertEqual(deployment.inspect_cleanup_plan(ok), 1)
+        for bad in ({"resource_changes": [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["create"]}}]},
+                    {"resource_changes": [{"type": "aws_lb", "address": "aws_lb.other", "change": {"actions": ["delete"]}}]},
+                    {"resource_changes": []}):
+            with self.assertRaises(deployment.GateError):
+                deployment.inspect_cleanup_plan(bad)
+
+    def test_retire_coordination_bucket_archives_without_token_and_never_touches_backend(self):
+        class R:
+            def __init__(self, code=0, out="", err=""):
+                self.returncode, self.stdout, self.stderr = code, out, err
+        calls = []
+        def runner(command, **kwargs):
+            calls.append(command[1:3])
+            if command[2] == "get-bucket-tagging":
+                return R(out='{"TagSet":[{"Key":"purpose","Value":"trial-control-not-tfstate"}]}')
+            return R()
+        config = fixture()
+        result = deployment.retire_coordination_bucket(config, config["state_bucket_name"], "u3/c50/a008/plans/1/x", runner)
+        self.assertEqual(result["action"], "archived_without_token_and_deleted")
+        self.assertEqual([c[1] for c in calls], ["head-bucket", "get-bucket-tagging", "sync", "rm", "delete-bucket"])
+        with self.assertRaises(deployment.GateError):
+            deployment.retire_coordination_bucket(config, config["coordination_bucket"], "p", runner)
+        untagged = lambda c, **k: R(out='{"TagSet":[]}') if c[2] == "get-bucket-tagging" else R()
+        with self.assertRaises(deployment.GateError):
+            deployment.retire_coordination_bucket(config, config["state_bucket_name"], "p", untagged)
+
+    def test_plan_allows_only_operator_ip_rotation_delete(self):
+        old = {"type": "aws_vpc_security_group_ingress_rule", "address": 'module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["198.51.100.1/32"]', "change": {"actions": ["delete"]}}
+        new = {"type": "aws_vpc_security_group_ingress_rule", "address": 'module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["198.51.100.2/32"]', "change": {"actions": ["create"]}}
+        deployment.inspect_plan({"resource_changes": [old, new]}, "portal")
+        for bad in ([old],
+                    [{**old, "address": "module.infrastructure.aws_vpc_security_group_ingress_rule.portal_http"}, new],
+                    [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["delete"]}}, new],
+                    [{**old, "change": {"actions": ["delete", "create"]}}, new]):
+            with self.assertRaises(deployment.GateError):
+                deployment.inspect_plan({"resource_changes": bad}, "portal")
+
     def test_post_plan_differences_are_recorded_not_hidden(self):
         self.assertEqual(deployment.post_plan_summary(0, "a" * 40, "1")["interpretation"], "no differences")
         self.assertIn("review", deployment.post_plan_summary(2, "a" * 40, "1")["interpretation"])
@@ -166,7 +227,7 @@ class DeploymentTests(unittest.TestCase):
         aws.group_instances = ["i-00000000000000011", "i-00000000000000012"]
         config = {**fixture(), "build_ref": "synthetic-build"}
         outputs = {"ids": {"value": {"asg_name": "na-u3-c50-a008-aws-asg", "target_group_arn": "synthetic-tg"}}, "endpoint": {"value": {"url": "http://synthetic.us-east-1.elb.amazonaws.com"}}}
-        body = {"functional": True, "phase": "U3", "provider": "AWS", "package_version": "0.1.1", "student": "a008", "course": "c50", "x": 8, "build": "synthetic-build", "app_version": "v1", "identity": {"instanceId": aws.group_instances[0], "accountId": "000000000000", "region": "us-east-1"}}
+        body = {"functional": True, "phase": "U3", "provider": "AWS", "package_version": "0.1.2", "student": "a008", "course": "c50", "x": 8, "build": "synthetic-build", "app_version": "v1", "identity": {"instanceId": aws.group_instances[0], "accountId": "000000000000", "region": "us-east-1"}}
         self.assertIn("baseline", deployment.verify_service(config, outputs, aws, lambda _: body))
         for good_health, good_build in ((False, True), (True, False)):
             aws.healthy = good_health

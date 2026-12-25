@@ -1,0 +1,1198 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.infrastructure.aws_autoscaling_group.portal[0] will be destroyed
+  - resource "aws_autoscaling_group" "portal" {
+      - arn                              = "arn:aws:autoscaling:us-east-1:<ACCOUNT_ID>:autoScalingGroup:c55443dc-7fb8-4a53-8716-9610a91ccde6:autoScalingGroupName/na-u3-c50-a008-aws-asg" -> null
+      - availability_zones               = [
+          - "us-east-1a",
+          - "us-east-1b",
+        ] -> null
+      - capacity_rebalance               = false -> null
+      - default_cooldown                 = 300 -> null
+      - default_instance_warmup          = 300 -> null
+      - desired_capacity                 = 2 -> null
+      - enabled_metrics                  = [
+          - "GroupDesiredCapacity",
+          - "GroupInServiceInstances",
+          - "GroupMaxSize",
+          - "GroupMinSize",
+          - "GroupPendingInstances",
+          - "GroupTerminatingInstances",
+          - "GroupTotalInstances",
+        ] -> null
+      - force_delete                     = false -> null
+      - force_delete_warm_pool           = false -> null
+      - health_check_grace_period        = 420 -> null
+      - health_check_type                = "ELB" -> null
+      - id                               = "na-u3-c50-a008-aws-asg" -> null
+      - ignore_failed_scaling_activities = false -> null
+      - load_balancers                   = [] -> null
+      - max_instance_lifetime            = 0 -> null
+      - max_size                         = 3 -> null
+      - metrics_granularity              = "1Minute" -> null
+      - min_elb_capacity                 = 2 -> null
+      - min_size                         = 2 -> null
+      - name                             = "na-u3-c50-a008-aws-asg" -> null
+      - predicted_capacity               = 0 -> null
+      - protect_from_scale_in            = false -> null
+      - region                           = "us-east-1" -> null
+      - service_linked_role_arn          = "arn:aws:iam::<ACCOUNT_ID>:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling" -> null
+      - suspended_processes              = [] -> null
+      - target_group_arns                = [
+          - "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c",
+        ] -> null
+      - termination_policies             = [] -> null
+      - vpc_zone_identifier              = [
+          - "subnet-05f0f3f14a0d32df0",
+          - "subnet-0c9d4c56c05319231",
+        ] -> null
+      - wait_for_capacity_timeout        = "25m" -> null
+      - warm_pool_size                   = 0 -> null
+        # (5 unchanged attributes hidden)
+
+      - availability_zone_distribution {
+          - capacity_distribution_strategy = "balanced-best-effort" -> null
+        }
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "default" -> null
+        }
+
+      - instance_maintenance_policy {
+          - max_healthy_percentage = 166 -> null
+          - min_healthy_percentage = 100 -> null
+        }
+
+      - launch_template {
+          - id      = "lt-02504fe180940d307" -> null
+          - name    = "na-u3-c50-a008-aws-20261206202845857500000001" -> null
+          - version = "2" -> null
+        }
+
+      - tag {
+          - key                 = "alumno" -> null
+          - propagate_at_launch = true -> null
+          - value               = "a008" -> null
+        }
+      - tag {
+          - key                 = "curso" -> null
+          - propagate_at_launch = true -> null
+          - value               = "c50" -> null
+        }
+      - tag {
+          - key                 = "fase" -> null
+          - propagate_at_launch = true -> null
+          - value               = "U3" -> null
+        }
+      - tag {
+          - key                 = "proveedor" -> null
+          - propagate_at_launch = true -> null
+          - value               = "aws" -> null
+        }
+      - tag {
+          - key                 = "proyecto" -> null
+          - propagate_at_launch = true -> null
+          - value               = "NexoAndes" -> null
+        }
+
+      - traffic_source {
+          - identifier = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c" -> null
+          - type       = "elbv2" -> null
+        }
+    }
+
+  # module.infrastructure.aws_autoscaling_policy.cpu[0] will be destroyed
+  - resource "aws_autoscaling_policy" "cpu" {
+      - arn                       = "arn:aws:autoscaling:us-east-1:<ACCOUNT_ID>:scalingPolicy:59288e33-82c5-4296-b5e5-0f40e4c982c9:autoScalingGroupName/na-u3-c50-a008-aws-asg:policyName/na-u3-c50-a008-cpu-target" -> null
+      - autoscaling_group_name    = "na-u3-c50-a008-aws-asg" -> null
+      - cooldown                  = 0 -> null
+      - enabled                   = true -> null
+      - estimated_instance_warmup = 300 -> null
+      - id                        = "na-u3-c50-a008-cpu-target" -> null
+      - min_adjustment_magnitude  = 0 -> null
+      - name                      = "na-u3-c50-a008-cpu-target" -> null
+      - policy_type               = "TargetTrackingScaling" -> null
+      - region                    = "us-east-1" -> null
+      - scaling_adjustment        = 0 -> null
+        # (2 unchanged attributes hidden)
+
+      - target_tracking_configuration {
+          - disable_scale_in = false -> null
+          - target_value     = 25 -> null
+
+          - predefined_metric_specification {
+              - predefined_metric_type = "ASGAverageCPUUtilization" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.infrastructure.aws_cloudwatch_dashboard.portal will be destroyed
+  - resource "aws_cloudwatch_dashboard" "portal" {
+      - dashboard_arn  = "arn:aws:cloudwatch::<ACCOUNT_ID>:dashboard/na-u3-c50-a008-operations" -> null
+      - dashboard_body = jsonencode(
+            {
+              - widgets = [
+                  - {
+                      - height     = 3
+                      - properties = {
+                          - markdown = <<-EOT
+                                # na-u3-c50-a008
+                                CPU grupo (no CPU individual del botón), capacidad y salud. Sin datos no es cero. Grupos/policy solo existen en etapa portal. Target tracking crea alarmas gestionadas por AWS; consultar actividades ASG en el enlace inferior. HTTP funcional debe observarse externamente.
+                            EOT
+                        }
+                      - type       = "text"
+                      - width      = 24
+                      - x          = 0
+                      - y          = 0
+                    },
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - annotations = {
+                              - horizontal = [
+                                  - {
+                                      - label = "Target tracking CPU"
+                                      - value = 25
+                                    },
+                                ]
+                            }
+                          - metrics     = [
+                              - [
+                                  - "AWS/EC2",
+                                  - "CPUUtilization",
+                                  - "AutoScalingGroupName",
+                                  - "na-u3-c50-a008-aws-asg",
+                                ],
+                            ]
+                          - period      = 60
+                          - region      = "us-east-1"
+                          - stat        = "Average"
+                          - title       = "Demanda CPU grupo y objetivo"
+                        }
+                      - type       = "metric"
+                      - width      = 12
+                      - x          = 0
+                      - y          = 3
+                    },
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - metrics = [
+                              - [
+                                  - "AWS/AutoScaling",
+                                  - "GroupDesiredCapacity",
+                                  - "AutoScalingGroupName",
+                                  - "na-u3-c50-a008-aws-asg",
+                                ],
+                              - [
+                                  - "AWS/AutoScaling",
+                                  - "GroupInServiceInstances",
+                                  - "AutoScalingGroupName",
+                                  - "na-u3-c50-a008-aws-asg",
+                                ],
+                              - [
+                                  - "AWS/AutoScaling",
+                                  - "GroupPendingInstances",
+                                  - "AutoScalingGroupName",
+                                  - "na-u3-c50-a008-aws-asg",
+                                ],
+                              - [
+                                  - "AWS/AutoScaling",
+                                  - "GroupTerminatingInstances",
+                                  - "AutoScalingGroupName",
+                                  - "na-u3-c50-a008-aws-asg",
+                                ],
+                            ]
+                          - period  = 60
+                          - region  = "us-east-1"
+                          - stat    = "Average"
+                          - title   = "Capacidad deseada disponible y transitoria"
+                        }
+                      - type       = "metric"
+                      - width      = 12
+                      - x          = 12
+                      - y          = 3
+                    },
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - metrics = [
+                              - [
+                                  - "AWS/ApplicationELB",
+                                  - "HealthyHostCount",
+                                  - "LoadBalancer",
+                                  - "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b",
+                                  - "TargetGroup",
+                                  - "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c",
+                                ],
+                              - [
+                                  - "AWS/ApplicationELB",
+                                  - "UnHealthyHostCount",
+                                  - "LoadBalancer",
+                                  - "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b",
+                                  - "TargetGroup",
+                                  - "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c",
+                                ],
+                            ]
+                          - period  = 60
+                          - region  = "us-east-1"
+                          - stat    = "Maximum"
+                          - title   = "Salud de destinos"
+                        }
+                      - type       = "metric"
+                      - width      = 12
+                      - x          = 0
+                      - y          = 9
+                    },
+                  - {
+                      - height     = 6
+                      - properties = {
+                          - metrics = [
+                              - [
+                                  - "AWS/ApplicationELB",
+                                  - "RequestCount",
+                                  - "LoadBalancer",
+                                  - "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b",
+                                  - "TargetGroup",
+                                  - "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c",
+                                ],
+                              - [
+                                  - "AWS/ApplicationELB",
+                                  - "HTTPCode_Target_5XX_Count",
+                                  - "LoadBalancer",
+                                  - "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b",
+                                  - "TargetGroup",
+                                  - "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c",
+                                ],
+                              - [
+                                  - "AWS/ApplicationELB",
+                                  - "HTTPCode_ELB_5XX_Count",
+                                  - "LoadBalancer",
+                                  - "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b",
+                                ],
+                            ]
+                          - period  = 60
+                          - region  = "us-east-1"
+                          - stat    = "Sum"
+                          - title   = "Solicitudes y errores 5XX (suma por minuto; sin datos no es cero)"
+                        }
+                      - type       = "metric"
+                      - width      = 24
+                      - x          = 0
+                      - y          = 15
+                    },
+                  - {
+                      - height     = 3
+                      - properties = {
+                          - alarms = [
+                              - "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:na-u3-c50-a008-unhealthy-target",
+                            ]
+                          - title  = "Detección informativa de destinos"
+                        }
+                      - type       = "alarm"
+                      - width      = 12
+                      - x          = 12
+                      - y          = 9
+                    },
+                  - {
+                      - height     = 3
+                      - properties = {
+                          - markdown = <<-EOT
+                                [Actividades ASG y acciones reales](https://us-east-1.console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=na-u3-c50-a008-aws-asg;view=activity)
+                                Las alarmas de target tracking se administran por el servicio. Conservar además DescribeScalingActivities, policy/alarms y HTTP con UTC/trial_id fuera de la instancia afectada.
+                            EOT
+                        }
+                      - type       = "text"
+                      - width      = 12
+                      - x          = 12
+                      - y          = 12
+                    },
+                ]
+            }
+        ) -> null
+      - dashboard_name = "na-u3-c50-a008-operations" -> null
+      - id             = "na-u3-c50-a008-operations" -> null
+      - region         = "us-east-1" -> null
+    }
+
+  # module.infrastructure.aws_cloudwatch_metric_alarm.unhealthy will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "unhealthy" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [] -> null
+      - alarm_description                     = "Informativa: salud ELB/ASG controla reemplazo. Sin datos no implica salud." -> null
+      - alarm_name                            = "na-u3-c50-a008-unhealthy-target" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:na-u3-c50-a008-unhealthy-target" -> null
+      - comparison_operator                   = "GreaterThanOrEqualToThreshold" -> null
+      - datapoints_to_alarm                   = 2 -> null
+      - dimensions                            = {
+          - "LoadBalancer" = "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b"
+          - "TargetGroup"  = "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+        } -> null
+      - evaluation_interval                   = 0 -> null
+      - evaluation_periods                    = 2 -> null
+      - id                                    = "na-u3-c50-a008-unhealthy-target" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "UnHealthyHostCount" -> null
+      - namespace                             = "AWS/ApplicationELB" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 60 -> null
+      - region                                = "us-east-1" -> null
+      - statistic                             = "Maximum" -> null
+      - tags                                  = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                              = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - threshold                             = 1 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.infrastructure.aws_internet_gateway.portal will be destroyed
+  - resource "aws_internet_gateway" "portal" {
+      - arn      = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:internet-gateway/igw-0a79b587c1a34bc75" -> null
+      - id       = "igw-0a79b587c1a34bc75" -> null
+      - owner_id = "<ACCOUNT_ID>" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name"      = "na-u3-c50-a008-aws-igw"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all = {
+          - "Name"      = "na-u3-c50-a008-aws-igw"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - vpc_id   = "vpc-057751fa973aadd14" -> null
+    }
+
+  # module.infrastructure.aws_launch_template.portal will be destroyed
+  - resource "aws_launch_template" "portal" {
+      - arn                                  = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:launch-template/lt-02504fe180940d307" -> null
+      - default_version                      = 1 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - id                                   = "lt-02504fe180940d307" -> null
+      - image_id                             = "ami-0f3cf53976cd62294" -> null
+      - instance_type                        = "t3.micro" -> null
+      - latest_version                       = 2 -> null
+      - name                                 = "na-u3-c50-a008-aws-20261206202845857500000001" -> null
+      - name_prefix                          = "na-u3-c50-a008-aws-" -> null
+      - region                               = "us-east-1" -> null
+      - security_group_names                 = [] -> null
+      - tags                                 = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                             = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - update_default_version               = false -> null
+      - user_data                            = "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" -> null
+      - vpc_security_group_ids               = [] -> null
+        # (6 unchanged attributes hidden)
+
+      - block_device_mappings {
+          - device_name  = "/dev/sda1" -> null
+            # (2 unchanged attributes hidden)
+
+          - ebs {
+              - delete_on_termination      = "true" -> null
+              - encrypted                  = "true" -> null
+              - iops                       = 0 -> null
+              - throughput                 = 0 -> null
+              - volume_initialization_rate = 0 -> null
+              - volume_size                = 8 -> null
+              - volume_type                = "gp3" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - iam_instance_profile {
+          - name = "LabInstanceProfile" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - monitoring {
+          - enabled = true -> null
+        }
+
+      - network_interfaces {
+          - associate_public_ip_address  = "true" -> null
+          - delete_on_termination        = "true" -> null
+          - device_index                 = 0 -> null
+          - ipv4_address_count           = 0 -> null
+          - ipv4_addresses               = [] -> null
+          - ipv4_prefix_count            = 0 -> null
+          - ipv4_prefixes                = [] -> null
+          - ipv6_address_count           = 0 -> null
+          - ipv6_addresses               = [] -> null
+          - ipv6_prefix_count            = 0 -> null
+          - ipv6_prefixes                = [] -> null
+          - network_card_index           = 0 -> null
+          - security_groups              = [
+              - "sg-08068faf7e19f8fda",
+            ] -> null
+            # (7 unchanged attributes hidden)
+        }
+
+      - tag_specifications {
+          - resource_type = "instance" -> null
+          - tags          = {
+              - "Name"      = "na-u3-c50-a008-aws-portal"
+              - "alumno"    = "a008"
+              - "curso"     = "c50"
+              - "fase"      = "U3"
+              - "proveedor" = "aws"
+              - "proyecto"  = "NexoAndes"
+            } -> null
+        }
+      - tag_specifications {
+          - resource_type = "network-interface" -> null
+          - tags          = {
+              - "Name"      = "na-u3-c50-a008-aws-portal"
+              - "alumno"    = "a008"
+              - "curso"     = "c50"
+              - "fase"      = "U3"
+              - "proveedor" = "aws"
+              - "proyecto"  = "NexoAndes"
+            } -> null
+        }
+      - tag_specifications {
+          - resource_type = "volume" -> null
+          - tags          = {
+              - "Name"      = "na-u3-c50-a008-aws-portal"
+              - "alumno"    = "a008"
+              - "curso"     = "c50"
+              - "fase"      = "U3"
+              - "proveedor" = "aws"
+              - "proyecto"  = "NexoAndes"
+            } -> null
+        }
+    }
+
+  # module.infrastructure.aws_lb.portal will be destroyed
+  - resource "aws_lb" "portal" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b" -> null
+      - arn_suffix                                                   = "app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "na-u3-c50-a008-aws-alb-1924410065.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "na-u3-c50-a008-aws-alb" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "us-east-1" -> null
+      - security_groups                                              = [
+          - "sg-0200d49117978da9d",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-05f0f3f14a0d32df0",
+          - "subnet-0c9d4c56c05319231",
+        ] -> null
+      - tags                                                         = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                                                     = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - vpc_id                                                       = "vpc-057751fa973aadd14" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-05f0f3f14a0d32df0" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0c9d4c56c05319231" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # module.infrastructure.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b/84ce2956b191570a" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:listener/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b/84ce2956b191570a" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - region                                                              = "us-east-1" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                                                            = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.infrastructure.aws_lb_target_group.portal will be destroyed
+  - resource "aws_lb_target_group" "portal" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c" -> null
+      - arn_suffix                         = "targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c" -> null
+      - deregistration_delay               = "30" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "na-u3-c50-a008-aws-tg" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "us-east-1" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                           = {
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-057751fa973aadd14" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # module.infrastructure.aws_route.internet will be destroyed
+  - resource "aws_route" "internet" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0a79b587c1a34bc75" -> null
+      - id                          = "r-rtb-00ce4309d9f8732b01080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-00ce4309d9f8732b0" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # module.infrastructure.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:route-table/rtb-00ce4309d9f8732b0" -> null
+      - id               = "rtb-00ce4309d9f8732b0" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0a79b587c1a34bc75"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name"      = "na-u3-c50-a008-aws-public"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all         = {
+          - "Name"      = "na-u3-c50-a008-aws-public"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - vpc_id           = "vpc-057751fa973aadd14" -> null
+    }
+
+  # module.infrastructure.aws_route_table_association.public["0"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0cf14597f7fb3d898" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-00ce4309d9f8732b0" -> null
+      - subnet_id      = "subnet-0c9d4c56c05319231" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.infrastructure.aws_route_table_association.public["1"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-04b6de7a146ecbeda" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-00ce4309d9f8732b0" -> null
+      - subnet_id      = "subnet-05f0f3f14a0d32df0" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.infrastructure.aws_s3_bucket_ownership_controls.coordination will be destroyed
+  - resource "aws_s3_bucket_ownership_controls" "coordination" {
+      - bucket = "na-u3-c50-a008-control-ff18f2" -> null
+      - id     = "na-u3-c50-a008-control-ff18f2" -> null
+      - region = "us-east-1" -> null
+
+      - rule {
+          - object_ownership = "BucketOwnerEnforced" -> null
+        }
+    }
+
+  # module.infrastructure.aws_s3_bucket_policy.coordination will be destroyed
+  - resource "aws_s3_bucket_policy" "coordination" {
+      - bucket = "na-u3-c50-a008-control-ff18f2" -> null
+      - id     = "na-u3-c50-a008-control-ff18f2" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::na-u3-c50-a008-control-ff18f2",
+                          - "arn:aws:s3:::na-u3-c50-a008-control-ff18f2/*",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region = "us-east-1" -> null
+    }
+
+  # module.infrastructure.aws_s3_bucket_public_access_block.coordination will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "coordination" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "na-u3-c50-a008-control-ff18f2" -> null
+      - id                      = "na-u3-c50-a008-control-ff18f2" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.infrastructure.aws_s3_bucket_server_side_encryption_configuration.coordination will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "coordination" {
+      - bucket                = "na-u3-c50-a008-control-ff18f2" -> null
+      - id                    = "na-u3-c50-a008-control-ff18f2" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [
+              - "SSE-C",
+            ] -> null
+          - bucket_key_enabled       = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.infrastructure.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group/sg-0200d49117978da9d" -> null
+      - description            = "HTTP desde origenes autorizados hacia ALB" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "ALB hacia destinos HTTP"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-08068faf7e19f8fda",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - id                     = "sg-0200d49117978da9d" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "<OPERATOR_IP>/32",
+                ]
+              - description      = "HTTP autorizado"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "na-u3-c50-a008-aws-alb-20261206192552692800000003" -> null
+      - name_prefix            = "na-u3-c50-a008-aws-alb-" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name"      = "na-u3-c50-a008-aws-alb"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all               = {
+          - "Name"      = "na-u3-c50-a008-aws-alb"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - vpc_id                 = "vpc-057751fa973aadd14" -> null
+    }
+
+  # module.infrastructure.aws_security_group.ec2 will be destroyed
+  - resource "aws_security_group" "ec2" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group/sg-08068faf7e19f8fda" -> null
+      - description            = "Portal solo desde ALB, sin SSH" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Repositorios autorizados de la imagen por HTTP/HTTPS"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Repositorios autorizados de la imagen por HTTP/HTTPS"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - id                     = "sg-08068faf7e19f8fda" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Aplicacion y health check solo desde ALB"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0200d49117978da9d",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "na-u3-c50-a008-aws-ec2-20261206192552689400000002" -> null
+      - name_prefix            = "na-u3-c50-a008-aws-ec2-" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name"      = "na-u3-c50-a008-aws-ec2"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all               = {
+          - "Name"      = "na-u3-c50-a008-aws-ec2"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - vpc_id                 = "vpc-057751fa973aadd14" -> null
+    }
+
+  # module.infrastructure.aws_subnet.public["0"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:subnet/subnet-0c9d4c56c05319231" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.8.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0c9d4c56c05319231" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name"      = "na-u3-c50-a008-aws-public-0"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                                       = {
+          - "Name"      = "na-u3-c50-a008-aws-public-0"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - vpc_id                                         = "vpc-057751fa973aadd14" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.infrastructure.aws_subnet.public["1"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:subnet/subnet-05f0f3f14a0d32df0" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.8.20.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-05f0f3f14a0d32df0" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name"      = "na-u3-c50-a008-aws-public-1"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                                       = {
+          - "Name"      = "na-u3-c50-a008-aws-public-1"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - vpc_id                                         = "vpc-057751fa973aadd14" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.infrastructure.aws_vpc.portal will be destroyed
+  - resource "aws_vpc" "portal" {
+      - arn                                  = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:vpc/vpc-057751fa973aadd14" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.8.0.0/16" -> null
+      - default_network_acl_id               = "acl-0bf5d1523ee1dc4c2" -> null
+      - default_route_table_id               = "rtb-0c14ddaf66c632fc9" -> null
+      - default_security_group_id            = "sg-06fc263814b80aa90" -> null
+      - dhcp_options_id                      = "dopt-0ba5ec39e3e4efbba" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-057751fa973aadd14" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0c14ddaf66c632fc9" -> null
+      - owner_id                             = "<ACCOUNT_ID>" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name"      = "na-u3-c50-a008-aws-vpc"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+      - tags_all                             = {
+          - "Name"      = "na-u3-c50-a008-aws-vpc"
+          - "alumno"    = "a008"
+          - "curso"     = "c50"
+          - "fase"      = "U3"
+          - "proveedor" = "aws"
+          - "proyecto"  = "NexoAndes"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.infrastructure.aws_vpc_security_group_egress_rule.alb_portal will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_portal" {
+      - arn                          = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group-rule/sgr-04893c6aa4ea737eb" -> null
+      - description                  = "ALB hacia destinos HTTP" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-04893c6aa4ea737eb" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-08068faf7e19f8fda" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0200d49117978da9d" -> null
+      - security_group_rule_id       = "sgr-04893c6aa4ea737eb" -> null
+      - tags_all                     = {} -> null
+      - to_port                      = 80 -> null
+    }
+
+  # module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["443"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bootstrap" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group-rule/sgr-060e765ea007876c5" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Repositorios autorizados de la imagen por HTTP/HTTPS" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-060e765ea007876c5" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-08068faf7e19f8fda" -> null
+      - security_group_rule_id = "sgr-060e765ea007876c5" -> null
+      - tags_all               = {} -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.infrastructure.aws_vpc_security_group_egress_rule.bootstrap["80"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bootstrap" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group-rule/sgr-0c87eea4e58e593d2" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Repositorios autorizados de la imagen por HTTP/HTTPS" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0c87eea4e58e593d2" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-08068faf7e19f8fda" -> null
+      - security_group_rule_id = "sgr-0c87eea4e58e593d2" -> null
+      - tags_all               = {} -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.infrastructure.aws_vpc_security_group_ingress_rule.alb_http["<OPERATOR_IP>/32"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group-rule/sgr-03e53228699022b96" -> null
+      - cidr_ipv4              = "<OPERATOR_IP>/32" -> null
+      - description            = "HTTP autorizado" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-03e53228699022b96" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0200d49117978da9d" -> null
+      - security_group_rule_id = "sgr-03e53228699022b96" -> null
+      - tags_all               = {} -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.infrastructure.aws_vpc_security_group_ingress_rule.portal_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "portal_http" {
+      - arn                          = "arn:aws:ec2:us-east-1:<ACCOUNT_ID>:security-group-rule/sgr-00546e626205d04c7" -> null
+      - description                  = "Aplicacion y health check solo desde ALB" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-00546e626205d04c7" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0200d49117978da9d" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-08068faf7e19f8fda" -> null
+      - security_group_rule_id       = "sgr-00546e626205d04c7" -> null
+      - tags_all                     = {} -> null
+      - to_port                      = 80 -> null
+    }
+
+Plan: 0 to add, 0 to change, 27 to destroy.
+
+Changes to Outputs:
+  - bootstrap    = {
+      - app_version      = "v1"
+      - build            = "3940e960d461c7e7e1c2bc9b0e1bf27cc92687ce"
+      - compressed_bytes = 12714
+      - rendered_sha256  = "3cf378b4e83a6a5a9efc3932059a6a8789c3d6d12f48756ffa6fef7d2d9b8d59"
+      - template_sha256  = "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6"
+    } -> null
+  - context      = {
+      - course_basis = "c50 equivalencia asumida"
+      - stage        = "portal"
+      - state_bucket = "nexoandes-tfstate-est8-1793333880"
+      - state_key    = "u3/c50/a008/aws/terraform.tfstate"
+    } -> null
+  - controller   = {
+      - desired_capacity_owner            = "ASG_policy_after_creation"
+      - enabled                           = true
+      - initial                           = 2
+      - instance_refresh                  = false
+      - kind                              = "ASG_target_tracking_and_ELB_health"
+      - maximum                           = 3
+      - minimum                           = 2
+      - observed_state                    = null
+      - planned_inventory_upper_bound     = 5
+      - policy_arn                        = "arn:aws:autoscaling:us-east-1:<ACCOUNT_ID>:scalingPolicy:59288e33-82c5-4296-b5e5-0f40e4c982c9:autoScalingGroupName/na-u3-c50-a008-aws-asg:policyName/na-u3-c50-a008-cpu-target"
+      - reserve                           = 2
+      - service_linked_role_passed_to_api = false
+      - service_linked_role_verified      = "arn:aws:iam::<ACCOUNT_ID>:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+    } -> null
+  - coordination = {
+      - bucket                     = "na-u3-c50-a008-control-ff18f2"
+      - bucket_created_by          = "pipeline CLI after approval (SCP denies GetBucketObjectLockConfiguration)"
+      - operator_key               = "na-u3-c50-a008/control/operator.json"
+      - prefix                     = "na-u3-c50-a008/control"
+      - token_managed_by_terraform = false
+    } -> null
+  - endpoint     = {
+      - dns_name = "na-u3-c50-a008-aws-alb-1924410065.us-east-1.elb.amazonaws.com"
+      - url      = "http://na-u3-c50-a008-aws-alb-1924410065.us-east-1.elb.amazonaws.com"
+    } -> null
+  - ids          = {
+      - alb_arn            = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:loadbalancer/app/na-u3-c50-a008-aws-alb/f4da2f65bde01b6b"
+      - asg_name           = "na-u3-c50-a008-aws-asg"
+      - launch_template_id = "lt-02504fe180940d307"
+      - subnet_ids         = [
+          - "subnet-0c9d4c56c05319231",
+          - "subnet-05f0f3f14a0d32df0",
+        ]
+      - target_group_arn   = "arn:aws:elasticloadbalancing:us-east-1:<ACCOUNT_ID>:targetgroup/na-u3-c50-a008-aws-tg/2115d7181f6e253c"
+      - vpc_id             = "vpc-057751fa973aadd14"
+    } -> null
+

@@ -27,7 +27,7 @@ variables {
 run "independent_root_dependencies" {
   command = plan
   assert {
-    condition     = output.context.state_key == "u3/c50/a008/aws/terraform.tfstate" && output.context.state_bucket != output.coordination.bucket && !output.controller.enabled && output.bootstrap.template_sha256 == "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf"
+    condition     = output.context.state_key == "u3/c50/a008/aws/terraform.tfstate" && output.context.state_bucket != output.coordination.bucket && !output.controller.enabled && output.bootstrap.template_sha256 == "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6"
     error_message = "Contexto/state U3 independiente y plantilla intacta."
   }
 }

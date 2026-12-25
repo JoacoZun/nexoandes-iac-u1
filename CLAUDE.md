@@ -9,7 +9,7 @@ Uso de IA declarado en la ficha U3 (Claude, Anthropic).
 - `terraform apply/destroy/import/state` y cualquier operación AWS de escritura.
 - Iniciar ensayos de carga o falla en el Portal.
 - Modificar U1 (raíz, `modules/`) o U2 (`u2/`).
-- Modificar `u3/templates/user_data_u3.sh.tpl` (SHA-256 `16cd0b5c…082fcf`) o `u3/templates/README_U3.md`.
+- Modificar `u3/templates/user_data_u3.sh.tpl` (SHA-256 `afff06ef…f4b1e6`) o `u3/templates/README_U3.md`.
 
 ## Siempre
 - No inventar evidencia, resultados HTTP, actividad ASG, métricas, permisos ni autorización docente.

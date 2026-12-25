@@ -14,7 +14,7 @@ LB = "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/na-u3
 
 
 def body(instance="i-00000000000000001", functional=True):
-    return json.dumps({"functional": functional, "app_version": "v1", "build": "b" * 40, "package_version": "0.1.1",
+    return json.dumps({"functional": functional, "app_version": "v1", "build": "b" * 40, "package_version": "0.1.2",
                        "identity": {"instanceId": instance, "availabilityZone": "us-east-1a", "privateIp": "10.8.10.5",
                                     "accountId": "123456789012", "region": "us-east-1"}}).encode()
 

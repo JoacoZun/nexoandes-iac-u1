@@ -17,7 +17,7 @@ ALLOWED_RESOURCES = {
     "aws_vpc", "aws_subnet", "aws_internet_gateway", "aws_route_table", "aws_route", "aws_route_table_association",
     "aws_security_group", "aws_vpc_security_group_ingress_rule", "aws_vpc_security_group_egress_rule",
     "aws_lb", "aws_lb_target_group", "aws_lb_listener", "aws_launch_template", "aws_autoscaling_group", "aws_autoscaling_policy",
-    "aws_s3_bucket", "aws_s3_bucket_public_access_block", "aws_s3_bucket_ownership_controls", "aws_s3_bucket_server_side_encryption_configuration", "aws_s3_bucket_policy",
+    "aws_s3_bucket_public_access_block", "aws_s3_bucket_ownership_controls", "aws_s3_bucket_server_side_encryption_configuration", "aws_s3_bucket_policy",
     "aws_cloudwatch_metric_alarm", "aws_cloudwatch_dashboard",
 }
 
@@ -142,7 +142,7 @@ def audit(root_name, base=BASE):
             count += 1
     require(count == 8, "Expected eight audited AWS runs")
     template = base / "templates/user_data_u3.sh.tpl"
-    require(hashlib.sha256(template.read_bytes()).hexdigest() == "16cd0b5c12f478ff015cf5add131764f93890449fee72a26d8cd3e2efe082fcf", "Official template changed")
+    require(hashlib.sha256(template.read_bytes()).hexdigest() == "afff06ef9956693922e8b3ea052be8a99bb3b6cdc8dbcde83f90b1259bf4b1e6", "Official template changed")
     if provider:
         lock = load(folder / ".terraform.lock.hcl")
         expected = "registry.terraform.io/hashicorp/" + provider

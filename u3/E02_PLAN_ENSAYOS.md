@@ -129,15 +129,28 @@ Contingencia:
 - Solo con autorización docente se ejecuta una intervención manual, que se registra como **contingencia** y no como remediación automática.
 - No se borra el marcador de falla.
 
+## 5 bis. Cambios del paquete docente 0.1.2 que afectan a los ensayos
+
+| Cambio 0.1.2 | Efecto en el plan |
+|---|---|
+| Permisos del venv corregidos (`chgrp`/`chmod g+rX`) | Evita `203/EXEC`; el servicio puede arrancar como `nexoandes` |
+| El bootstrap espera `/health` 200 local (30 s) y `systemctl is-active` | Si el Portal no arranca, cloud-init falla: se diagnostica antes de la base |
+| Rechazo si miembros del ASG ≠ capacidad deseada; falla exige ≥ 2 miembros | Con 2/2/3 se cumple en la base; no iniciar durante transiciones |
+| Carga detecta salida prematura de procesos (`worker_exited_early`) | Se registra como causa de fin, no como fin normal |
+| Cierre de falla exige que la instancia afectada ya no figure en el ASG **ni en el Target Group** | Esperar el drenaje (30 s) y la desregistración antes de `CIERRE VERIFICADO` |
+
+Versión efectiva: se comprueba en cada EC2 con `package_version = "0.1.2"` en `/api/check`
+(observador) y la versión del Launch Template en el ASG.
+
 ## 6. Observación y registro
 
 | Elemento | Valor |
 |---|---|
 | Observador | `u3/scripts/observer.py` en el equipo del operador (independiente de las EC2) |
-| HTTP | `GET /api/check` por el DNS del ALB cada 5 s, timeout 4 s; registra estado, latencia, error, identidad, `functional`, versión y build |
-| Proveedor | ASG, Target Health, actividades, alarmas e inventario en 2 regiones cada 20 s; métricas 60 s (ventana 20 min) |
+| HTTP | `GET /api/check` por el DNS del ALB cada 2 s, timeout 4 s; registra estado, latencia, error, identidad, `functional`, versión y build |
+| Proveedor | ASG, Target Health, actividades, alarmas e inventario en 2 regiones (ASG, destinos, actividades y alarmas cada 10 s; inventario cada 60 s); métricas 60 s (ventana 20 min) |
 | Ventanas | Previa ≥ 5 min; posterior ≥ 5 min tras la estabilidad |
-| Tolerancia de cobertura | Huecos > 15 s se listan; cobertura ≥ 95 % de las muestras esperadas |
+| Tolerancia de cobertura | Huecos > 10 s se listan; cobertura ≥ 95 % de las muestras esperadas |
 | Fuentes del panel | CloudWatch (periodo nativo 60 s); se registra la hora de cada datapoint |
 | Correlación | commit → ejecución de GitHub Actions → recursos → `trial_id` → UTC → actividad ASG → resultado |
 | Archivos | `u3/local/observations/<label>-<UTC>/` (http, aws, metrics, notes JSONL + summary) |

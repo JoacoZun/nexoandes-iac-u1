@@ -119,7 +119,7 @@ class AwsCli:
         return json.loads(result.stdout or "{}")
 
 
-def aws_snapshot(aws, asg_name):
+def aws_snapshot(aws, asg_name, include_inventory=True):
     """Una consulta independiente del estado del proveedor. Errores se registran, no se ocultan."""
     snap = {"queried_utc": utc(), "errors": {}}
     try:
@@ -162,6 +162,8 @@ def aws_snapshot(aws, asg_name):
                            "actions": len(a.get("AlarmActions", []))} for a in alarms]
     except Exception as exc:
         snap["errors"]["alarms"] = str(exc)
+    if not include_inventory:
+        return snap
     inventory = []
     for region in REGIONS:
         try:
@@ -410,7 +412,8 @@ def watch(args):
     def aws_loop():
         n, start = 0, time.monotonic()
         while not stop.is_set():
-            snap = aws_snapshot(aws, args.asg)
+            # Inventario de ambas regiones cada 60 s; ASG, destinos, actividades y alarmas en cada ciclo.
+            snap = aws_snapshot(aws, args.asg, include_inventory=(n % max(1, round(60 / args.aws_interval)) == 0))
             asg = snap.get("asg") or {}
             shared["ids"] = [i["id"] for i in asg.get("instances", [])]
             if asg.get("target_group_arns") and not shared["tg"]:
@@ -436,7 +439,9 @@ def watch(args):
     for t in threads:
         t.start()
     deadline = time.monotonic() + args.minutes * 60
-    print(f"Observando -> {folder}\nNota + Enter para marcar con UTC. Ctrl+C para terminar. Fin automático en {args.minutes} min.", flush=True)
+    print(f"Observando -> {folder}\nNota + Enter para marcar con UTC. Escribe FIN + Enter (o Ctrl+C dos veces) para terminar.\n"
+          f"Para copiar texto en Git Bash selecciónalo con el mouse: Ctrl+C NO copia. Fin automático en {args.minutes} min.", flush=True)
+    user_stop = threading.Event()
     writers["notes"].write({"utc": utc(), "note": "observer_started"})
 
     def notes_loop():
@@ -450,13 +455,22 @@ def watch(args):
             if line.strip():
                 writers["notes"].write({"utc": utc(), "note": line.strip()})
                 print(f"  marcado {utc()}: {line.strip()}", flush=True)
+                if line.strip().upper() == "FIN":
+                    user_stop.set()
+                    return
 
     threading.Thread(target=notes_loop, daemon=True).start()
-    try:
-        while time.monotonic() < deadline:
+    last_interrupt = 0.0
+    while time.monotonic() < deadline and not user_stop.is_set():
+        try:
             time.sleep(1)
-    except KeyboardInterrupt:
-        pass
+        except KeyboardInterrupt:
+            now = time.monotonic()
+            if now - last_interrupt < 5:
+                break
+            last_interrupt = now
+            writers["notes"].write({"utc": utc(), "note": "ctrl_c_ignored_once"})
+            print("\n  Ctrl+C detectado: la observación SIGUE. Para terminar, Ctrl+C otra vez antes de 5 s o escribe FIN.", flush=True)
     writers["notes"].write({"utc": utc(), "note": "observer_stopping"})
     stop.set()
     for t in threads:
@@ -502,10 +516,11 @@ def main(argv=None):
         p.add_argument("--profile", default=os.environ.get("AWS_PROFILE", "nexoandes-u2"))
         p.add_argument("--timeout", type=float, default=4.0)
         if name == "watch":
-            p.add_argument("--http-interval", type=float, default=5.0)
-            p.add_argument("--aws-interval", type=float, default=20.0)
+            # Cadencia alineada con la referencia docente (watch-portal 2 s, watch-capacity 10 s).
+            p.add_argument("--http-interval", type=float, default=2.0)
+            p.add_argument("--aws-interval", type=float, default=10.0)
             p.add_argument("--metrics-interval", type=float, default=60.0)
-            p.add_argument("--gap-tolerance", type=float, default=15.0)
+            p.add_argument("--gap-tolerance", type=float, default=10.0)
             p.add_argument("--minutes", type=float, default=60.0)
         else:
             p.add_argument("--samples", type=int, default=6)

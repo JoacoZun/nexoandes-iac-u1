@@ -32,12 +32,10 @@ done
 run instance-profile aws iam get-instance-profile --instance-profile-name LabInstanceProfile --region "$REGION"
 run slr-autoscaling  aws iam get-role --role-name AWSServiceRoleForAutoScaling --region "$REGION" --query 'Role.Arn'
 run slr-elb          aws iam get-role --role-name AWSServiceRoleForElasticLoadBalancing --region "$REGION" --query 'Role.Arn'
-run ami-ubuntu2404   aws ssm get-parameter --region "$REGION" --name /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id --query 'Parameter.Value'
-AMI="$(tr -d '"\r\n ' < "$OUT/ami-ubuntu2404.json" 2>/dev/null)"
-if [ -n "$AMI" ]; then
-  run ami-detail     aws ec2 describe-images --region "$REGION" --image-ids "$AMI" \
-                       --query 'Images[0].{id:ImageId,name:Name,arch:Architecture,root:RootDeviceName,size:BlockDeviceMappings[0].Ebs.VolumeSize,state:State}'
-fi
+# AMI Canonical (owner 099720109477) Ubuntu 24.04 x86_64 más reciente; la ruta SSM no existe en esta cuenta.
+run ami-ubuntu2404   aws ec2 describe-images --region "$REGION" --owners 099720109477 \
+                       --filters "Name=name,Values=ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*" Name=state,Values=available \
+                       --query 'sort_by(Images,&CreationDate)[-1].{id:ImageId,name:Name,arch:Architecture,root:RootDeviceName,size:BlockDeviceMappings[0].Ebs.VolumeSize}'
 run az               aws ec2 describe-availability-zones --region "$REGION" --query 'AvailabilityZones[?State==`available`].ZoneName'
 run t3-credits       aws ec2 get-default-credit-specification --region "$REGION" --instance-family t3
 run t3micro          aws ec2 describe-instance-types --region "$REGION" --instance-types t3.micro --query 'InstanceTypes[0].{vcpu:VCpuInfo.DefaultVCpus,mem:MemoryInfo.SizeInMiB,arch:ProcessorInfo.SupportedArchitectures}'
