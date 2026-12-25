@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=LR; fontname="Arial"; node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#FFFFFF"]; edge [fontname="Arial", fontsize=9];
+  label="Examen Transversal a008 · c50 · X=8 — cambio real hacia et (IDs del entorno, 2026-12-25 UTC)"; labelloc=t; fontsize=13;
+  subgraph cluster_ctl { label="Control (GitHub, repo JoacoZun/nexoandes-iac-u1)"; style="rounded"; color="#7F7F7F";
+    pr [label="PR #6–#10 → main\nfmt · validate · test · TFLint · Checkov\n44 pruebas Python"];
+    pipe [label="U3 authorized staged deployment\nplan privado + SHA-256 → aprobación\nnexoandes-u3-approved → apply\nrun #15 · commit 58cfcab", fillcolor="#E8F0FB"];
+    pr -> pipe;
+  }
+  subgraph cluster_state { label="Estado protegido (heredado)"; style="rounded"; color="#7F7F7F";
+    tf [label="S3 nexoandes-tfstate-est8-1793333880\nkey u3/c50/a008/aws/terraform.tfstate\nuse_lockfile"];
+    coord [label="S3 na-u3-c50-a008-control-ff18f2\noperator.json (SSE) · retirado en run #17"];
+  }
+  subgraph cluster_aws { label="AWS us-east-1 — root u3/aws (operativo)"; style="rounded"; color="#1F4E79";
+    alb [label="ALB na-u3-c50-a008-aws-alb (heredado)\nendpoint estable …-1682746496.us-east-1.elb.amazonaws.com\nTG único, health /health", fillcolor="#FFF2CC"];
+    lt [label="Launch Template lt-0755f1d46f5c14f3c\nv1 = U3 0.1.2 (recuperable)\nv4 = ET 1.0.0 envoltorio (et)"];
+    old [label="ASG na-u3-c50-a008-aws-asg (v1)\ni-01a884c6d18b2f404 · i-0c2fa4cdc283aa5e9\nretirado tras 2 destinos et sanos", fillcolor="#F2F2F2"];
+    failed [label="ASG …-asg-et (INC-ET-002)\nsin destinos sanos · capacidad 0\nretirado en run #15", fillcolor="#FBE5D6"];
+    new [label="ASG na-u3-c50-a008-aws-asg-et2 (nuevo)\nmín 2 · máx 3 · salud ELB · gracia 420 s\napply: i-00100ff14ddf6ce97 · i-0dac88f0971925bf1\ntras expiración de sesión: i-0be6f9865ef768f80 · i-068fc1b15226f52b5\nfalla: A i-068fc1b15226f52b5 → B i-06e4718d4a844d156\ndemanda: + i-0a7e2faef71174355", fillcolor="#E2F0D9"];
+    pol [label="Target tracking CPU media 40 %\nalarmas AWS alta 3×60 s · baja 15×60 s\n2→3 20:49:01 · 3→2 21:08:44"];
+    obs [label="Observador independiente\n/api/check 2 s · timeout 4 s\nASG/TG/actividades 10–15 s"];
+    alb -> old [style=dashed, label="hasta 20:08"]; alb -> new [label="desde 20:07"];
+    lt -> new [label="v4"]; lt -> old [label="v1", style=dashed];
+    pol -> new; obs -> alb [label="HTTP"];
+  }
+  subgraph cluster_az { label="Azure — definición U2 conservada (solo código, sin despliegue)"; style="rounded,dashed"; color="#7F7F7F";
+    az [label="u2/azure · azurerm · versión v1\nroot, state y workflow propios", fillcolor="#F2F2F2"];
+  }
+  pipe -> tf [label="state + lock"]; pipe -> lt; pipe -> new [label="create_before_destroy"]; pipe -> coord;
+}

@@ -1,0 +1,482 @@
+{
+  "label": "base-et-01",
+  "commit": "06dff8a4b824647939017c8cf1176a9205d31ce3",
+  "aws": {
+    "queried_utc": "2026-12-25T17:48:31.132Z",
+    "errors": {},
+    "asg": {
+      "desired": 2,
+      "min": 2,
+      "max": 3,
+      "health_check_type": "ELB",
+      "grace_seconds": 420,
+      "default_instance_warmup": 300,
+      "target_group_arns": [
+        "arn:aws:elasticloadbalancing:us-east-1:<cuenta>:targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+      ],
+      "instances": [
+        {
+          "id": "i-01a884c6d18b2f404",
+          "lifecycle": "InService",
+          "health": "Healthy",
+          "az": "us-east-1a",
+          "lt_version": "1"
+        },
+        {
+          "id": "i-0c2fa4cdc283aa5e9",
+          "lifecycle": "InService",
+          "health": "Healthy",
+          "az": "us-east-1b",
+          "lt_version": "1"
+        }
+      ]
+    },
+    "targets": [
+      {
+        "id": "i-01a884c6d18b2f404",
+        "state": "healthy",
+        "reason": null,
+        "description": null
+      },
+      {
+        "id": "i-0c2fa4cdc283aa5e9",
+        "state": "healthy",
+        "reason": null,
+        "description": null
+      }
+    ],
+    "activities": [
+      {
+        "id": "8bf68ab9-3a5e-1721-dffa-9fdb5ed91120",
+        "start": "2026-12-25T17:45:15.909000+00:00",
+        "end": null,
+        "status": "WaitingForInstanceWarmup",
+        "progress": 90,
+        "description": "Launching a new EC2 instance: i-01a884c6d18b2f404",
+        "cause": "At 2026-12-25T17:45:10Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-25T17:45:13Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "4f368ab9-3a5a-1798-1ca8-5c738e704ada",
+        "start": "2026-12-25T17:45:15.653000+00:00",
+        "end": null,
+        "status": "WaitingForInstanceWarmup",
+        "progress": 90,
+        "description": "Launching a new EC2 instance: i-0c2fa4cdc283aa5e9",
+        "cause": "At 2026-12-25T17:45:10Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-25T17:45:13Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      }
+    ],
+    "alarms": [
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmHigh-cef34e9b-0c78-491e-b2d4-1ca22e12c3d8",
+        "state": "INSUFFICIENT_DATA",
+        "updated": "2026-12-25T14:46:45.920000-03:00",
+        "reason": "Unchecked: Initial alarm creation",
+        "metric": "CPUUtilization",
+        "period": 60,
+        "evaluation_periods": 3,
+        "datapoints_to_alarm": null,
+        "threshold": 25.0,
+        "comparison": "GreaterThanThreshold",
+        "actions": 1
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmLow-db484686-5cfc-46b2-b6e0-d79118bee58b",
+        "state": "INSUFFICIENT_DATA",
+        "updated": "2026-12-25T14:46:45.982000-03:00",
+        "reason": "Unchecked: Initial alarm creation",
+        "metric": "CPUUtilization",
+        "period": 60,
+        "evaluation_periods": 15,
+        "datapoints_to_alarm": null,
+        "threshold": 22.5,
+        "comparison": "LessThanThreshold",
+        "actions": 1
+      },
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "INSUFFICIENT_DATA",
+        "updated": "2026-12-25T14:33:47.753000-03:00",
+        "reason": "Unchecked: Initial alarm creation",
+        "metric": "UnHealthyHostCount",
+        "period": 60,
+        "evaluation_periods": 2,
+        "datapoints_to_alarm": 2,
+        "threshold": 1.0,
+        "comparison": "GreaterThanOrEqualToThreshold",
+        "actions": 0
+      }
+    ],
+    "inventory": [
+      {
+        "id": "i-01a884c6d18b2f404",
+        "state": "running",
+        "region": "us-east-1",
+        "type": "t3.micro"
+      },
+      {
+        "id": "i-0c2fa4cdc283aa5e9",
+        "state": "running",
+        "region": "us-east-1",
+        "type": "t3.micro"
+      }
+    ],
+    "inventory_count_nonterminated": 2
+  },
+  "metrics": {
+    "queried_utc": "2026-12-25T17:48:59.934Z",
+    "window_start": "2026-12-25T17:29:00.000Z",
+    "window_end": "2026-12-25T17:49:00.000Z",
+    "period_seconds": 60,
+    "note": "Solo datapoints publicados; ausencia no equivale a cero.",
+    "series": {
+      "cpu_asg": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": []
+      },
+      "desired": {
+        "metric": "GroupDesiredCapacity",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:46:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T14:48:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "inservice": {
+        "metric": "GroupInServiceInstances",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:46:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T14:48:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "pending": {
+        "metric": "GroupPendingInstances",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:46:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T14:48:00-03:00",
+            0.0
+          ]
+        ]
+      },
+      "healthy": {
+        "metric": "HealthyHostCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:45:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T14:46:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "unhealthy": {
+        "metric": "UnHealthyHostCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:45:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T14:46:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            0.0
+          ]
+        ]
+      },
+      "requests": {
+        "metric": "RequestCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:46:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            0.0
+          ]
+        ]
+      },
+      "target_5xx": {
+        "metric": "HTTPCode_Target_5XX_Count",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": []
+      },
+      "cpu_i0": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-01a884c6d18b2f404"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:45:00-03:00",
+            0.0049877993561602
+          ],
+          [
+            "2026-12-25T14:46:00-03:00",
+            21.882020134786586
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            0.6666666666666667
+          ]
+        ]
+      },
+      "cpu_i1": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0c2fa4cdc283aa5e9"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T14:46:00-03:00",
+            0.0074307205414026
+          ],
+          [
+            "2026-12-25T14:47:00-03:00",
+            6.455379482902418
+          ],
+          [
+            "2026-12-25T14:48:00-03:00",
+            0.6151595258283871
+          ]
+        ]
+      }
+    }
+  },
+  "http": [
+    {
+      "seq": 0,
+      "sent_utc": "2026-12-25T17:49:03.473Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "66be3aa460a5a0b84583872bb000a5eab9f1af25",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-25T17:49:04+00:00",
+      "phase": "U3",
+      "instance_id": "i-0c2fa4cdc283aa5e9",
+      "availability_zone": "us-east-1b",
+      "private_ip": "10.8.20.183",
+      "latency_ms": 1129.8,
+      "received_utc": "2026-12-25T17:49:04.603Z"
+    },
+    {
+      "seq": 1,
+      "sent_utc": "2026-12-25T17:49:04.603Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "66be3aa460a5a0b84583872bb000a5eab9f1af25",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-25T17:49:04+00:00",
+      "phase": "U3",
+      "instance_id": "i-01a884c6d18b2f404",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.8.10.155",
+      "latency_ms": 392.7,
+      "received_utc": "2026-12-25T17:49:04.996Z"
+    },
+    {
+      "seq": 2,
+      "sent_utc": "2026-12-25T17:49:04.996Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "66be3aa460a5a0b84583872bb000a5eab9f1af25",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-25T17:49:05+00:00",
+      "phase": "U3",
+      "instance_id": "i-01a884c6d18b2f404",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.8.10.155",
+      "latency_ms": 434.1,
+      "received_utc": "2026-12-25T17:49:05.430Z"
+    },
+    {
+      "seq": 3,
+      "sent_utc": "2026-12-25T17:49:05.430Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "66be3aa460a5a0b84583872bb000a5eab9f1af25",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-25T17:49:05+00:00",
+      "phase": "U3",
+      "instance_id": "i-0c2fa4cdc283aa5e9",
+      "availability_zone": "us-east-1b",
+      "private_ip": "10.8.20.183",
+      "latency_ms": 393.9,
+      "received_utc": "2026-12-25T17:49:05.824Z"
+    },
+    {
+      "seq": 4,
+      "sent_utc": "2026-12-25T17:49:05.824Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "66be3aa460a5a0b84583872bb000a5eab9f1af25",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-25T17:49:06+00:00",
+      "phase": "U3",
+      "instance_id": "i-01a884c6d18b2f404",
+      "availability_zone": "us-east-1a",
+      "private_ip": "10.8.10.155",
+      "latency_ms": 388.1,
+      "received_utc": "2026-12-25T17:49:06.212Z"
+    },
+    {
+      "seq": 5,
+      "sent_utc": "2026-12-25T17:49:06.212Z",
+      "path": "/api/check",
+      "status": 200,
+      "functional": true,
+      "app_version": "v1",
+      "build": "66be3aa460a5a0b84583872bb000a5eab9f1af25",
+      "package_version": "0.1.2",
+      "student": "a008",
+      "course": "c50",
+      "x": 8,
+      "response_utc": "2026-12-25T17:49:06+00:00",
+      "phase": "U3",
+      "instance_id": "i-0c2fa4cdc283aa5e9",
+      "availability_zone": "us-east-1b",
+      "private_ip": "10.8.20.183",
+      "latency_ms": 354.2,
+      "received_utc": "2026-12-25T17:49:06.566Z"
+    }
+  ]
+}

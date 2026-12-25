@@ -1,0 +1,4 @@
+{"utc": "2026-12-25T18:18:01.963Z", "note": "observer_started"}
+{"utc": "2026-12-25T18:33:02.693Z", "note": "INC-ET-001 StartInstanceRefresh 403 SCP explicit deny; 2 instancias v1 sanas; sin interrupcion"}
+{"utc": "2026-12-25T18:41:20.679Z", "note": "FIN"}
+{"utc": "2026-12-25T18:41:20.798Z", "note": "observer_stopping"}

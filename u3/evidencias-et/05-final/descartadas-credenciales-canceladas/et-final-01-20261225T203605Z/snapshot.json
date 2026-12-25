@@ -1,0 +1,975 @@
+{
+  "label": "et-final-01",
+  "commit": "a47749f2f1decee00edd0859623ee81bb6fc79fb",
+  "aws": {
+    "queried_utc": "2026-12-25T20:36:05.034Z",
+    "errors": {},
+    "asg": {
+      "desired": 2,
+      "min": 2,
+      "max": 3,
+      "health_check_type": "ELB",
+      "grace_seconds": 420,
+      "default_instance_warmup": 300,
+      "target_group_arns": [
+        "arn:aws:elasticloadbalancing:us-east-1:<cuenta>:targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+      ],
+      "instances": [
+        {
+          "id": "i-068fc1b15226f52b5",
+          "lifecycle": "InService",
+          "health": "Healthy",
+          "az": "us-east-1b",
+          "lt_version": "4"
+        },
+        {
+          "id": "i-0be6f9865ef768f80",
+          "lifecycle": "InService",
+          "health": "Healthy",
+          "az": "us-east-1a",
+          "lt_version": "4"
+        }
+      ]
+    },
+    "targets": [
+      {
+        "id": "i-0be6f9865ef768f80",
+        "state": "healthy",
+        "reason": null,
+        "description": null
+      },
+      {
+        "id": "i-068fc1b15226f52b5",
+        "state": "healthy",
+        "reason": null,
+        "description": null
+      }
+    ],
+    "activities": [
+      {
+        "id": "b1868abb-7cfc-5d71-c7c4-1059f8b92f58",
+        "start": "2026-12-25T20:23:15.991000+00:00",
+        "end": "2026-12-25T20:28:21+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0be6f9865ef768f80",
+        "cause": "At 2026-12-25T20:23:14Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "70768abb-7cfa-faa5-2fe8-793d523f9ffc",
+        "start": "2026-12-25T20:23:15.902000+00:00",
+        "end": "2026-12-25T20:28:22+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-068fc1b15226f52b5",
+        "cause": "At 2026-12-25T20:23:14Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "50168abb-758e-f3bf-a8ba-466113ce23c3",
+        "start": "2026-12-25T20:21:14.300000+00:00",
+        "end": "2026-12-25T20:21:18+00:00",
+        "status": "Cancelled",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-033acf4bd6080667f.  Status Reason: Instance became unhealthy while waiting for instance to be in InService state. Termination Reason: Client.InternalError: Client error on launch",
+        "cause": "At 2026-12-25T20:21:12Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "e1368abb-758c-f8d5-3b0e-5bf222f6509d",
+        "start": "2026-12-25T20:21:14.174000+00:00",
+        "end": "2026-12-25T20:21:18+00:00",
+        "status": "Cancelled",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0b57d44b0aa53c78a.  Status Reason: Instance became unhealthy while waiting for instance to be in InService state. Termination Reason: Client.InternalError: Client error on launch",
+        "cause": "At 2026-12-25T20:21:12Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "3e168abb-7191-486b-c584-61e35af8de97",
+        "start": "2026-12-25T20:20:08.914000+00:00",
+        "end": "2026-12-25T20:20:13+00:00",
+        "status": "Cancelled",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0c4434c256d0e50e4.  Status Reason: Instance became unhealthy while waiting for instance to be in InService state. Termination Reason: Client.InternalError: Client error on launch",
+        "cause": "At 2026-12-25T20:20:07Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "f5c68abb-7190-31bb-60b2-5c52e7a42dd0",
+        "start": "2026-12-25T20:20:08.844000+00:00",
+        "end": "2026-12-25T20:20:15+00:00",
+        "status": "Cancelled",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0c5ece3ff4580683b.  Status Reason: Instance became unhealthy while waiting for instance to be in InService state. Termination Reason: Client.InternalError: Client error on launch",
+        "cause": "At 2026-12-25T20:20:07Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "1fa68abb-716e-8807-473a-ec73e7863f1c",
+        "start": "2026-12-25T20:20:06.690000+00:00",
+        "end": "2026-12-25T20:20:58+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Terminating EC2 instance: i-00100ff14ddf6ce97",
+        "cause": "At 2026-12-25T20:20:06Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped."
+      },
+      {
+        "id": "90a68abb-6e96-664f-ad86-86ded32e05b1",
+        "start": "2026-12-25T20:19:20.089000+00:00",
+        "end": "2026-12-25T20:19:24+00:00",
+        "status": "Cancelled",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-03b4d209820915e3d.  Status Reason: Instance became unhealthy while waiting for instance to be in InService state. Termination Reason: Client.InternalError: Client error on launch",
+        "cause": "At 2026-12-25T20:19:18Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 1 to 2."
+      },
+      {
+        "id": "47668abb-6a92-d349-434c-fd0e61208a2f",
+        "start": "2026-12-25T20:18:14.324000+00:00",
+        "end": "2026-12-25T20:18:18+00:00",
+        "status": "Cancelled",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-09208801ea027f2b7.  Status Reason: Instance became unhealthy while waiting for instance to be in InService state. Termination Reason: Client.InternalError: Client error on launch",
+        "cause": "At 2026-12-25T20:18:12Z an instance was launched in response to an unhealthy instance needing to be replaced."
+      },
+      {
+        "id": "70868abb-6a76-07cc-799c-f5ee2f32abad",
+        "start": "2026-12-25T20:18:12.481000+00:00",
+        "end": "2026-12-25T20:19:04+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Terminating EC2 instance: i-0dac88f0971925bf1",
+        "cause": "At 2026-12-25T20:18:12Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped."
+      },
+      {
+        "id": "8ed68abb-3e17-546e-4cf2-1f359095b1ad",
+        "start": "2026-12-25T20:06:05.525000+00:00",
+        "end": "2026-12-25T20:11:10+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0dac88f0971925bf1",
+        "cause": "At 2026-12-25T20:05:59Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-25T20:06:03Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "94f68abb-3e15-7754-3eef-e50aa689969f",
+        "start": "2026-12-25T20:06:05.405000+00:00",
+        "end": "2026-12-25T20:11:10+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-00100ff14ddf6ce97",
+        "cause": "At 2026-12-25T20:05:59Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-25T20:06:03Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      }
+    ],
+    "alarms": [
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-et2-AlarmHigh-2054862e-4eeb-4345-ba31-b4fa29f3a9c8",
+        "state": "OK",
+        "updated": "2026-12-25T17:29:01.530000-03:00",
+        "reason": "Threshold Crossed: 1 datapoint [0.8344563812960859 (25/12/26 20:28:00)] was not greater than the threshold (40.0).",
+        "metric": "CPUUtilization",
+        "period": 60,
+        "evaluation_periods": 3,
+        "datapoints_to_alarm": null,
+        "threshold": 40.0,
+        "comparison": "GreaterThanThreshold",
+        "actions": 1
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-et2-AlarmLow-754137be-9e4c-4319-b8ad-aed901596fe6",
+        "state": "ALARM",
+        "updated": "2026-12-25T17:26:48.412000-03:00",
+        "reason": "Threshold Crossed: 7 datapoints were less than the threshold (36.0). The most recent datapoints which crossed the threshold: [0.6966017673983496 (25/12/26 20:17:00), 0.6789068745003997 (25/12/26 20:16:00), 0.7008189112567633 (25/12/26 20:15:00), 0.6695462367334442 (25/12/26 20:14:00), 0.57570740415304 (25/12/26 20:13:00)].",
+        "metric": "CPUUtilization",
+        "period": 60,
+        "evaluation_periods": 15,
+        "datapoints_to_alarm": null,
+        "threshold": 28.0,
+        "comparison": "LessThanThreshold",
+        "actions": 1
+      },
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "OK",
+        "updated": "2026-12-25T16:30:15.604000-03:00",
+        "reason": "Threshold Crossed: 1 out of the last 2 datapoints [0.0 (25/12/26 19:27:00)] was not greater than or equal to the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition).",
+        "metric": "UnHealthyHostCount",
+        "period": 60,
+        "evaluation_periods": 2,
+        "datapoints_to_alarm": 2,
+        "threshold": 1.0,
+        "comparison": "GreaterThanOrEqualToThreshold",
+        "actions": 0
+      }
+    ],
+    "inventory": [
+      {
+        "id": "i-0be6f9865ef768f80",
+        "state": "running",
+        "region": "us-east-1",
+        "type": "t3.micro"
+      },
+      {
+        "id": "i-068fc1b15226f52b5",
+        "state": "running",
+        "region": "us-east-1",
+        "type": "t3.micro"
+      }
+    ],
+    "inventory_count_nonterminated": 2
+  },
+  "metrics": {
+    "queried_utc": "2026-12-25T20:36:58.899Z",
+    "window_start": "2026-12-25T20:17:00.000Z",
+    "window_end": "2026-12-25T20:37:00.000Z",
+    "period_seconds": 60,
+    "note": "Solo datapoints publicados; ausencia no equivale a cero.",
+    "series": {
+      "cpu_asg": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg-et2"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:17:00-03:00",
+            0.6966017673983496
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            0.8344563812960859
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            0.8045795382510925
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            0.7740167799925742
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            0.7742612209437395
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            0.7466142192335317
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            0.6494293213816509
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            0.5789543840956513
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            0.7343178373706535
+          ],
+          [
+            "2026-12-25T17:36:00-03:00",
+            0.7287366458720025
+          ]
+        ]
+      },
+      "desired": {
+        "metric": "GroupDesiredCapacity",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg-et2"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:17:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:18:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:19:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:20:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:21:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:22:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:23:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:24:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:36:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "inservice": {
+        "metric": "GroupInServiceInstances",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg-et2"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:17:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:18:00-03:00",
+            1.0
+          ],
+          [
+            "2026-12-25T17:19:00-03:00",
+            1.0
+          ],
+          [
+            "2026-12-25T17:20:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:21:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:22:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:23:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:24:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:36:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "pending": {
+        "metric": "GroupPendingInstances",
+        "dimensions": [
+          {
+            "Name": "AutoScalingGroupName",
+            "Value": "na-u3-c50-a008-aws-asg-et2"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:17:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:18:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:19:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:20:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:21:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:22:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:23:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:24:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:36:00-03:00",
+            0.0
+          ]
+        ]
+      },
+      "healthy": {
+        "metric": "HealthyHostCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:17:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:23:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:24:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            2.0
+          ]
+        ]
+      },
+      "unhealthy": {
+        "metric": "UnHealthyHostCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:17:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:23:00-03:00",
+            2.0
+          ],
+          [
+            "2026-12-25T17:24:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            0.0
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            0.0
+          ]
+        ]
+      },
+      "requests": {
+        "metric": "RequestCount",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:17:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:18:00-03:00",
+            11.0
+          ],
+          [
+            "2026-12-25T17:23:00-03:00",
+            18.0
+          ],
+          [
+            "2026-12-25T17:24:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            29.0
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            31.0
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            30.0
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            30.0
+          ]
+        ]
+      },
+      "target_5xx": {
+        "metric": "HTTPCode_Target_5XX_Count",
+        "dimensions": [
+          {
+            "Name": "LoadBalancer",
+            "Value": "app/na-u3-c50-a008-aws-alb/db7f33f883c1d45f"
+          },
+          {
+            "Name": "TargetGroup",
+            "Value": "targetgroup/na-u3-c50-a008-aws-tg/76a95b02f53e9896"
+          }
+        ],
+        "status": "Complete",
+        "points": []
+      },
+      "cpu_i0": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-068fc1b15226f52b5"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:24:00-03:00",
+            0.0069422635556033
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            8.198772269300061
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            0.7180069462997596
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            0.7576640634106538
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            0.7583333333333333
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            0.9174924098355186
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            0.7666666666666666
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            0.7478685745624969
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            0.7939160956042118
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            0.6904239036401145
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            0.5495145954406941
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            0.7102391416968866
+          ],
+          [
+            "2026-12-25T17:36:00-03:00",
+            0.7826419995670492
+          ]
+        ]
+      },
+      "cpu_i1": {
+        "metric": "CPUUtilization",
+        "dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0be6f9865ef768f80"
+          }
+        ],
+        "status": "Complete",
+        "points": [
+          [
+            "2026-12-25T17:23:00-03:00",
+            0.0029231321208763998
+          ],
+          [
+            "2026-12-25T17:24:00-03:00",
+            27.42330981334134
+          ],
+          [
+            "2026-12-25T17:25:00-03:00",
+            0.7930015526135661
+          ],
+          [
+            "2026-12-25T17:26:00-03:00",
+            0.7666666666666666
+          ],
+          [
+            "2026-12-25T17:27:00-03:00",
+            0.6816519252510473
+          ],
+          [
+            "2026-12-25T17:28:00-03:00",
+            0.9105794292588384
+          ],
+          [
+            "2026-12-25T17:29:00-03:00",
+            0.6916666666666665
+          ],
+          [
+            "2026-12-25T17:30:00-03:00",
+            0.7813668933184819
+          ],
+          [
+            "2026-12-25T17:31:00-03:00",
+            0.8006538673249821
+          ],
+          [
+            "2026-12-25T17:32:00-03:00",
+            0.6993123428628515
+          ],
+          [
+            "2026-12-25T17:33:00-03:00",
+            0.6084347391231872
+          ],
+          [
+            "2026-12-25T17:34:00-03:00",
+            0.6083941727506084
+          ],
+          [
+            "2026-12-25T17:35:00-03:00",
+            0.7583965330444203
+          ],
+          [
+            "2026-12-25T17:36:00-03:00",
+            0.6748312921769558
+          ]
+        ]
+      }
+    }
+  },
+  "http": [
+    {
+      "seq": 0,
+      "sent_utc": "2026-12-25T20:37:04.691Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 193.7,
+      "received_utc": "2026-12-25T20:37:04.885Z"
+    },
+    {
+      "seq": 1,
+      "sent_utc": "2026-12-25T20:37:04.885Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 115.3,
+      "received_utc": "2026-12-25T20:37:05.000Z"
+    },
+    {
+      "seq": 2,
+      "sent_utc": "2026-12-25T20:37:05.000Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 101.7,
+      "received_utc": "2026-12-25T20:37:05.102Z"
+    },
+    {
+      "seq": 3,
+      "sent_utc": "2026-12-25T20:37:05.102Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 89.6,
+      "received_utc": "2026-12-25T20:37:05.192Z"
+    },
+    {
+      "seq": 4,
+      "sent_utc": "2026-12-25T20:37:05.192Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 123.7,
+      "received_utc": "2026-12-25T20:37:05.315Z"
+    },
+    {
+      "seq": 5,
+      "sent_utc": "2026-12-25T20:37:05.316Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 137.7,
+      "received_utc": "2026-12-25T20:37:05.453Z"
+    }
+  ]
+}

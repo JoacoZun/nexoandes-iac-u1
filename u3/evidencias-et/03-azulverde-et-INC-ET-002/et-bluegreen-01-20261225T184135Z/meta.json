@@ -1,0 +1,17 @@
+{
+  "label": "et-bluegreen-01",
+  "started_utc": "2026-12-25T18:41:35.008Z",
+  "endpoint": "http://na-u3-c50-a008-aws-alb-1682746496.us-east-1.elb.amazonaws.com",
+  "path": "/api/check",
+  "asg": "na-u3-c50-a008-aws-asg",
+  "region": "us-east-1",
+  "http_interval_seconds": 2.0,
+  "http_timeout_seconds": 4.0,
+  "aws_interval_seconds": 10.0,
+  "metrics_interval_seconds": 60.0,
+  "gap_tolerance_seconds": 10.0,
+  "planned_minutes": 90.0,
+  "commit": "4f21f5abf5a4370cc858f5485421e4733e26e8e9",
+  "observer": "operator workstation, independent from EC2 instances",
+  "python": "3.14.6"
+}
