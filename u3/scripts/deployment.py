@@ -119,7 +119,8 @@ def preflight(config, stage, aws=aws_json):
     for region in ("us-east-1", "us-west-2"):
         groups = aws("autoscaling", "describe-auto-scaling-groups", region=region)["AutoScalingGroups"]
         for group in groups:
-            if region == dep["region"] and group["AutoScalingGroupName"] == own_name:
+            # Grupo propio: nombre base o generación azul/verde declarada (`-<gen>`, ver release.json).
+            if region == dep["region"] and re.fullmatch(re.escape(own_name) + r"(-[a-z0-9]{1,8})?", group["AutoScalingGroupName"]):
                 own_ids.update(i["InstanceId"] for i in group.get("Instances", []))
             else:
                 require(group["DesiredCapacity"] == 0, "Another ASG has positive desired capacity")

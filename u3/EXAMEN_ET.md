@@ -114,6 +114,15 @@ Causas de detención y respuesta:
   `asg_generation: et`, con su propio plan revisado y aprobación.
 - Inventario > 6 o salud < 2 por dos consultas seguidas → no se avanza a ensayos.
 
+Aceptación de la alternativa B (si se activa): el nuevo ASG `…-aws-asg-et` registra 2 destinos
+sanos en el **mismo** TG antes de que Terraform retire el ASG anterior (`create_before_destroy` +
+`min_elb_capacity`); los criterios 2–4 se mantienen; el criterio 5 pasa a **≤ 4 EC2** durante la
+transición (2 + 2, dentro del límite de seis). Retorno: nueva generación con `portal_package: u3`.
+
+> **Ejecución real (2026-12-25, INC-ET-001)**: el run #12 confirmó el 403 por SCP en
+> `StartInstanceRefresh` tras crear la versión 2 del LT; se aplicó la alternativa B según lo declarado
+> (detalle en `BITACORA_ET.md`).
+
 ## 7. Ensayos posteriores (separados)
 
 **Demanda.** Base 2/2 sana, sin ensayo abierto. Receptora = backend que responda al control.
