@@ -170,6 +170,10 @@ def inspect_cleanup_plan(plan):
     return deletes
 
 
+PURPOSE_TAG = "trial-control-not-tfstate"
+TAG_VALUE = re.compile(r"[\w .:/=+\-@]{0,256}")
+
+
 def retire_coordination_bucket(config, bucket_state, prefix, runner=subprocess.run):
     """Tras destruir la infraestructura: archiva registros del Portal (sin operator.json) en el
     backend privado y elimina el bucket de coordinación creado por el pipeline.
@@ -191,7 +195,7 @@ def retire_coordination_bucket(config, bucket_state, prefix, runner=subprocess.r
         require("404" in (head.stderr or "") or "Not Found" in (head.stderr or ""), "Coordination bucket not owned/readable; stop")
         return {"bucket": coord, "action": "already_absent", "utc_epoch": int(time.time())}
     tags = call("s3api", "get-bucket-tagging", "--bucket", coord, "--expected-bucket-owner", account, "--output", "json")
-    require(tags.returncode == 0 and '"trial-control-not-tfstate"' in tags.stdout, "Coordination bucket purpose tag missing; refuse deletion")
+    require(tags.returncode == 0 and f'"{PURPOSE_TAG}"' in tags.stdout, "Coordination bucket purpose tag missing; refuse deletion")
     archive = call("s3", "sync", f"s3://{coord}/", f"s3://{bucket_state}/{prefix}/coordination-archive/", "--exclude", "*operator.json", "--sse", "AES256")
     require(archive.returncode == 0, "Could not archive Portal records; bucket kept")
     require(call("s3", "rm", f"s3://{coord}/", "--recursive").returncode == 0, "Could not empty coordination bucket")
@@ -218,17 +222,31 @@ def ensure_coordination_bucket(config, runner=subprocess.run):
                 stream.write(f"s3api:{args[0]}\n{result.stderr}\n")
         return result
 
+    # Valores de etiqueta S3: solo letras, dígitos, espacios y + - = . _ : / @ (sin paréntesis).
+    tags = {"TagSet": [{"Key": "Name", "Value": "na-u3-c50-a008-coordination"}, {"Key": "purpose", "Value": PURPOSE_TAG},
+                       {"Key": "fase", "Value": "U3"}, {"Key": "managed_by", "Value": "u3-deploy pipeline CLI + Terraform controls"}]}
+
+    def tag():
+        result = call("put-bucket-tagging", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"], "--tagging", json.dumps(tags))
+        require(result.returncode == 0, "Coordination bucket tagging failed")
+
     head = call("head-bucket", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"])
     if head.returncode == 0:
-        return {"bucket": bucket, "action": "existing", "utc_epoch": int(time.time())}
+        # Bucket propio ya existente: aceptar solo si es nuestro (etiqueta de propósito) o si quedó sin
+        # etiquetas por un intento anterior de este pipeline (p. ej. run con TagValue inválido).
+        current = call("get-bucket-tagging", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"])
+        if current.returncode == 0:
+            require(f'"{PURPOSE_TAG}"' in (current.stdout or ""), "Existing coordination bucket has foreign tags; stop")
+            return {"bucket": bucket, "action": "existing", "utc_epoch": int(time.time())}
+        require("NoSuchTagSet" in (current.stderr or ""), "Coordination bucket tags unreadable; stop")
+        tag()
+        return {"bucket": bucket, "action": "existing_untagged_now_tagged", "utc_epoch": int(time.time())}
     require("404" in (head.stderr or "") or "Not Found" in (head.stderr or ""), "Coordination bucket exists but is not owned or readable; stop")
     create = ["create-bucket", "--bucket", bucket, "--object-ownership", "BucketOwnerEnforced"]
     if region != "us-east-1":
         create += ["--create-bucket-configuration", f"LocationConstraint={region}"]
     require(call(*create).returncode == 0, "Coordination bucket creation denied/failed; no fallback")
-    tags = {"TagSet": [{"Key": "Name", "Value": "na-u3-c50-a008-coordination"}, {"Key": "purpose", "Value": "trial-control-not-tfstate"},
-                       {"Key": "fase", "Value": "U3"}, {"Key": "managed_by", "Value": "u3-deploy pipeline (CLI) + Terraform controls"}]}
-    require(call("put-bucket-tagging", "--bucket", bucket, "--expected-bucket-owner", dep["account_id"], "--tagging", json.dumps(tags)).returncode == 0, "Coordination bucket tagging failed")
+    tag()
     return {"bucket": bucket, "action": "created", "utc_epoch": int(time.time())}
 
 
