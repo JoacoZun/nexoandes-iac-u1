@@ -161,3 +161,14 @@ min), 2/2 final. La degradación de la falla no se mezcla con la ventana de la a
 6. Ensayo de demanda; cierre verificado. Ensayo de falla; cierre verificado.
 7. Pipeline `portal` solo plan (plan posterior) e interpretación de diferencias.
 8. Eventos del Portal, inventario `antes-cleanup`, pipeline `cleanup`, inventario `final`.
+
+## 9. Resultado de la ejecución (2026-12-25)
+
+- Actualización: tras INC-ET-001 (SCP) e INC-ET-002 (cloud-init 26.2), el run #15 (commit `58cfcab`)
+  completó la alternativa B (ASG `…-aws-asg-et2`): 784/784 muestras HTTP 200 hasta la expiración de
+  la sesión del Learner Lab (20:15 UTC aprox., restricción del entorno declarada); verificación final
+  et-final-02: phase ET, et, 1.0.0, build `58cfcab`, LT v4, 2 destinos sanos.
+- Demanda: 2→3 (20:49:01) y 3→2 (21:08:44) por target tracking 40 %; 1 088/1 088 HTTP 200.
+- Falla: A `i-068fc1b15226f52b5` → B `i-06e4718d4a844d156`; B respondió ET/et/1.0.0/`58cfcab` por el ALB.
+- Plan posterior 0/0/0 (rechazado, run #16); limpieza 0/0/27 (run #17) e inventario final vacío.
+- Evidencias: `u3/evidencias-et/` (índice en su README).

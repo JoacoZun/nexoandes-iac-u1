@@ -1,0 +1,472 @@
+{
+  "generated_utc": "2026-12-25T19:51:45.246Z",
+  "meta": {
+    "label": "et-bluegreen-01",
+    "started_utc": "2026-12-25T18:41:35.008Z",
+    "endpoint": "http://na-u3-c50-a008-aws-alb-1682746496.us-east-1.elb.amazonaws.com",
+    "path": "/api/check",
+    "asg": "na-u3-c50-a008-aws-asg",
+    "region": "us-east-1",
+    "http_interval_seconds": 2.0,
+    "http_timeout_seconds": 4.0,
+    "aws_interval_seconds": 10.0,
+    "metrics_interval_seconds": 60.0,
+    "gap_tolerance_seconds": 10.0,
+    "planned_minutes": 90.0,
+    "commit": "4f21f5abf5a4370cc858f5485421e4733e26e8e9",
+    "observer": "operator workstation, independent from EC2 instances",
+    "python": "3.14.6"
+  },
+  "http": {
+    "samples": 2105,
+    "by_status": {
+      "200": 2105
+    },
+    "transport_errors": 0,
+    "backends": {
+      "i-0c2fa4cdc283aa5e9": 1052,
+      "i-01a884c6d18b2f404": 1053
+    },
+    "versions": {
+      "v1": 2105
+    },
+    "builds": {
+      "66be3aa460a5a0b84583872bb000a5eab9f1af25": 2105
+    },
+    "functional_false": 0,
+    "gaps_over_tolerance": [],
+    "max_gap_seconds": 7.545,
+    "non_200_streaks": [],
+    "first_utc": "2026-12-25T18:41:35.390Z",
+    "last_utc": "2026-12-25T19:51:43.403Z",
+    "first_non_200_utc": null,
+    "last_non_200_utc": null
+  },
+  "aws": {
+    "snapshots": 203,
+    "query_errors": 2,
+    "state_changes": [
+      {
+        "utc": "2026-12-25T18:41:35.408Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-0c2fa4cdc283aa5e9:healthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T18:46:29.611Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-09734b9628539db0c:initial",
+          "i-0c2fa4cdc283aa5e9:healthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T18:46:44.735Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-09734b9628539db0c:unhealthy",
+          "i-0c0b4b0fcc749912d:initial",
+          "i-0c2fa4cdc283aa5e9:healthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T18:46:59.911Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-09734b9628539db0c:unhealthy",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T18:54:47.751Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-00a3c60b15ad2a49a:initial",
+          "i-01a884c6d18b2f404:healthy",
+          "i-09734b9628539db0c:unhealthy",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T18:55:09.294Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-00a3c60b15ad2a49a:unhealthy",
+          "i-01a884c6d18b2f404:healthy",
+          "i-09734b9628539db0c:unhealthy",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:02:58.233Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-00a3c60b15ad2a49a:unhealthy",
+          "i-01a884c6d18b2f404:healthy",
+          "i-09734b9628539db0c:draining",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:initial"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:03:11.957Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-00a3c60b15ad2a49a:unhealthy",
+          "i-01a884c6d18b2f404:healthy",
+          "i-09734b9628539db0c:draining",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:03:26.882Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-00a3c60b15ad2a49a:unhealthy",
+          "i-01a884c6d18b2f404:healthy",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:10:49.860Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-00a3c60b15ad2a49a:draining",
+          "i-01a884c6d18b2f404:healthy",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:11:13.881Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-00a3c60b15ad2a49a:draining",
+          "i-01a884c6d18b2f404:healthy",
+          "i-08e6c82c14df4b036:unhealthy",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:11:30.716Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-08e6c82c14df4b036:unhealthy",
+          "i-0c0b4b0fcc749912d:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:18:46.608Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-06c90d2a7506d9b8e:initial",
+          "i-08e6c82c14df4b036:unhealthy",
+          "i-0c0b4b0fcc749912d:draining",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:19:22.765Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-06c90d2a7506d9b8e:unhealthy",
+          "i-08e6c82c14df4b036:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:26:52.782Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-06c90d2a7506d9b8e:unhealthy",
+          "i-08e6c82c14df4b036:draining",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:27:13.964Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-06c90d2a7506d9b8e:unhealthy",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0e440db8ba70934b7:unhealthy",
+          "i-0f479ff993a70f55e:unhealthy"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:27:43.754Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-06c90d2a7506d9b8e:draining",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0e440db8ba70934b7:draining",
+          "i-0f479ff993a70f55e:draining"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:28:04.298Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-06c90d2a7506d9b8e:draining",
+          "i-0c2fa4cdc283aa5e9:healthy",
+          "i-0e440db8ba70934b7:draining"
+        ]
+      },
+      {
+        "utc": "2026-12-25T19:28:27.644Z",
+        "desired": 2,
+        "inservice_healthy": [
+          "i-01a884c6d18b2f404",
+          "i-0c2fa4cdc283aa5e9"
+        ],
+        "members": [
+          "i-01a884c6d18b2f404:InService:Healthy",
+          "i-0c2fa4cdc283aa5e9:InService:Healthy"
+        ],
+        "targets": [
+          "i-01a884c6d18b2f404:healthy",
+          "i-0c2fa4cdc283aa5e9:healthy"
+        ]
+      }
+    ],
+    "activities": [
+      {
+        "id": "4f368ab9-3a5a-1798-1ca8-5c738e704ada",
+        "start": "2026-12-25T17:45:15.653000+00:00",
+        "end": "2026-12-25T17:50:24+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-0c2fa4cdc283aa5e9",
+        "cause": "At 2026-12-25T17:45:10Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-25T17:45:13Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      },
+      {
+        "id": "8bf68ab9-3a5e-1721-dffa-9fdb5ed91120",
+        "start": "2026-12-25T17:45:15.909000+00:00",
+        "end": "2026-12-25T17:50:20+00:00",
+        "status": "Successful",
+        "progress": 100,
+        "description": "Launching a new EC2 instance: i-01a884c6d18b2f404",
+        "cause": "At 2026-12-25T17:45:10Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 2.  At 2026-12-25T17:45:13Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 2."
+      }
+    ],
+    "alarm_states_seen": [
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "OK",
+        "updated": "2026-12-25T14:49:15.600000-03:00"
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmHigh-cef34e9b-0c78-491e-b2d4-1ca22e12c3d8",
+        "state": "OK",
+        "updated": "2026-12-25T14:51:21.429000-03:00"
+      },
+      {
+        "name": "TargetTracking-na-u3-c50-a008-aws-asg-AlarmLow-db484686-5cfc-46b2-b6e0-d79118bee58b",
+        "state": "ALARM",
+        "updated": "2026-12-25T15:05:30.443000-03:00"
+      },
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "ALARM",
+        "updated": "2026-12-25T15:50:15.601000-03:00"
+      },
+      {
+        "name": "na-u3-c50-a008-unhealthy-target",
+        "state": "OK",
+        "updated": "2026-12-25T16:30:15.604000-03:00"
+      }
+    ],
+    "max_inventory_nonterminated": 6
+  },
+  "notes": [
+    {
+      "utc": "2026-12-25T18:41:35.614Z",
+      "note": "observer_started"
+    },
+    {
+      "utc": "2026-12-25T19:51:31.138Z",
+      "note": "ctrl_c_ignored_once"
+    },
+    {
+      "utc": "2026-12-25T19:51:44.058Z",
+      "note": "ctrl_c_ignored_once"
+    },
+    {
+      "utc": "2026-12-25T19:51:45.055Z",
+      "note": "observer_stopping"
+    }
+  ],
+  "interpretation": "Hechos registrados; la aceptación se evalúa contra el plan E02 aprobado, no automáticamente."
+}

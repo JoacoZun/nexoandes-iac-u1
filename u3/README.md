@@ -5,6 +5,9 @@ objetivo de CPU 40 %, Instance Refresh heredado, contingencia azul/verde y adapt
 permisos del venv) se analiza y declara en [EXAMEN_ET.md](EXAMEN_ET.md); los resultados reales,
 en [BITACORA_ET.md](BITACORA_ET.md). El parámetro funcional versionado está en
 [aws/release.json](aws/release.json).
+Resultado (2026-12-25): versión `et` publicada por azul/verde (run #15, commit `58cfcab`, ASG
+`…-aws-asg-et2`), ensayos de demanda y falla, plan posterior 0/0/0 y limpieza 0/0/27. Evidencias en
+[evidencias-et/](evidencias-et/README.md); ficha `EXAMEN_IAC_ZUNIGA_CASTRO_JOAQUIN.pdf` (entregada en EVA).
 
 **Actualización 1 de diciembre de 2026:** se añadió infraestructura AWS independiente
 en [aws/](aws/README.md), con ASG/ALB/TG, S3 coordinación, perfil existente configurable,

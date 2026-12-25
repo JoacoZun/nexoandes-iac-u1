@@ -1,0 +1,81 @@
+{
+  "label": "et-final-01",
+  "commit": "a47749f2f1decee00edd0859623ee81bb6fc79fb",
+  "aws": {
+    "queried_utc": "2026-12-25T20:32:10.462Z",
+    "errors": {
+      "asg": "autoscaling:describe-auto-scaling-groups failed: aws: [ERROR]: An error occurred (AccessDenied) when calling the DescribeAutoScalingGroups operation: User: arn:aws:sts::<cuenta>:assumed-role/voclabs/user5302694=Joaquin_Zu__iga is not authorized to perform: autoscaling:DescribeAutoScalingGroups with an explicit deny in an identity-based policy:",
+      "activities": "autoscaling:describe-scaling-activities failed: aws: [ERROR]: An error occurred (AccessDenied) when calling the DescribeScalingActivities operation: User: arn:aws:sts::<cuenta>:assumed-role/voclabs/user5302694=Joaquin_Zu__iga is not authorized to perform: autoscaling:DescribeScalingActivities with an explicit deny in an identity-based policy:",
+      "alarms": "cloudwatch:describe-alarms failed: aws: [ERROR]: An error occurred (AccessDenied) when calling the DescribeAlarms operation: User: arn:aws:sts::<cuenta>:assumed-role/voclabs/user5302694=Joaquin_Zu__iga is not authorized to perform: cloudwatch:DescribeAlarms on resource: arn:aws:cloudwatch:us-east-1:<cuenta>:alarm:* with an ex",
+      "inventory_us-east-1": "ec2:describe-instances failed: aws: [ERROR]: An error occurred (UnauthorizedOperation) when calling the DescribeInstances operation: You are not authorized to perform this operation. User: arn:aws:sts::<cuenta>:assumed-role/voclabs/user5302694=Joaquin_Zu__iga is not authorized to perform: ec2:DescribeInstances with an explici",
+      "inventory_us-west-2": "ec2:describe-instances failed: aws: [ERROR]: An error occurred (UnauthorizedOperation) when calling the DescribeInstances operation: You are not authorized to perform this operation. User: arn:aws:sts::<cuenta>:assumed-role/voclabs/user5302694=Joaquin_Zu__iga is not authorized to perform: ec2:DescribeInstances with an explici"
+    },
+    "inventory": [],
+    "inventory_count_nonterminated": 0
+  },
+  "metrics": {
+    "queried_utc": "2026-12-25T20:32:41.900Z",
+    "window_start": "2026-12-25T20:13:00.000Z",
+    "window_end": "2026-12-25T20:33:00.000Z",
+    "period_seconds": 60,
+    "note": "Solo datapoints publicados; ausencia no equivale a cero.",
+    "series": {},
+    "error": "cloudwatch:get-metric-data failed: aws: [ERROR]: An error occurred (AccessDenied) when calling the GetMetricData operation: User: arn:aws:sts::<cuenta>:assumed-role/voclabs/user5302694=Joaquin_Zu__iga is not authorized to perform: cloudwatch:GetMetricData with an explicit deny in an identity-based policy: arn:aws:iam::15786812104"
+  },
+  "http": [
+    {
+      "seq": 0,
+      "sent_utc": "2026-12-25T20:32:50.935Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 300.5,
+      "received_utc": "2026-12-25T20:32:51.235Z"
+    },
+    {
+      "seq": 1,
+      "sent_utc": "2026-12-25T20:32:51.235Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 240.6,
+      "received_utc": "2026-12-25T20:32:51.476Z"
+    },
+    {
+      "seq": 2,
+      "sent_utc": "2026-12-25T20:32:51.476Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 222.8,
+      "received_utc": "2026-12-25T20:32:51.699Z"
+    },
+    {
+      "seq": 3,
+      "sent_utc": "2026-12-25T20:32:51.699Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 211.6,
+      "received_utc": "2026-12-25T20:32:51.910Z"
+    },
+    {
+      "seq": 4,
+      "sent_utc": "2026-12-25T20:32:51.910Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 260.8,
+      "received_utc": "2026-12-25T20:32:52.171Z"
+    },
+    {
+      "seq": 5,
+      "sent_utc": "2026-12-25T20:32:52.171Z",
+      "path": "/api/check",
+      "status": null,
+      "transport_error": "URLError: <urlopen error no host given>",
+      "latency_ms": 229.1,
+      "received_utc": "2026-12-25T20:32:52.401Z"
+    }
+  ]
+}
