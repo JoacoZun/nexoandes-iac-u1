@@ -99,7 +99,7 @@ class DeploymentTests(unittest.TestCase):
         self.assertNotIn(("s3api", "head-object"), aws.calls)
 
     def test_blue_green_generation_counts_as_own_group(self):
-        for name, own in (("na-u3-c50-a008-aws-asg-et", True), ("na-u3-c50-a008-aws-asg", True),
+        for name, own in (("na-u3-c50-a008-aws-asg-et", True), ("na-u3-c50-a008-aws-asg-et2", True), ("na-u3-c50-a008-aws-asg", True),
                           ("na-u3-c50-a008-aws-asgx", False), ("na-u3-c50-a009-aws-asg-et", False), ("na-u3-c50-a008-aws-asg-ET", False)):
             aws = FakeAWS()
             aws.group_instances, aws.group_name = ["i-00000000000000011", "i-00000000000000012"], name
@@ -267,7 +267,7 @@ class DeploymentTests(unittest.TestCase):
     def test_versioned_release_overrides_only_functional_fields(self):
         config = fixture()
         release = json.loads((ROOT / "aws/release.json").read_text(encoding="utf-8"))
-        self.assertEqual(release["release"], {"portal_package": "et", "replacement": "blue_green", "asg_generation": "et"})
+        self.assertEqual(release["release"], {"portal_package": "et", "replacement": "blue_green", "asg_generation": "et2"})
         deployment.load_release(config)
         self.assertEqual((config["app_version"], config["cpu_policy"]["target_percent"], config["portal_limits"]["max_cpu_percent"]), ("et", 40, 90))
         self.assertEqual(config["capacity"], fixture()["capacity"])
