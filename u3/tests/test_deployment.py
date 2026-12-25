@@ -145,19 +145,33 @@ class DeploymentTests(unittest.TestCase):
 
     def test_coordination_bucket_created_only_when_missing_and_never_reads_object_lock(self):
         class R:
-            def __init__(self, code, err=""):
-                self.returncode, self.stderr, self.stdout = code, err, "{}"
-        for head, expected_calls, action in ((R(0), ["head-bucket"], "existing"),
-                                             (R(254, "An error occurred (404) when calling the HeadBucket operation: Not Found"), ["head-bucket", "create-bucket", "put-bucket-tagging"], "created")):
-            calls = []
+            def __init__(self, code, err="", out="{}"):
+                self.returncode, self.stderr, self.stdout = code, err, out
+        ours = R(0, out='{"TagSet": [{"Key": "purpose", "Value": "trial-control-not-tfstate"}]}')
+        untagged = R(254, "An error occurred (NoSuchTagSet) when calling the GetBucketTagging operation")
+        missing = R(254, "An error occurred (404) when calling the HeadBucket operation: Not Found")
+        cases = ((R(0), ours, ["head-bucket", "get-bucket-tagging"], "existing"),
+                 (R(0), untagged, ["head-bucket", "get-bucket-tagging", "put-bucket-tagging"], "existing_untagged_now_tagged"),
+                 (missing, None, ["head-bucket", "create-bucket", "put-bucket-tagging"], "created"))
+        for head, tagging, expected_calls, action in cases:
+            calls, sent = [], []
             def runner(command, **kwargs):
                 calls.append(command[2])
-                return head if command[2] == "head-bucket" else R(0)
+                if command[2] == "put-bucket-tagging":
+                    sent.append(json.loads(command[command.index("--tagging") + 1]))
+                return {"head-bucket": head, "get-bucket-tagging": tagging}.get(command[2]) or R(0)
             result = deployment.ensure_coordination_bucket(fixture(), runner)
             self.assertEqual((calls, result["action"]), (expected_calls, action))
             self.assertNotIn("get-object-lock-configuration", calls)
-        with self.assertRaises(deployment.GateError):
-            deployment.ensure_coordination_bucket(fixture(), lambda c, **k: R(254, "An error occurred (403) Forbidden"))
+            for tagset in sent:
+                for item in tagset["TagSet"]:
+                    self.assertIsNotNone(deployment.TAG_VALUE.fullmatch(item["Value"]), item["Value"])
+                    self.assertNotRegex(item["Value"], r"[()]")
+        foreign = R(0, out='{"TagSet": [{"Key": "purpose", "Value": "other"}]}')
+        for runner in (lambda c, **k: R(254, "An error occurred (403) Forbidden"),
+                       lambda c, **k: R(0) if c[2] == "head-bucket" else foreign):
+            with self.assertRaises(deployment.GateError):
+                deployment.ensure_coordination_bucket(fixture(), runner)
 
     def test_plan_rejects_s3_bucket_resource(self):
         plan = {"resource_changes": [{"type": "aws_s3_bucket", "change": {"actions": ["create"]}}]}
