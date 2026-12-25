@@ -188,7 +188,10 @@ def inspect_plan(plan, stage, release_replacement="none"):
             # anterior (create_before_destroy) y su policy se recrea sobre el grupo nuevo.
             blue_green = (stage == "portal" and release_replacement == "blue_green" and (
                 (kind == "aws_autoscaling_group" and actions == ["create", "delete"] and change["address"] == "module.infrastructure.aws_autoscaling_group.portal[0]") or
-                (kind == "aws_autoscaling_policy" and actions in (["delete", "create"], ["create", "delete"]) and change["address"] == "module.infrastructure.aws_autoscaling_policy.cpu[0]")))
+                (kind == "aws_autoscaling_policy" and actions in (["delete", "create"], ["create", "delete"]) and change["address"] == "module.infrastructure.aws_autoscaling_policy.cpu[0]") or
+                # Generación anterior apartada (deposed) por un apply azul/verde interrumpido: Terraform
+                # la retira después de crear el grupo nuevo (create_before_destroy).
+                (kind == "aws_autoscaling_group" and actions == ["delete"] and change.get("deposed") and change["address"] == "module.infrastructure.aws_autoscaling_group.portal[0]")))
             require(rotation or blue_green, "This deployment workflow refuses deletes/replacements; separate reviewed maintenance required")
         if stage == "dependencies":
             require(kind not in ("aws_autoscaling_group", "aws_autoscaling_policy"), "Dependencies cannot create or retire an ASG")

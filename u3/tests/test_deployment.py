@@ -287,6 +287,13 @@ class DeploymentTests(unittest.TestCase):
         asg = {"type": "aws_autoscaling_group", "address": "module.infrastructure.aws_autoscaling_group.portal[0]", "change": {"actions": ["create", "delete"]}}
         policy = {"type": "aws_autoscaling_policy", "address": "module.infrastructure.aws_autoscaling_policy.cpu[0]", "change": {"actions": ["delete", "create"]}}
         deployment.inspect_plan({"resource_changes": [asg, policy]}, "portal", "blue_green")
+        deposed = {**asg, "deposed": "0a1b2c3d", "change": {"actions": ["delete"]}}
+        deployment.inspect_plan({"resource_changes": [asg, deposed, policy]}, "portal", "blue_green")
+        for bad in ({**deposed, "deposed": None}, {**deposed, "type": "aws_lb", "address": "module.infrastructure.aws_lb.portal"}):
+            with self.assertRaises(deployment.GateError):
+                deployment.inspect_plan({"resource_changes": [asg, bad]}, "portal", "blue_green")
+        with self.assertRaises(deployment.GateError):
+            deployment.inspect_plan({"resource_changes": [deposed]}, "portal", "instance_refresh")
         for replacement, changes in (("instance_refresh", [asg]), ("blue_green", [{**asg, "change": {"actions": ["delete", "create"]}}]),
                                      ("blue_green", [{"type": "aws_lb", "address": "module.infrastructure.aws_lb.portal", "change": {"actions": ["delete", "create"]}}])):
             with self.assertRaises(deployment.GateError):
